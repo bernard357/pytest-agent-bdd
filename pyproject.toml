@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytest-agent-bdd"
+version = "0.1.0.dev0"
+description = "Behavioral acceptance testing for AI agents with Gherkin and pytest-bdd."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Bernard Paques" }]
+keywords = ["pytest", "pytest-bdd", "gherkin", "bdd", "ai-agents", "llm", "acceptance-testing", "llm-as-a-judge"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing :: BDD",
+]
+dependencies = [
+    "pytest>=8",
+    "pytest-bdd>=7",
+]
+
+[project.optional-dependencies]
+# Framework integrations are extras: they install dependencies only.
+# Activation happens lazily through pytest_agent_bdd.integrations.load_adapter().
+langgraph = ["langgraph>=0.2"]
+crewai = ["crewai>=0.80"]
+openai-agents = ["openai-agents>=0.1"]
+dev = ["ruff>=0.6", "mypy>=1.10"]
+
+[project.entry-points.pytest11]
+agent_bdd = "pytest_agent_bdd.plugin"
+agent_bdd_steps = "pytest_agent_bdd.steps"
+
+# Third-party integrations can register adapters in this group, e.g.:
+# [project.entry-points."pytest_agent_bdd.integrations"]
+# myframework = "pytest_agent_bdd_myframework:MyFrameworkAdapter"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pytest_agent_bdd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "examples/customer-support"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

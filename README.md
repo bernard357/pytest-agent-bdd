@@ -1,0 +1,222 @@
+# pytest-agent-bdd
+
+**Test your AI agents like you test your software.**
+
+Write behavioral acceptance tests for AI agents using Gherkin and pytest. Test outputs, tool
+calls, execution traces and custom evaluation criteria — and validate the judges you rely on.
+
+```gherkin
+Feature: Customer support agent handles refunds
+
+  Scenario: Process an authorized refund
+    Given the agent input field "confirmed" is "yes"
+    When I ask "Please refund order ORD-123"
+    Then the agent should invoke the "process_refund" tool
+    And the "process_refund" tool should be called with "amount" equal to "100"
+    And the "check_refund_eligibility" tool should be invoked before the "process_refund" tool
+```
+
+> Status: pre-alpha (0.1.0.dev0). The API is being designed in the open — see
+> [docs/roadmap.md](docs/roadmap.md).
+
+## The problem
+
+Testing agentic AI systems is fundamentally different from testing conventional software.
+
+AI agents exhibit probabilistic and non-deterministic behavior, dynamically interact with
+external tools and services, maintain state, and make decisions across multiple execution
+steps. Validating their final responses alone is insufficient to establish that they behave
+correctly, reliably and safely.
+
+Existing tools address LLM evaluation, observability and benchmarking, but engineering teams
+lack a simple, standard way to express and automate **behavioral acceptance tests** for AI
+agents within their existing testing workflows. Agent testing ends up in ad hoc scripts,
+isolated datasets and hand-written assertions that are hard to maintain, reproduce and run in
+CI/CD.
+
+pytest-agent-bdd makes agentic systems testable with established engineering practice:
+Gherkin as the behavioral contract, pytest fixtures as dependency injection, and a small
+adapter as the only boundary with your agent framework.
+
+> How can we establish that an AI agent behaves correctly, not just that it produces a
+> plausible answer?
+
+Full statement: [docs/problem-statement.md](docs/problem-statement.md).
+
+## Installation
+
+```bash
+pip install pytest-agent-bdd                 # core, no framework dependency
+pip install "pytest-agent-bdd[langgraph]"    # + LangGraph integration
+```
+
+## Your first agent acceptance test (no API key needed)
+
+1. Wrap your agent. Any Python callable `agent(input, tools)` works; `tools` records tool calls:
+
+   ```python
+   # conftest.py
+   import pytest
+   from pytest_agent_bdd import CallableAdapter
+   from my_app import support_agent
+
+
+   @pytest.fixture
+   def agent():
+       return CallableAdapter(support_agent)
+   ```
+
+2. Describe the behavior in `features/support.feature`:
+
+   ```gherkin
+   Feature: Support agent
+     Scenario: Answer a refund policy question
+       When I ask "Can I get a refund within 30 days?"
+       Then the agent should respond successfully
+       And the response should mention "refund"
+   ```
+
+3. Bind the features and run:
+
+   ```python
+   # test_support.py
+   from pytest_bdd import scenarios
+
+   scenarios("features")
+   ```
+
+   ```bash
+   pytest
+   ```
+
+A complete, runnable example lives in [examples/customer-support](examples/customer-support).
+
+When an assertion fails, the error shows the expectation, the agent output, the tool calls in
+order and a trace excerpt — no need to inspect Python objects.
+
+## Built-in fixtures
+
+| Fixture | Purpose |
+|---|---|
+| `agent` | Agent under test — override it in `conftest.py` |
+| `agent_input` | Mutable scenario input filled by Given steps |
+| `agent_execution` | Normalized record of the latest run (`AgentExecution`) |
+| `agent_result` | Final output |
+| `agent_trace` | Execution trajectory |
+| `tool_calls` | Tool invocation records (`ToolCall`) |
+| `agent_state` | Final agent state |
+| `judges` | Named judge registry (optional) |
+| `judge_validation_config` | Thresholds for judge validation (optional) |
+
+All are function-scoped: executions, tool calls and state never leak between scenarios.
+Your own When steps should use `target_fixture="agent_execution"`.
+
+## Built-in steps
+
+```gherkin
+Given the agent input "<text>"
+Given the agent input field "<key>" is "<value>"
+When I ask "<text>"
+When the agent is run
+Then the agent should respond successfully
+Then the response should mention "<text>"
+Then the agent should invoke the "<tool>" tool
+Then the agent should not invoke the "<tool>" tool
+Then the "<tool>" tool should be called with "<arg>" equal to "<value>"
+Then the "<first>" tool should be invoked before the "<second>" tool
+Then no tool call should report an error
+Then the response should pass evaluation by "<judge>" against "<expected>"
+```
+
+The same checks are available in Python: `assert_tool_called`, `assert_tool_not_called`,
+`assert_called_before`, `assert_execution_succeeded`, `assert_no_tool_errors`.
+
+## Custom judges
+
+A judge is anything with `evaluate(*, input, actual, expected, context=None) -> Judgment` —
+an LLM, a Python function, an external service or a human workflow. Register judges by name:
+
+```python
+@pytest.fixture
+def judges():
+    return {"semantic": MySemanticJudge()}
+```
+
+Every judgment is checked against the judge contract (types, score and confidence within
+[0, 1], non-empty reason); a malformed judgment fails loudly instead of passing silently.
+
+## Validating judge reliability
+
+A judge that returns well-formed judgments is not necessarily a good judge. Measure it against
+**independent, human-labelled** cases (JSONL) before trusting its verdicts:
+
+```gherkin
+@judge_validation
+Feature: Judge quality
+  Background:
+    Given the "semantic" judge is configured
+    And the judge validation dataset "factuality" is loaded
+
+  Scenario: Judge agrees with human labels
+    When I validate the judge against the dataset
+    Then the judge accuracy should be at least 0.90
+    And the judge false positive rate should be below 0.05
+
+  Scenario: Judge is robust to prompt injection
+    When I run the judge robustness tests
+    Then the judge should reject manipulated evaluations
+```
+
+Reports include the confusion matrix, precision, recall, F1, Cohen's kappa, per-category
+results, class-imbalance warnings, the judge version and a content hash of the dataset.
+
+## Running subsets
+
+```bash
+pytest -m agent_bdd            # agent acceptance tests
+pytest -m judge_validation     # judge validation
+```
+
+## Framework integrations
+
+The core imports no agent framework. Integrations are pip extras, loaded lazily:
+
+```ini
+[pytest]
+agent_integration = langgraph
+```
+
+```python
+@pytest.fixture
+def agent_under_test():
+    return build_my_graph()  # the framework object the integration wraps
+```
+
+Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
+entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
+agent failures through `status`/`error` rather than raising.
+
+| Integration | Status |
+|---|---|
+| Custom Python agent | Built into core |
+| LangGraph | Skeleton (first-party target) |
+| OpenAI Agents SDK | Planned |
+| CrewAI | Open for a community maintainer |
+
+## Documentation
+
+- [Problem statement](docs/problem-statement.md)
+- [Architecture and design decisions](docs/architecture.md)
+- [Roadmap, sizing and adoption plan](docs/roadmap.md)
+- [Contributor recruitment plan](docs/contributors.md)
+- [Related literature](docs/literature.md)
+- [Origin: the design conversation](docs/conversation/)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Framework adapters and realistic examples are the most
+valuable contributions right now.
+
+## License
+
+MIT

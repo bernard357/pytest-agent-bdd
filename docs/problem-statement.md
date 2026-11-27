@@ -1,0 +1,78 @@
+# Problem statement — acceptance testing for agentic AI systems
+
+## The problem
+
+LLM-based agents are probabilistic, context-dependent and often non-deterministic. They
+interpret requests, make decisions, invoke tools, interact with external systems, keep state
+and adapt to intermediate results. Testing based only on deterministic inputs and expected
+outputs cannot validate them comprehensively.
+
+LLM evaluation frameworks measure response quality; observability platforms show execution
+traces. Engineering teams still lack a lightweight, standard, developer-friendly way to:
+
+- express expected agent behavior as readable, executable specifications;
+- validate intermediate decisions, tool invocations and execution trajectories, not only
+  final responses;
+- verify business rules, operational constraints and safety invariants;
+- combine deterministic assertions with semantic evaluations by LLM judges;
+- run agent acceptance tests in existing automated test suites and CI/CD pipelines;
+- detect behavioral regressions when models, prompts, configurations or frameworks change.
+
+Teams fall back on ad hoc scripts, hand-curated cases and disconnected tools — costly to
+maintain, hard to reproduce, and weak evidence before deployment.
+
+## The approach
+
+A pytest plugin, built on pytest-bdd, that brings Behavior-Driven Development to agent
+acceptance testing: Gherkin scenarios are the behavioral contract, pytest runs them, and a
+small adapter keeps the plugin independent of any agent framework.
+
+| Testing dimension | What is validated |
+|---|---|
+| Functional behavior | The agent achieves its objective |
+| Interaction behavior | The right tools are invoked with valid arguments |
+| Execution behavior | Workflows and sequencing constraints are followed |
+| State management | State is maintained and updated correctly |
+| Business rules | Operational constraints and policies are respected |
+| Safety | Prohibited actions and side effects are prevented |
+| Semantic quality | Relevance, factuality, groundedness (via judges) |
+
+Judges are themselves validated against independent, human-labelled datasets.
+
+## Example
+
+An output-only test accepts "Your refund has been processed successfully." even if the agent
+skipped the order lookup, skipped the eligibility check, refunded without authorization,
+called the wrong tool, or never processed anything. A behavioral contract checks the process:
+
+```gherkin
+Scenario: Process an authorized refund
+  Given the agent input field "confirmed" is "yes"
+  When I ask "Please refund order ORD-123"
+  Then the agent should invoke the "process_refund" tool
+  And the "process_refund" tool should be called with "amount" equal to "100"
+  And the "check_refund_eligibility" tool should be invoked before the "process_refund" tool
+```
+
+## Principles
+
+- **Declarative** — behavior written as readable Gherkin.
+- **Executable** — specifications run as ordinary pytest tests.
+- **Observable** — tool interactions and intermediate state are assertable.
+- **Extensible** — any agent framework, model provider or evaluation strategy.
+- **Integrable** — reuses the Python testing ecosystem and CI/CD.
+
+## What it is not
+
+| Category | Its purpose | pytest-agent-bdd |
+|---|---|---|
+| LLM benchmarking | Compare models on datasets | Test application-specific behavior |
+| LLM evaluation | Measure output quality | Define executable acceptance criteria |
+| Observability | Understand what happened | Decide whether behavior was acceptable |
+| Agent simulation | Generate interactions | Validate expected behavior |
+| Unit testing | Test isolated components | Test complete agent workflows |
+
+These complement the plugin rather than compete with it.
+
+> How can we establish that an AI agent behaves correctly, not just that it produces a
+> plausible answer?
