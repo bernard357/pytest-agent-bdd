@@ -16,8 +16,8 @@ Feature: Customer support agent handles refunds
     And the "check_refund_eligibility" tool should be invoked before the "process_refund" tool
 ```
 
-> Status: pre-alpha (0.1.0.dev0). The API is being designed in the open — see
-> [docs/roadmap.md](docs/roadmap.md).
+> Status: pre-alpha (0.1.0.dev1). The API is being designed in the open — see
+> [docs/roadmap.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/roadmap.md).
 
 ## The problem
 
@@ -41,7 +41,7 @@ adapter as the only boundary with your agent framework.
 > How can we establish that an AI agent behaves correctly, not just that it produces a
 > plausible answer?
 
-Full statement: [docs/problem-statement.md](docs/problem-statement.md).
+Full statement: [docs/problem-statement.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/problem-statement.md).
 
 ## Installation
 
@@ -89,7 +89,7 @@ pip install "pytest-agent-bdd[langgraph]"    # + LangGraph integration
    pytest
    ```
 
-A complete, runnable example lives in [examples/customer-support](examples/customer-support).
+A complete, runnable example lives in [examples/customer-support](https://github.com/bernard357/pytest-agent-bdd/blob/main/examples/customer-support).
 
 When an assertion fails, the error shows the expectation, the agent output, the tool calls in
 order and a trace excerpt — no need to inspect Python objects.
@@ -205,16 +205,16 @@ agent failures through `status`/`error` rather than raising.
 
 ## Documentation
 
-- [Problem statement](docs/problem-statement.md)
-- [Architecture and design decisions](docs/architecture.md)
-- [Roadmap, sizing and adoption plan](docs/roadmap.md)
-- [Contributor recruitment plan](docs/contributors.md)
-- [Related literature](docs/literature.md)
-- [Origin: the design conversation](docs/conversation/)
+- [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/problem-statement.md)
+- [Architecture and design decisions](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/architecture.md)
+- [Roadmap, sizing and adoption plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/roadmap.md)
+- [Contributor recruitment plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/contributors.md)
+- [Related literature](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/literature.md)
+- [Origin: the design conversation](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/conversation/)
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Framework adapters and realistic examples are the most
+See [CONTRIBUTING.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/CONTRIBUTING.md). Framework adapters and realistic examples are the most
 valuable contributions right now.
 
 ## License
