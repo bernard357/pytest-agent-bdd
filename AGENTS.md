@@ -35,6 +35,12 @@ pytest-agent-bdd/
 - **Framework integrations are lazy extras** — core imports no agent framework; integrations load via `pytest_agent_bdd.integrations.load_adapter()`.
 - **Judges must be validated** — a judge that returns well-formed judgments is not necessarily reliable; validate against human-labelled JSONL before trusting verdicts.
 
+## Git workflow
+
+- Never auto-commit or auto-stage — stage specific files only.
+- Always load the `write-git-commit` skill before committing — it drafts the message, shows it, and waits for approval.
+- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; record changes in `CHANGELOG.md` under `## Unreleased` first.
+
 ## Running tests and checks
 
 ```shell
