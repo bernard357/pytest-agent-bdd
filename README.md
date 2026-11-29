@@ -48,6 +48,7 @@ Full statement: [docs/problem-statement.md](https://github.com/bernard357/pytest
 ```bash
 pip install pytest-agent-bdd                 # core, no framework dependency
 pip install "pytest-agent-bdd[langgraph]"    # + LangGraph integration
+pip install "pytest-agent-bdd[openai-agents]" # + OpenAI Agents SDK integration
 ```
 
 ## Your first agent acceptance test (no API key needed)
@@ -254,6 +255,13 @@ def agent_under_test():
     return build_my_graph()  # the framework object the integration wraps
 ```
 
+For the OpenAI Agents SDK, set `agent_integration = openai-agents` and return an
+`agents.Agent` from `agent_under_test`. The adapter runs it with `Runner.run_sync`, builds the
+trace from the run items, and reports token usage in `AgentExecution.metadata`. The SDK turns
+a tool exception into a generic message for the model, so the adapter flags a tool error only
+when the output is the SDK's default message; with a custom `failure_error_function`, errors
+are not detected.
+
 Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
 entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
 agent failures through `status`/`error` rather than raising. Check your adapter with the
@@ -264,7 +272,7 @@ shared `AdapterContract` suite, described in
 |---|---|
 | Custom Python agent | Built into core |
 | LangGraph | Available (first-party) |
-| OpenAI Agents SDK | Planned |
+| OpenAI Agents SDK | Available (first-party) |
 | CrewAI | Open for a community maintainer |
 
 ## Documentation

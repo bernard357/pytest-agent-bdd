@@ -21,6 +21,7 @@ ENTRY_POINT_GROUP = "pytest_agent_bdd.integrations"
 # First-party integrations: name -> (module, class). Imported only on request.
 BUILTIN_INTEGRATIONS: dict[str, tuple[str, str]] = {
     "langgraph": ("pytest_agent_bdd.integrations.langgraph", "LangGraphAdapter"),
+    "openai-agents": ("pytest_agent_bdd.integrations.openai_agents", "OpenAIAgentsAdapter"),
 }
 
 

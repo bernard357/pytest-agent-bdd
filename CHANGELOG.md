@@ -25,3 +25,6 @@
   and the `assert_pass_rate` helper.
 - Shared adapter contract test suite: `AdapterContract`, importable from
   `pytest_agent_bdd.contract`, for adapter authors.
+- OpenAI Agents SDK adapter (`agent_integration = openai-agents`): final output, tool calls
+  paired with their outputs by call id, trace from run items including handoffs, token usage in
+  `metadata`, run exceptions reported through `status` and `error`.
