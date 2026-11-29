@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Makefile` with the common commands (`setup`, `lint`, `format`, `test`, `build`,
+  documentation, `clean`, `rebase`, `push`); `AGENTS.md` and `CONTRIBUTING.md` point to it.
 - Project created from the design conversation of 26 November 2026
   (docs/conversation/2026-11-26-gherkin-evaluation-contracts.md).
 - Normalized `AgentExecution` / `ToolCall` model and `AgentAdapter` protocol.

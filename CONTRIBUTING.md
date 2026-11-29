@@ -6,19 +6,19 @@ realistic examples, and feedback from people testing real agents.
 ## Development setup
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest          # unit tests + the customer-support example
-ruff check . && ruff format --check .
+make setup      # creates .venv with uv and installs the dev and docs extras
+make test       # unit tests + the customer-support example
+make lint       # ruff check and ruff format --check
+make format     # apply ruff formatting
 ```
+
+Run `make` without arguments to list all targets.
 
 ## Documentation site
 
 ```bash
-pip install -e ".[docs]"
-python scripts/generate_reference.py   # writes docs/reference.md from docstrings
-npm ci
-npm run dev                            # or: npm run build
+make serve-documentation   # generates docs/reference.md, then serves with hot reload
+make build-documentation   # same generation, then a production build
 ```
 
 ## Ground rules

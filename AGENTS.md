@@ -4,6 +4,25 @@
 
 Status: `0.1.0.dev1` — the API is being designed in the open.
 
+## The Makefile is the toolbox
+
+Drive common tasks through `make`; do not call the underlying tools directly. Run `make` without arguments to list the targets.
+
+| Target | Action |
+| --- | --- |
+| `make setup` | Create `.venv` with `uv` and install the package with the `dev` and `docs` extras |
+| `make lint` | Ruff check and Ruff format check on the whole repository, as CI does |
+| `make format` | Format Python code with Ruff |
+| `make test` | Run the pytest suite |
+| `make build` | Build the wheel and sdist (version from the git tag) |
+| `make build-documentation` | Generate the API reference and build the VitePress site |
+| `make serve-documentation` | Generate the API reference and serve the site with hot reload |
+| `make clean` | Remove build artifacts and caches |
+| `make rebase` | Rebase local commits onto `main` on the git remote |
+| `make push` | Rebase, then push |
+
+Requirements: Python 3.10+, [`uv`](https://docs.astral.sh/uv/), and Node.js for the documentation site.
+
 ## Repository layout
 
 ```text
@@ -23,22 +42,14 @@ pytest-agent-bdd/
 ├── tests/                  # pytest suite
 ├── docs/                   # VitePress site: guides, design docs, generated reference
 ├── scripts/                # generate_reference.py (API reference from docstrings)
+├── Makefile                # the single toolbox
 ├── pyproject.toml          # metadata, deps, entry points (hatchling, tag-driven)
 └── CHANGELOG.md            # unreleased changes tracked here
 ```
 
 ## Documentation site
 
-The site in `docs/` is built with VitePress. The API reference `docs/reference.md` is generated from docstrings and not committed.
-
-```shell
-$ pip install -e ".[docs]"
-$ python scripts/generate_reference.py
-$ npm ci
-$ npm run dev      # hot reload at localhost:5173/pytest-agent-bdd/
-$ npm run build    # fails on dead links
-$ npm run preview
-```
+The site in `docs/` is built with VitePress. The API reference `docs/reference.md` is generated from docstrings and not committed. `make build-documentation` generates it and builds the site (fails on dead links); `make serve-documentation` serves it with hot reload at `localhost:5173/pytest-agent-bdd/`.
 
 ## Development conventions
 
@@ -59,10 +70,10 @@ $ npm run preview
 ## Running tests and checks
 
 ```shell
-$ pip install -e ".[dev]"
-$ pytest                          # core tests + customer-support example
-$ ruff check src/ tests/          # lint
-$ ruff format src/ tests/         # format
+$ make setup      # create .venv and install the dev and docs extras
+$ make test       # core tests + customer-support example
+$ make lint       # Ruff lint and format check
+$ make format     # apply Ruff formatting
 ```
 
 ## Key design rules

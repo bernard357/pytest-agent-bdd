@@ -1,0 +1,60 @@
+help:
+	@echo "Common commands:"
+	@echo "$$ make setup     - Create the venv with uv and install the dev and docs extras"
+	@echo "$$ make lint      - Run Ruff lint and format checks, as CI does"
+	@echo "$$ make format    - Format Python code with Ruff"
+	@echo "$$ make test      - Run the pytest suite"
+	@echo "$$ make build     - Build the wheel and sdist with uv"
+	@echo "$$ make build-documentation - Generate the API reference and build the VitePress site"
+	@echo "$$ make serve-documentation - Generate the API reference and serve the site locally"
+	@echo "$$ make clean     - Remove build artifacts and caches"
+	@echo "$$ make rebase    - Rebase onto main from the git remote"
+	@echo "$$ make push      - Rebase onto main and push commits to git remote"
+	@echo " ... and you have access to git, uv, ruff and pytest directly as well."
+
+# combine lines of each target
+.ONESHELL:
+.PHONY: help setup lint format test build build-documentation \
+	serve-documentation generate-reference clean rebase push
+
+setup:
+	@command -v uv >/dev/null || { echo "ERROR: uv not found - see https://docs.astral.sh/uv/"; exit 1; }
+	@command -v npm >/dev/null || echo "WARNING: npm not found - needed for the documentation site"
+	uv venv --clear
+	uv pip install --python .venv/bin/python -e ".[dev,docs]"
+
+lint:
+	@echo "Running Ruff linter..."
+	.venv/bin/ruff check --extend-exclude tmp .
+	@echo "Running Ruff format check..."
+	.venv/bin/ruff format --check --extend-exclude tmp .
+
+format:
+	.venv/bin/ruff format --extend-exclude tmp .
+
+test:
+	.venv/bin/pytest
+
+build:
+	uv build
+
+generate-reference:
+	.venv/bin/python scripts/generate_reference.py
+	npm ci
+
+build-documentation: generate-reference
+	npm run build
+
+serve-documentation: generate-reference
+	npm run dev
+
+clean:
+	rm -rf dist build docs/.vitepress/dist docs/.vitepress/cache
+	rm -rf .pytest_cache .ruff_cache .mypy_cache
+	find . -name __pycache__ -type d -not -path './.venv/*' -not -path './node_modules/*' -prune -exec rm -rf {} +
+
+rebase:
+	git pull --rebase origin main
+
+push: rebase
+	git push
