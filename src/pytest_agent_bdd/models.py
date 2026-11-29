@@ -40,13 +40,16 @@ class AgentExecution:
 
     @property
     def succeeded(self) -> bool:
+        """True when the run completed and recorded no error."""
         return self.status == COMPLETED and self.error is None
 
     @property
     def tool_names(self) -> list[str]:
+        """Names of the tools called, in invocation order."""
         return [call.name for call in self.tool_calls]
 
     def calls_to(self, name: str) -> list[ToolCall]:
+        """Every call to the tool ``name``, in invocation order."""
         return [call for call in self.tool_calls if call.name == name]
 
     def summary(self, max_trace: int = 10) -> str:

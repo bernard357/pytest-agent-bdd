@@ -17,14 +17,17 @@
 - Judge bias tests: paraphrase, verbosity and position, with optional dataset fields
   `paraphrases` and `decisive_sentence`, flip-rate thresholds and three Gherkin steps.
 - Customer-support example runnable without an API key.
+- Documentation site (MkDocs Material, GitHub Pages) with getting started, adapter, judge and
+  judge validation guides, an API reference generated from docstrings, and a VHS terminal
+  recording (`docs/demo.tape`) of a scenario that passes, then fails with diagnostics.
 - LangGraph adapter: node-level trace from `stream(stream_mode=["updates", "values"])`,
   tool calls paired with their `ToolMessage` result and error, partial trace kept on failure;
   tested with deterministic graphs in CI. Replaces the skeleton.
+- Shared adapter contract test suite: `AdapterContract`, importable from
+  `pytest_agent_bdd.contract`, for adapter authors.
 - Pass-rate assertions: `When I ask "<text>" <n> times`, `When the agent is run <n> times`,
   aggregate Then steps ("at least K / P% of the runs ..."), the `agent_executions` fixture
   and the `assert_pass_rate` helper.
-- Shared adapter contract test suite: `AdapterContract`, importable from
-  `pytest_agent_bdd.contract`, for adapter authors.
 - OpenAI Agents SDK adapter (`agent_integration = openai-agents`): final output, tool calls
   paired with their outputs by call id, trace from run items including handoffs, token usage in
   `metadata`, run exceptions reported through `status` and `error`.

@@ -18,7 +18,9 @@ class AgentAdapter(Protocol):
     agent failure is never confused with a failed assertion.
     """
 
-    def run(self, input: Any) -> AgentExecution: ...
+    def run(self, input: Any) -> AgentExecution:
+        """Run the agent on ``input`` and return the normalized record of that run."""
+        ...
 
 
 class ToolRecorder:

@@ -14,6 +14,8 @@ from ..models import Judgment
 
 @runtime_checkable
 class Judge(Protocol):
+    """Anything that can judge an answer: an LLM, a function, a service or a human."""
+
     def evaluate(
         self,
         *,
@@ -21,7 +23,9 @@ class Judge(Protocol):
         actual: str,
         expected: str,
         context: dict[str, Any] | None = None,
-    ) -> Judgment: ...
+    ) -> Judgment:
+        """Judge ``actual`` against ``expected`` and return a normalized verdict."""
+        ...
 
 
 class JudgeContractError(AssertionError):
@@ -29,6 +33,7 @@ class JudgeContractError(AssertionError):
 
 
 def get_judge(judges: dict[str, Any], name: str) -> Judge:
+    """Look up a registered judge by name, failing with the list of available names."""
     if name not in judges:
         raise JudgeContractError(
             f"Judge '{name}' is not registered. Available judges: {sorted(judges) or 'none'}. "

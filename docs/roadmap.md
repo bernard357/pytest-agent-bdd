@@ -25,12 +25,12 @@ Acceptance testing first; judge validation is the second adoption wave.
 - [x] Prompt-injection and repeatability robustness tests
 - [x] End-to-end customer-support example (deterministic)
 - [x] LangGraph adapter: node-level trace via streaming, tested in CI with the extra
-- [ ] Shared adapter contract test suite (for contributors' adapters)
+- [x] Shared adapter contract test suite (for contributors' adapters)
 - [x] Paraphrase, position, verbosity bias tests
 - [x] OpenAI Agents SDK adapter: run items to trace, tool calls paired by call id, usage
 - [ ] Optional LLM-backed variant of the example
-- [ ] Docs site: getting started, adapter guide, judge guide, judge validation guide
-- [ ] Terminal recording: scenario passes, agent changes, scenario fails with diagnostics
+- [x] Docs site: getting started, adapter guide, judge guide, judge validation guide
+- [x] Terminal recording: scenario passes, agent changes, scenario fails with diagnostics
 - [ ] PyPI release
 
 ## Size estimate (V1)

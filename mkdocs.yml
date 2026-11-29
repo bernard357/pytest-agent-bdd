@@ -1,0 +1,37 @@
+site_name: pytest-agent-bdd
+site_description: Behavioral acceptance testing for AI agents with Gherkin and pytest.
+site_url: https://bernard357.github.io/pytest-agent-bdd/
+repo_url: https://github.com/bernard357/pytest-agent-bdd
+repo_name: bernard357/pytest-agent-bdd
+docs_dir: docs
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+exclude_docs: |
+  conversation/
+  contributors.md
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Guides:
+      - Writing an adapter: guides/adapters.md
+      - Writing a judge: guides/judges.md
+      - Validating a judge: guides/judge-validation.md
+  - Reference: reference.md
+  - Design:
+      - Problem statement: problem-statement.md
+      - Architecture: architecture.md
+      - Roadmap: roadmap.md
+      - Literature: literature.md
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - tables
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]

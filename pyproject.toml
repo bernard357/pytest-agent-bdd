@@ -27,6 +27,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/bernard357/pytest-agent-bdd"
 Repository = "https://github.com/bernard357/pytest-agent-bdd"
+Documentation = "https://bernard357.github.io/pytest-agent-bdd/"
 Issues = "https://github.com/bernard357/pytest-agent-bdd/issues"
 Changelog = "https://github.com/bernard357/pytest-agent-bdd/blob/main/CHANGELOG.md"
 
@@ -36,6 +37,7 @@ Changelog = "https://github.com/bernard357/pytest-agent-bdd/blob/main/CHANGELOG.
 langgraph = ["langgraph>=0.2"]
 crewai = ["crewai>=0.80"]
 openai-agents = ["openai-agents>=0.1"]
+docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26"]
 dev = ["ruff>=0.6", "mypy>=1.10", "hatch>=1.12", "twine>=5.0"]
 
 [project.entry-points.pytest11]

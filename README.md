@@ -16,6 +16,8 @@ Feature: Customer support agent handles refunds
     And the "check_refund_eligibility" tool should be invoked before the "process_refund" tool
 ```
 
+![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/docs/assets/demo.gif)
+
 > Status: pre-alpha (0.1.0.dev1). The API is being designed in the open — see
 > [docs/roadmap.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/roadmap.md).
 
@@ -276,6 +278,8 @@ shared `AdapterContract` suite, described in
 | CrewAI | Open for a community maintainer |
 
 ## Documentation
+
+- [Documentation site](https://bernard357.github.io/pytest-agent-bdd/): getting started, adapter, judge and judge validation guides, API reference
 
 - [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/problem-statement.md)
 - [Architecture and design decisions](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/architecture.md)
