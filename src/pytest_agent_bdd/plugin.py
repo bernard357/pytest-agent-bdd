@@ -121,6 +121,12 @@ def agent_execution(agent_session: AgentSession, agent_input: Any) -> AgentExecu
 
 
 @pytest.fixture
+def agent_executions(agent_session: AgentSession) -> list[AgentExecution]:
+    """Every execution of the scenario, in order; the pass-rate steps read this."""
+    return agent_session.executions
+
+
+@pytest.fixture
 def agent_result(agent_execution: AgentExecution) -> Any:
     return agent_execution.output
 

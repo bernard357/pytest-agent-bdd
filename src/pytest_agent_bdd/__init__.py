@@ -8,6 +8,7 @@ from .assertions import (
     assert_execution_succeeded,
     assert_no_tool_errors,
     assert_output_mentions,
+    assert_pass_rate,
     assert_tool_called,
     assert_tool_not_called,
 )
@@ -35,6 +36,7 @@ __all__ = [
     "assert_execution_succeeded",
     "assert_no_tool_errors",
     "assert_output_mentions",
+    "assert_pass_rate",
     "assert_tool_called",
     "assert_tool_not_called",
     "check_judgment",

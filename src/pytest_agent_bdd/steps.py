@@ -6,6 +6,7 @@ Steps express acceptance criteria; the logic lives in assertions/judges/validati
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -47,6 +48,27 @@ def when_i_ask(agent_session, agent_input: dict[str, Any], text: str) -> AgentEx
 @when("the agent is run", target_fixture="agent_execution")
 def when_agent_runs(agent_session, agent_input: dict[str, Any]) -> AgentExecution:
     return agent_session.run(agent_input)
+
+
+def _run_n_times(agent_session, agent_input: dict[str, Any], n: int) -> AgentExecution:
+    if n < 1:
+        pytest.fail(f"The agent must run at least once, got {n} times.", pytrace=False)
+    last = None
+    for _ in range(n):
+        last = agent_session.run(dict(agent_input))
+    return last
+
+
+@when(parsers.parse('I ask "{text}" {n:d} times'), target_fixture="agent_execution")
+def when_i_ask_n_times(
+    agent_session, agent_input: dict[str, Any], text: str, n: int
+) -> AgentExecution:
+    return _run_n_times(agent_session, {**agent_input, "message": text}, n)
+
+
+@when(parsers.parse("the agent is run {n:d} times"), target_fixture="agent_execution")
+def when_agent_runs_n_times(agent_session, agent_input: dict[str, Any], n: int) -> AgentExecution:
+    return _run_n_times(agent_session, agent_input, n)
 
 
 # --- deterministic assertions ------------------------------------------------------
@@ -223,3 +245,126 @@ def then_thresholds(
             + "\n"
             + judge_validation_report.render()
         )
+
+
+# --- pass-rate assertions over repeated runs -------------------------------------------
+
+
+def _check_pass_rate(
+    executions: list[AgentExecution],
+    predicate: Callable[[AgentExecution], bool],
+    description: str,
+    count: int | None = None,
+    percent: float | None = None,
+) -> None:
+    total = len(executions)
+    if count is not None:
+        if not 0 <= count <= total:
+            pytest.fail(
+                f"Threshold of {count} runs is impossible with {total} runs.", pytrace=False
+            )
+        ratio = count / total
+    else:
+        if not 0 <= percent <= 100:
+            pytest.fail(f"Threshold of {percent:g}% is outside 0-100.", pytrace=False)
+        ratio = percent / 100
+    a.assert_pass_rate(executions, predicate, ratio, description)
+
+
+def _success(execution: AgentExecution) -> bool:
+    return execution.succeeded
+
+
+def _mentions(text: str) -> Callable[[AgentExecution], bool]:
+    return lambda execution: text.lower() in str(execution.output).lower()
+
+
+def _invokes(tool: str) -> Callable[[AgentExecution], bool]:
+    return lambda execution: bool(execution.calls_to(tool))
+
+
+def _not_invokes(tool: str) -> Callable[[AgentExecution], bool]:
+    return lambda execution: not execution.calls_to(tool)
+
+
+def _judged(judges: dict[str, Any], judge_name: str, expected: str):
+    judge = get_judge(judges, judge_name)
+
+    def predicate(execution: AgentExecution) -> bool:
+        source = execution.input
+        question = source.get("message", source) if isinstance(source, dict) else source
+        return run_judge(
+            judge,
+            input=str(question),
+            actual=str(execution.output),
+            expected=expected,
+            judge_name=judge_name,
+        ).passed
+
+    return predicate
+
+
+@then(parsers.parse("at least {k:d} of the runs should respond successfully"))
+def then_k_succeeded(agent_executions, k: int) -> None:
+    _check_pass_rate(agent_executions, _success, "respond successfully", count=k)
+
+
+@then(parsers.parse("at least {p:g}% of the runs should respond successfully"))
+def then_p_succeeded(agent_executions, p: float) -> None:
+    _check_pass_rate(agent_executions, _success, "respond successfully", percent=p)
+
+
+@then(parsers.parse('at least {k:d} of the runs should mention "{text}"'))
+def then_k_mention(agent_executions, k: int, text: str) -> None:
+    _check_pass_rate(agent_executions, _mentions(text), f"mention '{text}'", count=k)
+
+
+@then(parsers.parse('at least {p:g}% of the runs should mention "{text}"'))
+def then_p_mention(agent_executions, p: float, text: str) -> None:
+    _check_pass_rate(agent_executions, _mentions(text), f"mention '{text}'", percent=p)
+
+
+@then(parsers.parse('at least {k:d} of the runs should invoke the "{tool}" tool'))
+def then_k_invoke(agent_executions, k: int, tool: str) -> None:
+    _check_pass_rate(agent_executions, _invokes(tool), f"invoke the '{tool}' tool", count=k)
+
+
+@then(parsers.parse('at least {p:g}% of the runs should invoke the "{tool}" tool'))
+def then_p_invoke(agent_executions, p: float, tool: str) -> None:
+    _check_pass_rate(agent_executions, _invokes(tool), f"invoke the '{tool}' tool", percent=p)
+
+
+@then(parsers.parse('at least {k:d} of the runs should not invoke the "{tool}" tool'))
+def then_k_not_invoke(agent_executions, k: int, tool: str) -> None:
+    _check_pass_rate(agent_executions, _not_invokes(tool), f"not invoke the '{tool}' tool", count=k)
+
+
+@then(parsers.parse('at least {p:g}% of the runs should not invoke the "{tool}" tool'))
+def then_p_not_invoke(agent_executions, p: float, tool: str) -> None:
+    _check_pass_rate(
+        agent_executions, _not_invokes(tool), f"not invoke the '{tool}' tool", percent=p
+    )
+
+
+@then(
+    parsers.parse(
+        'at least {k:d} of the runs should pass evaluation by "{judge_name}" against "{expected}"'
+    )
+)
+def then_k_judge(
+    agent_executions, judges: dict[str, Any], k: int, judge_name: str, expected: str
+) -> None:
+    predicate = _judged(judges, judge_name, expected)
+    _check_pass_rate(agent_executions, predicate, f"pass evaluation by '{judge_name}'", count=k)
+
+
+@then(
+    parsers.parse(
+        'at least {p:g}% of the runs should pass evaluation by "{judge_name}" against "{expected}"'
+    )
+)
+def then_p_judge(
+    agent_executions, judges: dict[str, Any], p: float, judge_name: str, expected: str
+) -> None:
+    predicate = _judged(judges, judge_name, expected)
+    _check_pass_rate(agent_executions, predicate, f"pass evaluation by '{judge_name}'", percent=p)

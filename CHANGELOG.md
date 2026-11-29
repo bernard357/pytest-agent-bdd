@@ -20,3 +20,6 @@
 - LangGraph adapter: node-level trace from `stream(stream_mode=["updates", "values"])`,
   tool calls paired with their `ToolMessage` result and error, partial trace kept on failure;
   tested with deterministic graphs in CI. Replaces the skeleton.
+- Pass-rate assertions: `When I ask "<text>" <n> times`, `When the agent is run <n> times`,
+  aggregate Then steps ("at least K / P% of the runs ..."), the `agent_executions` fixture
+  and the `assert_pass_rate` helper.

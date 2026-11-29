@@ -39,3 +39,8 @@ Feature: Customer support agent handles refunds
   Scenario: Escalate requests it cannot handle
     When I ask "My parcel arrived damaged and the box was wet"
     Then the agent should invoke the "escalate" tool
+
+  Scenario: Refund requests reliably check eligibility
+    When I ask "Please refund order ORD-123" 5 times
+    Then at least 4 of the runs should respond successfully
+    And at least 80% of the runs should invoke the "check_refund_eligibility" tool

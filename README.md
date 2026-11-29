@@ -101,6 +101,7 @@ order and a trace excerpt — no need to inspect Python objects.
 | `agent` | Agent under test — override it in `conftest.py` |
 | `agent_input` | Mutable scenario input filled by Given steps |
 | `agent_execution` | Normalized record of the latest run (`AgentExecution`) |
+| `agent_executions` | Every run of the scenario, in order (used by pass-rate steps) |
 | `agent_result` | Final output |
 | `agent_trace` | Execution trajectory |
 | `tool_calls` | Tool invocation records (`ToolCall`) |
@@ -130,6 +131,41 @@ Then the response should pass evaluation by "<judge>" against "<expected>"
 
 The same checks are available in Python: `assert_tool_called`, `assert_tool_not_called`,
 `assert_called_before`, `assert_execution_succeeded`, `assert_no_tool_errors`.
+
+### Pass rate across repeated runs
+
+Agents are non-deterministic, so one run proves little. Run the same input N times and
+assert on how many runs satisfy a criterion:
+
+```gherkin
+When I ask "<text>" <n> times
+When the agent is run <n> times
+Then at least <k> of the runs should respond successfully
+Then at least <p>% of the runs should mention "<text>"
+Then at least <k> of the runs should invoke the "<tool>" tool
+Then at least <p>% of the runs should not invoke the "<tool>" tool
+Then at least <k> of the runs should pass evaluation by "<judge>" against "<expected>"
+```
+
+Every aggregate step exists in a "K of the runs" and a "P% of the runs" form. All runs are
+kept in `agent_executions`, and `agent_execution` is the last run, so single-run steps still
+work afterwards. A run where the agent itself fails counts as not passing. An impossible
+threshold (`K` above the number of runs, `P` outside 0-100, fewer than one run) fails with a
+clear message. When the threshold is not met, the failure lists each run's status, output
+and tool calls.
+
+For any other criterion, use the Python helper:
+
+```python
+from pytest_agent_bdd import assert_pass_rate
+
+assert_pass_rate(
+    agent_executions,
+    lambda execution: "refund" in str(execution.output),
+    min_ratio=0.8,
+    description="mention the refund",
+)
+```
 
 ## Custom judges
 
