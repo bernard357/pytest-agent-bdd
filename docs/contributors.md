@@ -33,7 +33,8 @@ Most valuable: someone who maintains a real agent application and can test the p
 > **Scope:** `CrewAIAdapter`; capture output; normalize tool calls where available; report
 > framework errors via `status`/`error`; unit tests with a mocked or deterministic execution.
 > **Acceptance criteria:** passes the shared adapter contract tests; no mandatory CrewAI
-> dependency in core; runnable example; documented trace-extraction limitations.
+> dependency in core; runnable example; documented trace-extraction limitations; the pull
+> request adds the `crewai` extra to `pyproject.toml` and the `BUILTIN_INTEGRATIONS` entry.
 > **Effort:** 1–3 days.
 
 ## Channels

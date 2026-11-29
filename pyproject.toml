@@ -35,7 +35,6 @@ Changelog = "https://github.com/bernard357/pytest-agent-bdd/blob/main/CHANGELOG.
 # Framework integrations are extras: they install dependencies only.
 # Activation happens lazily through pytest_agent_bdd.integrations.load_adapter().
 langgraph = ["langgraph>=0.2"]
-crewai = ["crewai>=0.80"]
 openai-agents = ["openai-agents>=0.1"]
 strands = ["strands-agents>=1.0"]
 pydantic-ai = ["pydantic-ai-slim>=2.0"]

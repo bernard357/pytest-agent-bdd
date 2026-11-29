@@ -34,7 +34,7 @@ pytest-agent-bdd/
 │   ├── cassettes.py        # cassette files for recording and replaying agent executions
 │   ├── contract.py         # AdapterContract: reusable test suite for adapter authors
 │   ├── assertions.py       # assert_tool_called, assert_called_before, etc.
-│   ├── models.py           # AgentExecution, ToolCall, Judgment pydantic models
+│   ├── models.py           # AgentExecution, ToolCall, Judgment dataclasses
 │   ├── judges/             # judge contract and built-in judges
 │   ├── integrations/       # framework adapters (langgraph, openai-agents, strands, pydantic-ai, pi)
 │   └── validation/         # judge validation logic (accuracy, F1, kappa)
@@ -57,7 +57,7 @@ The site in `docs/` is built with VitePress. The API reference `docs/reference.m
 ## Development conventions
 
 - **Python 3.10+**, 100-character lines, Ruff for linting and formatting.
-- **Pydantic v2 `BaseModel`** for all data classes — no `@dataclass`.
+- **Standard-library dataclasses** for all data classes (`frozen=True` for value objects) — no Pydantic in the core; serialization goes through `to_dict()` / `from_dict()`.
 - **`X | None`, never `Optional[X]`**.
 - **src layout** — package lives in `src/pytest_agent_bdd/`; do not flatten it.
 - **Tag-driven releases** — version comes from the git tag via hatchling; no checked-in version string. Record changes in `CHANGELOG.md` under `## Unreleased`.

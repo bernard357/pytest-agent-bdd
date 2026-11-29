@@ -25,7 +25,8 @@ make build-documentation   # same generation, then a production build
 
 - The core never imports an agent framework. Framework code lives in
   `src/pytest_agent_bdd/integrations/<name>.py`, guarded by `require_dependency(...)`, and its
-  dependency is declared as an extra in `pyproject.toml`.
+  dependency is declared as an extra in `pyproject.toml`. An extra and its adapter land in the
+  same pull request: never declare an extra without an entry in `BUILTIN_INTEGRATIONS`.
 - Adapters return `AgentExecution` and report agent failures through `status`/`error`; they do
   not raise.
 - Steps stay thin: put logic in `assertions`, `judges` or `validation`.
