@@ -3,6 +3,10 @@
 ## Pending
 
 ### Added
+- Puppet agent: a purchasing assistant with a shared Gherkin contract in `fixtures/puppet/`
+  (happy, approved, failure and safety scenarios, with world files and a skill), a first
+  Pydantic AI implementation with a scripted model in `puppets/pydantic-ai/`, and
+  `documentation/puppet-workbook.md`.
 
 - Judge bias tests: paraphrase, verbosity and position, with optional dataset fields
   `paraphrases` and `decisive_sentence`, flip-rate thresholds and three Gherkin steps.

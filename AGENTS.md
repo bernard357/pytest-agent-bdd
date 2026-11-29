@@ -42,6 +42,9 @@ pytest-agent-bdd/
 │   ├── customer-support/   # runnable end-to-end example (no API key needed)
 │   ├── langgraph/          # LangGraph example, with recorded cassettes
 │   └── pi/                 # Pi example (needs the pi program)
+├── fixtures/puppet/        # the puppet contract: .feature files, worlds, skill
+├── puppets/                # one folder per framework implementation of the puppet
+│   └── pydantic-ai/        # src/ (agent) and test/ (bindings and tests), scripted model
 ├── tests/                  # pytest suite
 ├── documentation/          # VitePress site: guides, design docs, generated reference
 ├── scripts/                # generate_reference.py (API reference from docstrings)

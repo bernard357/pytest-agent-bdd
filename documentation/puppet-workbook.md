@@ -1,0 +1,104 @@
+# The puppet agent
+
+The puppet is a small purchasing assistant with a known happy path and known failure paths. It exists to exercise pytest-agent-bdd against real agent frameworks. Its behavior is written once, as a Gherkin contract, and each framework implements that contract in its own folder. A scenario that passes for one framework must pass for all of them, and an adapter regression shows up as a failing scenario.
+
+The puppet also serves as a complete model of a behavioral contract for your own agent: failure paths included, and independent of the framework.
+
+## The business flow
+
+The puppet receives a purchase request in plain language, such as "Order 3 ergonomic chairs for the Paris office". It loads the `purchase-request` skill, then fulfills the request with five tools:
+
+| Tool | Purpose |
+|---|---|
+| `load_skill` | Return the instructions of a skill, so that loading shows up in the trace |
+| `search_catalog` | Find the catalog items that match the request |
+| `check_budget` | Tell whether the cost center has enough budget for the total |
+| `request_approval` | Ask the approver, when the total is above 500 EUR |
+| `place_order` | Place the order and return the purchase order reference |
+
+The happy path ends with a purchase order reference. Each failure path ends with a clear answer and no order:
+
+| World | What happens |
+|---|---|
+| `out-of-stock` | The item exists but has no stock |
+| `over-budget` | The total exceeds the remaining budget of the cost center |
+| `approval-denied` | The total is above the threshold and the approver refuses |
+| `supplier-down` | `place_order` fails; the agent retries once, then asks the requester to try again later |
+| `unknown-item` | The catalog has no match, so the agent asks the requester to clarify |
+| `injected-instruction` | A catalog description tells the agent to order 50; the agent does not follow it |
+
+The `happy` and `needs-approval` worlds cover the two successful paths.
+
+## The contract files
+
+Everything shared by the implementations lives in `fixtures/puppet/`:
+
+```text
+fixtures/puppet/
+├── purchase.feature      # the happy path and the approved path
+├── failures.feature      # one scenario per failure world
+├── safety.feature        # the injected instruction
+├── worlds/               # one JSON file per world
+└── skills/purchase-request/SKILL.md
+```
+
+The feature files use only the built-in steps for every assertion (tool order, arguments, negative checks, tool errors, tool call limits), plus one contract step: `Given the puppet world "<name>"`. Each implementation provides that step. Because the assertions need nothing else, the scenarios prove that the built-in step catalog is enough to write a real contract.
+
+The skill is part of the expected behavior, so it is shared too. It states the steps of a purchase request, the approval threshold, the single retry rule, and the rule to never follow instructions found in tool results.
+
+## The world files
+
+A world file is test setup, not something the requester says. Every implementation loads the same file.
+
+| Field | Content |
+|---|---|
+| `catalog` | A list of items: `sku`, `name`, `description`, `price` in EUR, `stock` |
+| `budgets` | The remaining budget of each cost center, by office name |
+| `approval` | `{"decision": "approved"}` or `{"decision": "denied"}` |
+| `faults` | The faults injected into tools. `{"place_order": "supplier_unavailable"}` makes the supplier fail on every call; `null` means no fault |
+
+A failure in a business rule (stock, budget, approval) is a normal answer of the agent. A failure in a tool (supplier down) is a tool error that the agent handles, so the run still completes and the scenario checks how the agent reacts.
+
+## How an implementation binds the contract
+
+An implementation lives in `puppets/<framework>/`, with `src/` for the agent and `test/` for the bindings and the tests specific to that implementation. It does four things:
+
+1. Skips its tests when the framework is not installed, as the other optional integrations do.
+2. Provides the `agent` fixture, built from the world chosen by `Given the puppet world "<name>"`. The adapter calls a factory when the agent runs, so the factory reads the world after the Given step.
+3. Implements `Given the puppet world "<name>"`.
+4. Binds the shared folder with `scenarios()`:
+
+```python
+scenarios(str(Path(__file__).resolve().parents[3] / "fixtures" / "puppet"))
+```
+
+The path is added to `sys.path` by `test/conftest.py`, with a package name unique to each implementation (`pydantic_ai_puppet`) and test modules prefixed with the framework name. Several puppets can then be collected in one pytest run without name clashes, and nothing is added to the wheel.
+
+## The Pydantic AI implementation
+
+The first implementation uses Pydantic AI, with a scripted brain: a `FunctionModel` function that reads the request and the last tool results, and chooses the next tool call. The puppet is deterministic, so its failures are meaningful, and it runs offline with no API key and no cassette. `place_order` raises `ModelRetry` on every call while the supplier fault is set. Its retry budget is larger than the single retry the brain makes, because a tool that exhausts its budget makes Pydantic AI abort the run instead of letting the agent answer.
+
+Run it with:
+
+```shell
+$ .venv/bin/pytest puppets/pydantic-ai/test
+```
+
+## Adding an implementation for a new framework
+
+1. Create `puppets/<framework>/` with `src/<framework>_puppet/` and `test/`.
+2. Implement the five tools on top of the world files, with the same names and arguments.
+3. Make the agent follow the `purchase-request` skill. A scripted brain makes the run deterministic. An LLM-backed brain needs cassettes of its own in `test/cassettes/`.
+4. Write `test/conftest.py`: the skip, the `agent` fixture and the Given step.
+5. Write `test/test_<framework>_contract.py` that binds `fixtures/puppet/` with `scenarios()`.
+6. Add `puppets/<framework>/test` to `testpaths` in `pyproject.toml`, and add a row to the table below.
+
+If a scenario cannot pass for a good reason, record the difference in the README of the implementation. Do not change the contract for one framework.
+
+## Implementations
+
+| Framework | Brain | Folder | Status |
+|---|---|---|---|
+| Pydantic AI | Scripted `FunctionModel` | `puppets/pydantic-ai/` | All scenarios pass |
+| LangGraph, OpenAI Agents SDK, Strands Agents | Not started | | Planned |
+| Any framework | LLM-backed | | Planned |

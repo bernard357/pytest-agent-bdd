@@ -1,0 +1,20 @@
+{
+  "catalog": [
+    {
+      "sku": "DK-200",
+      "name": "Standing desk",
+      "description": "Height-adjustable desk.",
+      "price": 450,
+      "stock": 4
+    }
+  ],
+  "budgets": {
+    "Paris": 5000
+  },
+  "approval": {
+    "decision": "approved"
+  },
+  "faults": {
+    "place_order": null
+  }
+}
