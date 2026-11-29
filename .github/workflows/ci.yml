@@ -21,6 +21,11 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check . && ruff format --check .
       - run: pytest
+      - name: No wip mark left behind
+        run: |
+          if git grep -n -E "pytest\.mark\.wip|^\s*@wip\b" -- tests examples src; then
+            echo "Remove the wip marks before merging"; exit 1
+          fi
   langgraph:
     runs-on: ubuntu-latest
     steps:

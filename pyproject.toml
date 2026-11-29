@@ -64,7 +64,11 @@ packages = ["src/pytest_agent_bdd"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "examples/customer-support", "examples/langgraph", "examples/pi", "puppets/pydantic-ai/test"]
-addopts = "-ra"
+addopts = "-ra --strict-markers"
+markers = [
+    "wip: tests related to current work in progress (select with make test-wip)",
+    "slow: tests that take more than 200ms",
+]
 pytester_example_dir = "fixtures"
 
 [tool.ruff]

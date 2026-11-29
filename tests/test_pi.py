@@ -175,6 +175,7 @@ def test_a_non_zero_exit_fails_and_keeps_stderr(tmp_path):
     assert [c.name for c in execution.tool_calls] == ["read"]
 
 
+@pytest.mark.slow
 def test_a_timeout_fails_the_run_and_kills_the_process(tmp_path):
     started = time.monotonic()
     execution = run(tmp_path, mode="hang", timeout_s=0.5)

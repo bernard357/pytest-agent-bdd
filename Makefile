@@ -4,6 +4,7 @@ help:
 	@echo "$$ make lint      - Run Ruff lint and format checks, as CI does"
 	@echo "$$ make format    - Format Python code with Ruff"
 	@echo "$$ make test      - Run the pytest suite"
+	@echo "$$ make test-wip  - Run only the tests marked wip"
 	@echo "$$ make build     - Build the wheel and sdist with uv"
 	@echo "$$ make version   - Print the version computed from the git tags"
 	@echo "$$ make build-documentation - Generate the API reference and build the VitePress site"
@@ -15,7 +16,7 @@ help:
 
 # combine lines of each target
 .ONESHELL:
-.PHONY: help setup lint format test build version build-documentation \
+.PHONY: help setup lint format test test-wip build version build-documentation \
 	serve-documentation generate-reference clean rebase push
 
 setup:
@@ -35,6 +36,9 @@ format:
 
 test:
 	.venv/bin/pytest
+test-wip:
+	.venv/bin/pytest -m wip; status=$$?; \
+	if [ $$status -eq 5 ]; then echo "No test is marked wip"; exit 0; fi; exit $$status
 
 build:
 	uv build

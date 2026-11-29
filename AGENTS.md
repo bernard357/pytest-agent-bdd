@@ -14,6 +14,7 @@ Drive common tasks through `make`; do not call the underlying tools directly. Ru
 | `make lint` | Ruff check and Ruff format check on the whole repository, as CI does |
 | `make format` | Format Python code with Ruff |
 | `make test` | Run the pytest suite |
+| `make test-wip` | Run only the tests marked `wip` (the TDD loop) |
 | `make build` | Build the wheel and sdist (version from the git tag) |
 | `make build-documentation` | Generate the API reference and build the VitePress site |
 | `make serve-documentation` | Generate the API reference and serve the site with hot reload |
@@ -63,6 +64,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 - **Python 3.10+**, 100-character lines, Ruff for linting and formatting.
 - **Standard-library dataclasses** for all data classes (`frozen=True` for value objects) — no Pydantic in the core; serialization goes through `to_dict()` / `from_dict()`.
 - **`X | None`, never `Optional[X]`**.
+- **TDD with `wip`** — put `pytestmark = pytest.mark.wip` in impacted test files, or `@wip` on impacted scenarios in `.feature` files, run `make test-wip`, and remove the marks once green. CI fails when a mark is left in `tests/`, `examples/` or `src/`. Markers are strict: declare a new one in `[tool.pytest.ini_options]`.
 - **src layout** — package lives in `src/pytest_agent_bdd/`; do not flatten it.
 - **Tag-driven releases** — CalVer `vYYMMDD` tags (a second release of the day is `vYYMMDD.HHMMSS`); the version comes from the git tag via hatch-vcs, with no checked-in version string. Record changes in `CHANGES.md` under `## Pending`; `make version` prints the computed version.
 - **Test data lives in `fixtures/`** — data that is recorded, replayed, shared by several tests or longer than a few lines goes to `fixtures/<topic>/`; templated or short data stays inline, and example data stays in its example. See `fixtures/README.md`.
@@ -80,6 +82,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 ```shell
 $ make setup      # create .venv and install the dev and docs extras
 $ make test       # core tests + customer-support example
+$ make test-wip   # only the tests marked wip
 $ make lint       # Ruff lint and format check
 $ make format     # apply Ruff formatting
 ```

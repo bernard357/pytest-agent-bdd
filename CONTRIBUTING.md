@@ -8,11 +8,14 @@ realistic examples, and feedback from people testing real agents.
 ```bash
 make setup      # creates .venv with uv and installs the dev and docs extras
 make test       # unit tests + the customer-support example
+make test-wip   # only the tests marked wip
 make lint       # ruff check and ruff format --check
 make format     # apply ruff formatting
 ```
 
 Run `make` without arguments to list all targets.
+
+While you work on a change, put `pytestmark = pytest.mark.wip` in the impacted test files, or `@wip` on the impacted scenarios of a `.feature` file, and run `make test-wip`. Remove the marks once the tests pass: CI fails when one is left in `tests/`, `examples/` or `src/`.
 
 ## Documentation site
 

@@ -3,6 +3,8 @@
 ## Pending
 
 ### Added
+
+- Pytest configuration aligned with the sibling projects: `wip` and `slow` markers, `--strict-markers`, a `make test-wip` target, and a CI step that fails when a `wip` mark is left in `tests/`, `examples/` or `src/`.
 - Puppet agent: a purchasing assistant with a shared Gherkin contract in `fixtures/puppet/`
   (happy, approved, failure and safety scenarios, with world files and a skill), a first
   Pydantic AI implementation with a scripted model in `puppets/pydantic-ai/`, and
