@@ -5,9 +5,9 @@
   "description": "Documentation site for pytest-agent-bdd, built with VitePress and published to GitHub Pages",
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "dev": "vitepress dev documentation",
+    "build": "vitepress build documentation",
+    "preview": "vitepress preview documentation"
   },
   "devDependencies": {
     "mermaid": "^11.4.1",

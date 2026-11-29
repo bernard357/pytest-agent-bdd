@@ -53,7 +53,7 @@ serve-documentation: generate-reference
 	npm run dev
 
 clean:
-	rm -rf dist build docs/.vitepress/dist docs/.vitepress/cache
+	rm -rf dist build documentation/.vitepress/dist documentation/.vitepress/cache
 	rm -rf .pytest_cache .ruff_cache .mypy_cache
 	find . -name __pycache__ -type d -not -path './.venv/*' -not -path './node_modules/*' -prune -exec rm -rf {} +
 

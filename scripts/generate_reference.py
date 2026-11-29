@@ -1,4 +1,4 @@
-"""Generate docs/reference.md from the docstrings of the package, with griffe.
+"""Generate documentation/reference.md from the docstrings of the package, with griffe.
 
 Run before building the documentation site:
 
@@ -12,7 +12,7 @@ from pathlib import Path
 import griffe
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "docs" / "reference.md"
+OUTPUT = ROOT / "documentation" / "reference.md"
 PACKAGE = "pytest_agent_bdd"
 
 SECTIONS: list[tuple[str, list[str]]] = [

@@ -43,7 +43,7 @@ pytest-agent-bdd/
 │   ├── langgraph/          # LangGraph example, with recorded cassettes
 │   └── pi/                 # Pi example (needs the pi program)
 ├── tests/                  # pytest suite
-├── docs/                   # VitePress site: guides, design docs, generated reference
+├── documentation/          # VitePress site: guides, design docs, generated reference
 ├── scripts/                # generate_reference.py (API reference from docstrings)
 ├── Makefile                # the single toolbox
 ├── pyproject.toml          # metadata, deps, entry points (hatchling and hatch-vcs, tag-driven)
@@ -52,7 +52,7 @@ pytest-agent-bdd/
 
 ## Documentation site
 
-The site in `docs/` is built with VitePress. The API reference `docs/reference.md` is generated from docstrings and not committed. `make build-documentation` generates it and builds the site (fails on dead links); `make serve-documentation` serves it with hot reload at `localhost:5173/pytest-agent-bdd/`.
+The site in `documentation/` is built with VitePress. The API reference `documentation/reference.md` is generated from docstrings and not committed. `make build-documentation` generates it and builds the site (fails on dead links); `make serve-documentation` serves it with hot reload at `localhost:5173/pytest-agent-bdd/`.
 
 ## Development conventions
 

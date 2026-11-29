@@ -3,7 +3,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 
 // https://vitepress.dev/reference/site-config
 //
-// The site is built from docs/. docs/reference.md is generated from the
+// The site is built from documentation/. documentation/reference.md is generated from the
 // docstrings by scripts/generate_reference.py before the build.
 export default withMermaid(
   defineConfig({
@@ -33,7 +33,7 @@ export default withMermaid(
       ],
       editLink: {
         pattern:
-          'https://github.com/bernard357/pytest-agent-bdd/edit/main/docs/:path',
+          'https://github.com/bernard357/pytest-agent-bdd/edit/main/documentation/:path',
         text: 'Edit this page on GitHub',
       },
       sidebar: [

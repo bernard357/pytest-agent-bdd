@@ -16,10 +16,10 @@ Feature: Customer support agent handles refunds
     And the "check_refund_eligibility" tool should be invoked before the "process_refund" tool
 ```
 
-![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/docs/assets/demo.gif)
+![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/documentation/assets/demo.gif)
 
 > Status: pre-alpha. The API is being designed in the open — see
-> [docs/roadmap.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/roadmap.md).
+> [documentation/roadmap.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/roadmap.md).
 
 ## The problem
 
@@ -43,7 +43,7 @@ adapter as the only boundary with your agent framework.
 > How can we establish that an AI agent behaves correctly, not just that it produces a
 > plausible answer?
 
-Full statement: [docs/problem-statement.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/problem-statement.md).
+Full statement: [documentation/problem-statement.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/problem-statement.md).
 
 ## Installation
 
@@ -275,7 +275,7 @@ In replay mode, a missing cassette or an input with no recording fails the scena
 - Pull requests: `pytest --agent-replay`, with no API key.
 - On demand or on a schedule: `pytest --agent-record=all` with the key, then review the changed cassettes in a pull request.
 
-See the [recording guide](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/guides/record-replay.md) for the details.
+See the [recording guide](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/guides/record-replay.md) for the details.
 
 ## Running subsets
 
@@ -321,7 +321,7 @@ messages and paired by `tool_call_id`; a tool result with the outcome `failed` o
 For Pi, set `agent_integration = pi` and return a `PiAgent` (working folder, model, tools,
 skills, extensions) from `agent_under_test`. The adapter runs `pi --mode json` once per scenario
 and reads the tool calls, the final text and the usage from the event stream. Pi has no sandbox,
-so run it in a throwaway folder; see the [adapter guide](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/guides/adapters.md#pi).
+so run it in a throwaway folder; see the [adapter guide](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/guides/adapters.md#pi).
 
 Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
 entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
@@ -344,12 +344,12 @@ shared `AdapterContract` suite, described in
 - [Documentation site](https://bernard357.github.io/pytest-agent-bdd/): getting started, adapter, judge and judge validation guides, API reference
 - [Use cases](https://bernard357.github.io/pytest-agent-bdd/use-cases/): tested scenarios for tool order, pass rates, budgets, offline replay, judges and each framework
 
-- [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/problem-statement.md)
-- [Architecture and design decisions](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/architecture.md)
-- [Roadmap, sizing and adoption plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/roadmap.md)
-- [Contributor recruitment plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/contributors.md)
-- [Related literature](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/literature.md)
-- [Origin: the design conversation](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/conversation/)
+- [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/problem-statement.md)
+- [Architecture and design decisions](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/architecture.md)
+- [Roadmap, sizing and adoption plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/roadmap.md)
+- [Contributor recruitment plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/contributors.md)
+- [Related literature](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/literature.md)
+- [Origin: the design conversation](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/conversation/)
 
 ## Contributing
 

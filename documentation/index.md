@@ -4,7 +4,7 @@ __Test your AI agents like you test your software.__
 
 Write behavioral acceptance tests for AI agents using Gherkin and pytest. Test outputs, tool calls, execution traces and custom evaluation criteria, and validate the judges you rely on.
 
-![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/docs/assets/demo.gif)
+![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/documentation/assets/demo.gif)
 
 ```gherkin
 Feature: Customer support agent handles refunds

@@ -9,7 +9,7 @@
 - Documentation site (VitePress, GitHub Pages) with getting started, adapter, judge and
   judge validation guides, an API reference generated from docstrings with griffe
   (`scripts/generate_reference.py`), and a VHS terminal
-  recording (`docs/demo.tape`) of a scenario that passes, then fails with diagnostics.
+  recording (`documentation/demo.tape`) of a scenario that passes, then fails with diagnostics.
 - LangGraph adapter: node-level trace from `stream(stream_mode=["updates", "values"])`,
   tool calls paired with their `ToolMessage` result and error, partial trace kept on failure;
   tested with deterministic graphs in CI. Replaces the skeleton of `v0.1.0.dev1`.
@@ -50,11 +50,12 @@
   documentation, `clean`, `rebase`, `push`); `AGENTS.md` and `CONTRIBUTING.md` point to it.
 
 ### Changed
+- Renamed the `docs/` folder to `documentation/`, with the VitePress site, the build scripts, the workflow and every link following.
 
 - Documentation brought in line with the code: absolute links in `README.md` (with
   `tests/test_readme_links.py` to keep them so), a single "Recording and replaying runs"
-  sidebar entry, module map and decisions D17 to D19 in `docs/architecture.md`, finished
-  releases no longer "Scaffolded" in `docs/roadmap.md`, and the layout in `AGENTS.md`.
+  sidebar entry, module map and decisions D17 to D19 in `documentation/architecture.md`, finished
+  releases no longer "Scaffolded" in `documentation/roadmap.md`, and the layout in `AGENTS.md`.
 - Version derived from `vYYMMDD` git tags with `hatch-vcs`; the changelog is now
   `CHANGES.md` with a `## Pending` section; the roadmap lists capability milestones
   instead of numbered releases.
@@ -70,7 +71,7 @@
 First release on PyPI.
 
 - Project created from the design conversation of 26 November 2026
-  (docs/conversation/2026-11-26-gherkin-evaluation-contracts.md).
+  (documentation/conversation/2026-11-26-gherkin-evaluation-contracts.md).
 - Normalized `AgentExecution` / `ToolCall` model and `AgentAdapter` protocol.
 - `CallableAdapter` and `ToolRecorder` for custom Python agents.
 - pytest plugin: core fixtures, `agent_integration` and `judge_datasets_dir` ini options,

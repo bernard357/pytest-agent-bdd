@@ -17,7 +17,7 @@ Run `make` without arguments to list all targets.
 ## Documentation site
 
 ```bash
-make serve-documentation   # generates docs/reference.md, then serves with hot reload
+make serve-documentation   # generates documentation/reference.md, then serves with hot reload
 make build-documentation   # same generation, then a production build
 ```
 
@@ -78,7 +78,7 @@ make build-documentation   # same generation, then a production build
 
 Each integration has a maintainer who makes implementation decisions within the adapter
 contract. Major design decisions are discussed openly in issues; see
-[docs/architecture.md](docs/architecture.md).
+[documentation/architecture.md](documentation/architecture.md).
 
 ## Releasing
 

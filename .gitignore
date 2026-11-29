@@ -28,8 +28,8 @@ MANIFEST
 
 # Documentation site
 node_modules/
-docs/.vitepress/cache/
-docs/reference.md
+documentation/.vitepress/cache/
+documentation/reference.md
 # Jupyter
 .ipynb_checkpoints/
 
