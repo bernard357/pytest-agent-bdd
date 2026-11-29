@@ -199,7 +199,7 @@ agent failures through `status`/`error` rather than raising.
 | Integration | Status |
 |---|---|
 | Custom Python agent | Built into core |
-| LangGraph | Skeleton (first-party target) |
+| LangGraph | Available (first-party) |
 | OpenAI Agents SDK | Planned |
 | CrewAI | Open for a community maintainer |
 

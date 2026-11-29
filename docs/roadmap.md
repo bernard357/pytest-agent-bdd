@@ -7,7 +7,7 @@ Acceptance testing first; judge validation is the second adoption wave.
 | Release | Scope | Status |
 |---|---|---|
 | 0.1 | Gherkin acceptance testing, fixtures, custom adapters | Scaffolded |
-| 0.2 | First framework integration (LangGraph), traces, tool assertions | Tool assertions done; LangGraph skeleton |
+| 0.2 | First framework integration (LangGraph), traces, tool assertions | Tool assertions and LangGraph adapter done |
 | 0.3 | Custom judges and basic judge validation | Scaffolded (binary metrics, injection, repeatability) |
 | 1.0 | Stable API, polished documentation, CI support | — |
 
@@ -24,7 +24,7 @@ Acceptance testing first; judge validation is the second adoption wave.
 - [x] Human-labelled JSONL datasets, binary metrics, validation report
 - [x] Prompt-injection and repeatability robustness tests
 - [x] End-to-end customer-support example (deterministic)
-- [ ] LangGraph adapter: node-level trace via streaming, tested in CI with the extra
+- [x] LangGraph adapter: node-level trace via streaming, tested in CI with the extra
 - [ ] Shared adapter contract test suite (for contributors' adapters)
 - [ ] Paraphrase, position, verbosity bias tests
 - [ ] Optional LLM-backed variant of the example

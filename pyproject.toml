@@ -51,7 +51,7 @@ agent_bdd_steps = "pytest_agent_bdd.steps"
 packages = ["src/pytest_agent_bdd"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "examples/customer-support"]
+testpaths = ["tests", "examples/customer-support", "examples/langgraph"]
 addopts = "-ra"
 
 [tool.ruff]

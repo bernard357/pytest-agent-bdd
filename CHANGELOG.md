@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0.dev0 — unreleased
+## Unreleased
 
 - Project created from the design conversation of 26 November 2026
   (docs/conversation/2026-11-26-gherkin-evaluation-contracts.md).
@@ -15,3 +15,6 @@
 - Judge validation: JSONL datasets, binary metrics, Cohen's kappa, per-category results,
   class-imbalance warnings, prompt-injection and repeatability tests.
 - Customer-support example runnable without an API key.
+- LangGraph adapter: node-level trace from `stream(stream_mode=["updates", "values"])`,
+  tool calls paired with their `ToolMessage` result and error, partial trace kept on failure;
+  tested with deterministic graphs in CI. Replaces the skeleton.
