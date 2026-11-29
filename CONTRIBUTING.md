@@ -12,6 +12,15 @@ pytest          # unit tests + the customer-support example
 ruff check . && ruff format --check .
 ```
 
+## Documentation site
+
+```bash
+pip install -e ".[docs]"
+python scripts/generate_reference.py   # writes docs/reference.md from docstrings
+npm ci
+npm run dev                            # or: npm run build
+```
+
 ## Ground rules
 
 - The core never imports an agent framework. Framework code lives in

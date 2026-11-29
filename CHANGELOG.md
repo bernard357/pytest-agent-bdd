@@ -17,8 +17,9 @@
 - Judge bias tests: paraphrase, verbosity and position, with optional dataset fields
   `paraphrases` and `decisive_sentence`, flip-rate thresholds and three Gherkin steps.
 - Customer-support example runnable without an API key.
-- Documentation site (MkDocs Material, GitHub Pages) with getting started, adapter, judge and
-  judge validation guides, an API reference generated from docstrings, and a VHS terminal
+- Documentation site (VitePress, GitHub Pages) with getting started, adapter, judge and
+  judge validation guides, an API reference generated from docstrings with griffe
+  (`scripts/generate_reference.py`), and a VHS terminal
   recording (`docs/demo.tape`) of a scenario that passes, then fails with diagnostics.
 - LangGraph adapter: node-level trace from `stream(stream_mode=["updates", "values"])`,
   tool calls paired with their `ToolMessage` result and error, partial trace kept on failure;

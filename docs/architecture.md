@@ -1,16 +1,19 @@
 # Architecture and design decisions
 
-```text
-Gherkin feature files              behavioral contract (WHAT must be true)
-        │
-pytest-bdd steps + fixtures        pytest_agent_bdd.steps / pytest_agent_bdd.plugin
-        │
-assertions · judges · validation   HOW it is checked
-        │
-AgentAdapter.run(input)            the only framework boundary
-        │  → AgentExecution        normalized: output, tool_calls, trace, state, status, error
-   ┌────┴──────────┬───────────────┐
-CallableAdapter  LangGraphAdapter  third-party (entry points)
+```mermaid
+flowchart TD
+    F["Gherkin feature files<br/>behavioral contract: WHAT must be true"]
+    S["pytest-bdd steps and fixtures<br/>pytest_agent_bdd.steps, pytest_agent_bdd.plugin"]
+    C["assertions, judges, validation<br/>HOW it is checked"]
+    A["AgentAdapter.run(input)<br/>the only framework boundary"]
+    E["AgentExecution<br/>output, tool_calls, trace, state, status, error"]
+    CA[CallableAdapter]
+    LG[LangGraphAdapter]
+    TP["third-party adapters (entry points)"]
+    F --> S --> C --> A --> E
+    E --> CA
+    E --> LG
+    E --> TP
 ```
 
 ## Module map

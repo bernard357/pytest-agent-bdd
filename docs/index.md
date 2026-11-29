@@ -32,5 +32,8 @@ $ pip install pytest-agent-bdd
 - [Reference](reference.md): the Python API, generated from docstrings.
 - [Problem statement](problem-statement.md): why this project exists.
 
-!!! note "Status"
-    Pre-alpha. The API is being designed in the open. See the [roadmap](roadmap.md).
+
+
+::: info Status
+Pre-alpha. The API is being designed in the open. See the [roadmap](roadmap.md).
+:::

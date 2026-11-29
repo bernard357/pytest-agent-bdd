@@ -20,13 +20,16 @@ coverage.xml
 .mypy_cache/
 
 # Build and packaging
-site/
 dist/
 build/
 *.egg-info/
 *.egg
 MANIFEST
 
+# Documentation site
+node_modules/
+docs/.vitepress/cache/
+docs/reference.md
 # Jupyter
 .ipynb_checkpoints/
 

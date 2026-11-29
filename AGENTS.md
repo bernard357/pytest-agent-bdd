@@ -21,9 +21,23 @@ pytest-agent-bdd/
 ├── examples/
 │   └── customer-support/   # runnable end-to-end example (no API key needed)
 ├── tests/                  # pytest suite
-├── docs/                   # design docs: problem-statement, architecture, roadmap
+├── docs/                   # VitePress site: guides, design docs, generated reference
+├── scripts/                # generate_reference.py (API reference from docstrings)
 ├── pyproject.toml          # metadata, deps, entry points (hatchling, tag-driven)
 └── CHANGELOG.md            # unreleased changes tracked here
+```
+
+## Documentation site
+
+The site in `docs/` is built with VitePress. The API reference `docs/reference.md` is generated from docstrings and not committed.
+
+```shell
+$ pip install -e ".[docs]"
+$ python scripts/generate_reference.py
+$ npm ci
+$ npm run dev      # hot reload at localhost:5173/pytest-agent-bdd/
+$ npm run build    # fails on dead links
+$ npm run preview
 ```
 
 ## Development conventions
