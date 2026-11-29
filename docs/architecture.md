@@ -9,10 +9,12 @@ flowchart TD
     E["AgentExecution<br/>output, tool_calls, trace, state, status, error"]
     CA[CallableAdapter]
     LG[LangGraphAdapter]
+    FW["OpenAI Agents, Strands, Pydantic AI, Pi adapters"]
     TP["third-party adapters (entry points)"]
     F --> S --> C --> A --> E
     E --> CA
     E --> LG
+    E --> FW
     E --> TP
 ```
 
@@ -25,7 +27,14 @@ flowchart TD
 | `assertions.py` | Assertion helpers with diagnostic failure messages |
 | `plugin.py` | ini options, markers, built-in fixtures |
 | `steps.py` | Built-in Gherkin step library (auto-registered plugin) |
-| `integrations/` | Lazy loading, dependency detection, entry-point discovery, LangGraph |
+| `contract.py` | `AdapterContract`: reusable test suite for adapter authors |
+| `cassettes.py` | Cassette files: saved executions, keyed by input hash, for record and replay |
+| `integrations/` | Lazy loading, dependency detection, entry-point discovery |
+| `integrations/langgraph.py` | LangGraph adapter, node-level trace from streamed updates |
+| `integrations/openai_agents.py` | OpenAI Agents SDK adapter, from the run items |
+| `integrations/strands.py` | Strands Agents adapter, from the conversation messages |
+| `integrations/pydantic_ai.py` | Pydantic AI adapter, from the run messages |
+| `integrations/pi.py` | Pi adapter, from the `pi --mode json` event stream |
 | `judges/` | `Judge` protocol, registry lookup, judge contract checks |
 | `validation/` | Datasets, metrics, reports, robustness tests |
 
@@ -91,6 +100,27 @@ twice. Consistency is not accuracy: repeatability is reported separately.
 
 **D16 — Configurable, illustrative thresholds.** `judge_validation_config` defaults are
 placeholders; set them from the cost of false acceptance vs false rejection.
+
+**D17 — One contract suite for every adapter.** `AdapterContract` checks only what every
+framework can satisfy: a completed run, a failure reported through `status` and `error`
+instead of an exception, and tool calls normalized to `ToolCall`. Framework-specific
+expectations stay in each adapter's own tests, so a third-party adapter gets the same bar
+without inheriting ours.
+**D18 — Record and replay around the adapter, not inside it.** `AgentSession` records and
+replays whole `AgentExecution` objects in cassettes, so no adapter and no framework needs to
+know about it, and nothing is patched at the HTTP level. A cassette is one JSON file per
+scenario, with executions keyed by a hash of the input and replayed in recorded order. The
+price is that every value an adapter returns must be JSON-safe.
+**D19 — Each integration reads tool calls from the most stable record the framework exposes.**
+Nothing global is configured: no tracing processor, no hook.
+
+| Integration | Source of tool calls | Pairing key |
+|---|---|---|
+| LangGraph | `AIMessage.tool_calls` and `ToolMessage` from streamed values | call id |
+| OpenAI Agents SDK | `RunResult.new_items` (run items) | call id |
+| Strands Agents | `toolUse` and `toolResult` blocks of the added messages | `toolUseId` |
+| Pydantic AI | `ToolCallPart` and `ToolReturnPart` of the added messages | `tool_call_id` |
+| Pi | `tool_execution_*` events of the JSON event stream | `toolCallId` |
 
 ## Open questions
 

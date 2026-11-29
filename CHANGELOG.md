@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Documentation brought in line with the code: absolute links in `README.md` (with
+  `tests/test_readme_links.py` to keep them so), a single "Recording and replaying runs"
+  sidebar entry, module map and decisions D17 to D19 in `docs/architecture.md`, finished
+  releases no longer "Scaffolded" in `docs/roadmap.md`, and the layout in `AGENTS.md`.
 
 - `Makefile` with the common commands (`setup`, `lint`, `format`, `test`, `build`,
   documentation, `clean`, `rebase`, `push`); `AGENTS.md` and `CONTRIBUTING.md` point to it.

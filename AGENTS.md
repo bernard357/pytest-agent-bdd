@@ -31,14 +31,17 @@ pytest-agent-bdd/
 │   ├── plugin.py           # pytest plugin entry point
 │   ├── steps.py            # built-in Gherkin steps
 │   ├── adapters.py         # CallableAdapter and base adapter interface
+│   ├── cassettes.py        # cassette files for recording and replaying agent executions
 │   ├── contract.py         # AdapterContract: reusable test suite for adapter authors
 │   ├── assertions.py       # assert_tool_called, assert_called_before, etc.
 │   ├── models.py           # AgentExecution, ToolCall, Judgment pydantic models
 │   ├── judges/             # judge contract and built-in judges
-│   ├── integrations/       # framework adapters (langgraph, openai-agents, crewai)
+│   ├── integrations/       # framework adapters (langgraph, openai-agents, strands, pydantic-ai, pi)
 │   └── validation/         # judge validation logic (accuracy, F1, kappa)
 ├── examples/
-│   └── customer-support/   # runnable end-to-end example (no API key needed)
+│   ├── customer-support/   # runnable end-to-end example (no API key needed)
+│   ├── langgraph/          # LangGraph example, with recorded cassettes
+│   └── pi/                 # Pi example (needs the pi program)
 ├── tests/                  # pytest suite
 ├── docs/                   # VitePress site: guides, design docs, generated reference
 ├── scripts/                # generate_reference.py (API reference from docstrings)

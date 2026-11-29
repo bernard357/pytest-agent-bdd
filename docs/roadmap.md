@@ -6,9 +6,9 @@ Acceptance testing first; judge validation is the second adoption wave.
 
 | Release | Scope | Status |
 |---|---|---|
-| 0.1 | Gherkin acceptance testing, fixtures, custom adapters | Scaffolded |
+| 0.1 | Gherkin acceptance testing, fixtures, custom adapters | Done |
 | 0.2 | First framework integration (LangGraph), traces, tool assertions | Tool assertions and LangGraph adapter done |
-| 0.3 | Custom judges and basic judge validation | Scaffolded (binary metrics, injection, repeatability, paraphrase, verbosity and position bias) |
+| 0.3 | Custom judges and basic judge validation | Done (binary metrics, injection, repeatability, paraphrase, verbosity and position bias) |
 | 1.0 | Stable API, polished documentation, CI support | — |
 
 ## MVP checklist

@@ -51,7 +51,6 @@ export default withMermaid(
             { text: 'Writing a judge', link: '/guides/judges' },
             { text: 'Validating a judge', link: '/guides/judge-validation' },
             { text: 'Recording and replaying runs', link: '/guides/record-replay' },
-            { text: 'Recording and replaying runs', link: '/guides/record-replay' },
           ],
         },
         {

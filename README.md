@@ -321,13 +321,13 @@ messages and paired by `tool_call_id`; a tool result with the outcome `failed` o
 For Pi, set `agent_integration = pi` and return a `PiAgent` (working folder, model, tools,
 skills, extensions) from `agent_under_test`. The adapter runs `pi --mode json` once per scenario
 and reads the tool calls, the final text and the usage from the event stream. Pi has no sandbox,
-so run it in a throwaway folder; see the [adapter guide](docs/guides/adapters.md#pi).
+so run it in a throwaway folder; see the [adapter guide](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/guides/adapters.md#pi).
 
 Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
 entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
 agent failures through `status`/`error` rather than raising. Check your adapter with the
 shared `AdapterContract` suite, described in
-[CONTRIBUTING.md](CONTRIBUTING.md#writing-an-adapter).
+[CONTRIBUTING.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/CONTRIBUTING.md#writing-an-adapter).
 
 | Integration | Status |
 |---|---|
