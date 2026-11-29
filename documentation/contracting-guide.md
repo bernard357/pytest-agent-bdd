@@ -143,7 +143,7 @@ AgentBehaviorError: Expected the run to use at most 100 tokens, but it used 1382
 AgentBehaviorError: The adapter does not report cost.
 ```
 
-The puppet reports tokens and no cost, so the contract does not use the cost step. See [Budget and safety](use-cases/budget-and-safety.md) for a plain Python agent.
+The puppet reports tokens and no cost, so the contract does not use the cost step: the contract is shared by every puppet, and its recorded runs predate the cost of the Pydantic AI adapter, which reports `cost_usd` for a model that `genai-prices` knows (see [adapters](guides/adapters.md#pydantic-ai)). See [Budget and safety](use-cases/budget-and-safety.md) for a plain Python agent.
 
 ## 8. Safety {#safety}
 

@@ -73,6 +73,9 @@ class PydanticAIAdapter:
         metadata: dict[str, Any] = {}
         if agent is not None:
             metadata["usage"] = _usage_dict(usage, messages)
+            cost = _cost_usd(messages)
+            if cost is not None:
+                metadata["cost_usd"] = cost
         return AgentExecution(
             input=input,
             output=output,
@@ -186,6 +189,20 @@ def _usage_of(result: Any) -> Any:
     """``usage`` is a property in recent releases and a method in older ones."""
     usage = result.usage
     return usage if hasattr(usage, "input_tokens") else usage()
+
+
+def _cost_usd(messages: list[Any]) -> float | None:
+    """Cost of the run in USD, or ``None`` when any response could not be priced.
+
+    Pydantic AI prices each response with ``genai-prices`` and leaves ``cost`` at ``None`` for a
+    model it does not know. A partial sum would pass a budget that the run may exceed, so nothing
+    is reported unless every response is priced. ``cost`` is read with ``getattr`` because
+    releases that predate the field do not have it.
+    """
+    costs = [getattr(m.usage, "cost", None) for m in messages if m.kind == "response"]
+    if not costs or any(cost is None for cost in costs):
+        return None
+    return float(sum(costs))
 
 
 def _usage_dict(usage: Any, messages: list[Any]) -> dict[str, int]:

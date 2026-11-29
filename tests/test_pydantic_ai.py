@@ -3,15 +3,17 @@
 import asyncio
 import importlib
 import sys
+from decimal import Decimal
 
 import pytest
 
 pytest.importorskip("pydantic_ai")
 
+
 from pydantic import BaseModel  # noqa: E402
-from pydantic_ai import Agent, ModelRetry  # noqa: E402
+from pydantic_ai import Agent, ModelResponse, ModelRetry, TextPart, ToolCallPart  # noqa: E402
 from pydantic_ai.models.function import FunctionModel  # noqa: E402
-from pydantic_ai.usage import UsageLimits  # noqa: E402
+from pydantic_ai.usage import RequestUsage, UsageLimits  # noqa: E402
 from pydantic_ai_stub import scripted, text_turn, tool_turn  # noqa: E402
 
 from pytest_agent_bdd.cassettes import execution_to_json_dict  # noqa: E402
@@ -225,6 +227,52 @@ def test_a_factory_can_return_an_agent_and_its_dependencies():
     execution = PydanticAIAdapter(lambda: (agent, "ORD-DEPS")).run("hi")
     assert execution.succeeded
     assert seen == ["ORD-DEPS"]
+
+
+def priced(part, cost):
+    """A model response whose cost is known, as with a model that ``genai-prices`` knows."""
+    usage = RequestUsage(input_tokens=10, output_tokens=5, cost=cost)
+    return ModelResponse(parts=[part], usage=usage)
+
+
+def test_the_cost_of_a_priced_run_is_summed_over_its_responses():
+    agent = make_agent(
+        priced(ToolCallPart("lookup_order", {"order_id": "ORD-1"}, "t1"), Decimal("0.002")),
+        priced(TextPart("done"), Decimal("0.001")),
+        tools=[lookup_order],
+    )
+    execution = PydanticAIAdapter(agent).run("go")
+    assert execution.succeeded
+    assert execution.metadata["cost_usd"] == pytest.approx(0.003)
+
+
+def test_an_unpriced_run_reports_no_cost():
+    execution = PydanticAIAdapter(make_agent(text_turn("done"))).run("go")
+    assert execution.succeeded
+    assert "usage" in execution.metadata
+    assert "cost_usd" not in execution.metadata
+
+
+def test_a_partly_priced_run_reports_no_cost():
+    agent = make_agent(
+        priced(ToolCallPart("lookup_order", {"order_id": "ORD-1"}, "t1"), Decimal("0.002")),
+        priced(TextPart("done"), None),
+        tools=[lookup_order],
+    )
+    execution = PydanticAIAdapter(agent).run("go")
+    assert execution.succeeded
+    assert "cost_usd" not in execution.metadata
+
+
+def test_a_failed_run_reports_the_cost_of_the_responses_it_got():
+    agent = make_agent(
+        priced(ToolCallPart("lookup_order", {"order_id": "ORD-1"}, "t1"), Decimal("0.002")),
+        priced(ToolCallPart("lookup_order", {"order_id": "ORD-2"}, "t2"), Decimal("0.001")),
+        tools=[lookup_order],
+    )
+    execution = PydanticAIAdapter(agent, usage_limits=UsageLimits(request_limit=1)).run("go")
+    assert execution.status == "failed"
+    assert execution.metadata["cost_usd"] > 0
 
 
 def test_failure_is_reported_with_the_tool_calls_made_before_it():
