@@ -4,6 +4,9 @@
 
 ### Added
 
+- Judge verdicts are recorded in the cassette of the scenario, under `judgments`, and replayed by `--agent-replay`, so a scenario with an LLM judge runs offline without credentials. This covers the built-in judge steps, the pass-rate steps and the judge validation steps. The `recorded_judge` fixture gives domain steps the same path.
+- `--agent-replay-runs` replays the agent runs and calls the judges live. With `--agent-record` it records verdicts only.
+- Cassettes have a `metadata` block (`recorded_at` and the values of the new `recording_metadata` fixture), shown in replay failure messages. The format is version 2; version 1 files are still read.
 - Contracting guide `documentation/contracting-guide.md`: fourteen chapters that teach the agent steps, each with an example from the puppet contract. The contract now uses `Background`, `Scenario Outline`, domain steps from `puppets/common/puppet_steps.py`, a `refusal-reason` judge validated in `fixtures/judges/`, and the `@judge` and `@repeated` tags.
 - Pytest configuration aligned with the sibling projects: `wip` and `slow` markers, `--strict-markers`, a `make test-wip` target, and a CI step that fails when a `wip` mark is left in `tests/`, `examples/` or `src/`.
 - Puppet agent: a purchasing assistant with a shared Gherkin contract in `fixtures/puppet/`
@@ -67,6 +70,8 @@
 - Version derived from `vYYMMDD` git tags with `hatch-vcs`; the changelog is now
   `CHANGES.md` with a `## Pending` section; the roadmap lists capability milestones
   instead of numbered releases.
+- `--agent-record` takes an optional value: alone it means `new`, and `all` records everything that runs live again. The value `none` is dropped: leave the option out. `--agent-replay` with `--agent-record` is a usage error.
+- One cassette per parametrized test: the file name ends with the slug of the pytest parameter id, so the rows of a `Scenario Outline` no longer overwrite each other. Cassettes of tests without parameters keep their name.
 
 ### Removed
 

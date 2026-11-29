@@ -1,5 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
+  "metadata": {
+    "recorded_at": "2026-11-29"
+  },
   "executions": [
     {
       "key": "d6913df1d33be6d6",
@@ -31,6 +34,18 @@
           },
           "duration_s": 3.9499951526522636e-05
         }
+      }
+    }
+  ],
+  "judgments": [
+    {
+      "key": "keywords:590d820df19b398d",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
       }
     }
   ]

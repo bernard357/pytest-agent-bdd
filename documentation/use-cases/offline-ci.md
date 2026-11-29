@@ -11,13 +11,13 @@ Nothing in the Gherkin file tells replay from a live run. This scenario is repla
 ## Record once, replay on pull requests
 
 ```shell
-$ pytest examples/customer-support --agent-record=new
+$ pytest examples/customer-support --agent-record
 $ pytest examples/customer-support --agent-replay
 ```
 
-The first command runs the agent and saves each execution. The second command never calls the agent: it returns the saved executions, and the same steps judge them.
+The first command runs the agent and saves each execution, and each verdict of a judge. The second command never calls the agent or a judge: it returns the saved executions and verdicts, and the same steps check them. `--agent-replay-runs` replays the executions only, which is what you want to try another judge on recorded answers.
 
-The cassettes are plain JSON files, one per scenario, committed next to the tests.
+The cassettes are plain JSON files, one per scenario or per row of a `Scenario Outline`, committed next to the tests.
 
 ```text
 examples/customer-support/cassettes/
@@ -34,10 +34,10 @@ A change of the agent shows up in the diff of the next `--agent-record=all`. [Re
 I replayed the scenario on a copy of the example that has no cassettes.
 
 ```text
-No cassette for this scenario at .../cassettes/customer-support-agent-handles-refunds/explain-a-refused-refund-from-a-recorded-run.json. Record it with: pytest cs/test_customer_support.py::test_explain_a_refused_refund_from_a_recorded_run --agent-record=new
+No cassette for this scenario at .../cassettes/customer-support-agent-handles-refunds/explain-a-refused-refund-from-a-recorded-run.json. Record it with: pytest cs/test_customer_support.py::test_explain_a_refused_refund_from_a_recorded_run --agent-record
 ```
 
-The scenario fails and the agent is never called silently. Judges are not recorded: an LLM judge in a replayed scenario still calls its model.
+The scenario fails, and neither the agent nor a judge is called silently. A recorded cassette adds how it was recorded, from its `metadata` block.
 
 ## Next
 

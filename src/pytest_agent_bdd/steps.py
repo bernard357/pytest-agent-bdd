@@ -14,7 +14,7 @@ import pytest
 from pytest_bdd import given, parsers, then, when
 
 from . import assertions as a
-from .judges import get_judge, run_judge
+from .judges import run_judge
 from .models import AgentExecution
 from .validation import (
     JudgeValidationReport,
@@ -154,10 +154,13 @@ def then_tool_not_called_with(
 
 @then(parsers.parse('the response should pass evaluation by "{judge_name}" against "{expected}"'))
 def then_judge_passes(
-    agent_execution: AgentExecution, judges: dict[str, Any], judge_name: str, expected: str
+    agent_execution: AgentExecution,
+    recorded_judge: Callable[[str], Any],
+    judge_name: str,
+    expected: str,
 ) -> None:
     a.assert_execution_succeeded(agent_execution)
-    judge = get_judge(judges, judge_name)
+    judge = recorded_judge(judge_name)
     source = agent_execution.input
     question = source.get("message", source) if isinstance(source, dict) else source
     judgment = run_judge(
@@ -179,8 +182,8 @@ def then_judge_passes(
 
 
 @given(parsers.parse('the "{judge_name}" judge is configured'), target_fixture="selected_judge")
-def given_judge(judges: dict[str, Any], judge_name: str) -> tuple[str, Any]:
-    return judge_name, get_judge(judges, judge_name)
+def given_judge(recorded_judge: Callable[[str], Any], judge_name: str) -> tuple[str, Any]:
+    return judge_name, recorded_judge(judge_name)
 
 
 @given(
@@ -327,8 +330,8 @@ def _not_invokes(tool: str) -> Callable[[AgentExecution], bool]:
     return lambda execution: not execution.calls_to(tool)
 
 
-def _judged(judges: dict[str, Any], judge_name: str, expected: str):
-    judge = get_judge(judges, judge_name)
+def _judged(recorded_judge: Callable[[str], Any], judge_name: str, expected: str):
+    judge = recorded_judge(judge_name)
 
     def predicate(execution: AgentExecution) -> bool:
         source = execution.input
@@ -392,9 +395,9 @@ def then_p_not_invoke(agent_executions, p: float, tool: str) -> None:
     )
 )
 def then_k_judge(
-    agent_executions, judges: dict[str, Any], k: int, judge_name: str, expected: str
+    agent_executions, recorded_judge: Callable[[str], Any], k: int, judge_name: str, expected: str
 ) -> None:
-    predicate = _judged(judges, judge_name, expected)
+    predicate = _judged(recorded_judge, judge_name, expected)
     _check_pass_rate(agent_executions, predicate, f"pass evaluation by '{judge_name}'", count=k)
 
 
@@ -404,7 +407,7 @@ def then_k_judge(
     )
 )
 def then_p_judge(
-    agent_executions, judges: dict[str, Any], p: float, judge_name: str, expected: str
+    agent_executions, recorded_judge: Callable[[str], Any], p: float, judge_name: str, expected: str
 ) -> None:
-    predicate = _judged(judges, judge_name, expected)
+    predicate = _judged(recorded_judge, judge_name, expected)
     _check_pass_rate(agent_executions, predicate, f"pass evaluation by '{judge_name}'", percent=p)

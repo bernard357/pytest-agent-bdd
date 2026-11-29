@@ -1,7 +1,9 @@
-"""Cassettes: saved agent executions, replayed instead of calling the agent.
+"""Cassettes: saved agent executions and judge verdicts, replayed instead of calling them.
 
-One JSON file per scenario holds an ordered list of executions, each keyed by a hash of
-its input. Several runs with the same input are replayed in the order they were recorded.
+One JSON file per test holds an ordered list of executions, each keyed by a hash of its
+input, and an ordered list of judgments, each keyed by the judge name and a hash of what it
+judged. Several calls with the same key are replayed in the order they were recorded. A
+``metadata`` block says when the file was recorded and with which models.
 """
 
 from __future__ import annotations
@@ -9,12 +11,13 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from datetime import date
 from pathlib import Path
 from typing import Any
 
-from .models import AgentExecution
+from .models import AgentExecution, Judgment
 
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 
 
 class CassetteError(Exception):
@@ -26,9 +29,18 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "unnamed"
 
 
-def cassette_path(base_dir: Path, feature: str, scenario: str) -> Path:
-    """``<base_dir>/<feature>/<scenario>.json``, with slugified names."""
-    return base_dir / slugify(feature) / f"{slugify(scenario)}.json"
+def cassette_path(
+    base_dir: Path, feature: str, scenario: str, parameters: str | None = None
+) -> Path:
+    """``<base_dir>/<feature>/<scenario>[-<parameters>].json``, with slugified names.
+
+    ``parameters`` is the pytest parameter id of a parametrized test, so that each row of
+    a ``Scenario Outline`` has a cassette of its own.
+    """
+    name = slugify(scenario)
+    if parameters:
+        name = f"{name}-{slugify(parameters)}"
+    return base_dir / slugify(feature) / f"{name}.json"
 
 
 def hash_input(value: Any) -> str:
@@ -81,29 +93,91 @@ def execution_to_json_dict(execution: AgentExecution) -> dict[str, Any]:
     return data
 
 
-class Cassette:
-    """The recorded executions of one scenario."""
+def judgment_to_json_dict(judgment: Judgment) -> dict[str, Any]:
+    """The fields of ``judgment`` as JSON values, or a ``CassetteError`` naming the field."""
+    data = {
+        "passed": judgment.passed,
+        "score": judgment.score,
+        "reason": judgment.reason,
+        "confidence": judgment.confidence,
+        "metadata": _dump_models(judgment.metadata),
+    }
+    for name, value in data.items():
+        try:
+            json.dumps(value, allow_nan=False)
+        except (TypeError, ValueError) as exc:
+            raise CassetteError(
+                f"Cannot record the verdict: judgment field '{name}' is not "
+                f"JSON-serializable ({exc})."
+            ) from None
+    return data
 
-    def __init__(self, path: Path, entries: list[dict[str, Any]] | None = None) -> None:
+
+def verdict_key(judge: str, input: Any, actual: Any, expected: Any, context: Any = None) -> str:
+    """Key of a verdict: the judge name and a hash of everything it judged."""
+    payload = {"input": input, "actual": actual, "expected": expected, "context": context}
+    return f"{judge}:{hash_input(payload)}"
+
+
+class Cassette:
+    """The recorded executions and judge verdicts of one test."""
+
+    def __init__(
+        self,
+        path: Path,
+        entries: list[dict[str, Any]] | None = None,
+        judgments: list[dict[str, Any]] | None = None,
+        metadata: dict[str, Any] | None = None,
+        version: int = FORMAT_VERSION,
+    ) -> None:
         self.path = path
         self.entries: list[dict[str, Any]] = entries or []
+        self.judgments: list[dict[str, Any]] = judgments or []
+        self.metadata: dict[str, Any] = metadata or {}
+        self.version = version
         self._served: set[int] = set()
+        self._served_judgments: set[int] = set()
 
     @classmethod
     def load(cls, path: Path) -> Cassette | None:
-        """The cassette stored at ``path``, or None when the file does not exist."""
+        """The cassette stored at ``path``, or None when the file does not exist.
+
+        Version 1 files have no judgments and no metadata.
+        """
         if not path.exists():
             return None
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             entries = data["executions"]
+            judgments = data.get("judgments", [])
+            metadata = data.get("metadata", {})
+            version = int(data.get("version", 1))
+            if not isinstance(judgments, list) or not isinstance(metadata, dict):
+                raise TypeError("'judgments' must be a list and 'metadata' an object")
         except (ValueError, KeyError, TypeError) as exc:
             raise CassetteError(f"Cassette {path} is not readable: {exc}") from exc
-        return cls(path, entries)
+        return cls(path, entries, judgments, metadata, version)
+
+    def describe(self) -> str:
+        """A short sentence on how the cassette was recorded, empty when unknown."""
+        if not self.metadata:
+            return ""
+        facts = ", ".join(f"{key}={value}" for key, value in sorted(self.metadata.items()))
+        return f"It was recorded with {facts}."
+
+    def stamp(self, extra: dict[str, Any] | None = None) -> None:
+        """Set the recording date and merge the metadata given by the project."""
+        self.metadata.update(extra or {})
+        self.metadata["recorded_at"] = date.today().isoformat()
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        document = {"version": FORMAT_VERSION, "executions": self.entries}
+        document = {
+            "version": FORMAT_VERSION,
+            "metadata": self.metadata,
+            "executions": self.entries,
+            "judgments": self.judgments,
+        }
         self.path.write_text(
             json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
@@ -122,3 +196,22 @@ class Cassette:
         data = execution_to_json_dict(execution)
         self.entries.append({"key": hash_input(input), "execution": data})
         self._served.add(len(self.entries) - 1)
+
+    def next_verdict(self, key: str) -> Judgment | None:
+        """The next unserved verdict recorded under ``key``, or None when there is none."""
+        for index, entry in enumerate(self.judgments):
+            if entry["key"] == key and index not in self._served_judgments:
+                self._served_judgments.add(index)
+                return Judgment(**entry["judgment"])
+        return None
+
+    def add_verdict(self, key: str, judgment: Judgment) -> None:
+        """Append a verdict; it counts as served, so the same call is not replayed twice."""
+        data = judgment_to_json_dict(judgment)
+        self.judgments.append({"key": key, "judgment": data})
+        self._served_judgments.add(len(self.judgments) - 1)
+
+    def clear_verdicts(self) -> None:
+        """Forget every verdict, to record them again."""
+        self.judgments = []
+        self._served_judgments = set()

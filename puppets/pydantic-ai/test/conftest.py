@@ -39,3 +39,9 @@ def agent(puppet_world: dict[str, str]):
         return build_agent(world, PUPPET / "skills")
 
     return PydanticAIAdapter(fresh_agent)
+
+
+@pytest.fixture
+def recording_metadata() -> dict[str, str]:
+    """Stored in each cassette, so that a recording says which model produced it."""
+    return {"model": "scripted-brain (pydantic_ai FunctionModel)"}

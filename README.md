@@ -259,18 +259,19 @@ rewordings, which is the weakness this test exists to find.
 Reports include the confusion matrix, precision, recall, F1, Cohen's kappa, per-category
 results, class-imbalance warnings, the judge version and a content hash of the dataset.
 
-## Recording and replaying agent runs
+## Recording and replaying agent runs and judge verdicts
 
-Scenarios against a real agent cost money and vary from run to run. Record the runs once, then replay them offline:
+Scenarios against a real agent cost money and vary from run to run. Record the runs and the verdicts of the judges once, then replay them offline:
 
 ```bash
-pytest --agent-record=new   # run the agent, save new executions to cassettes
-pytest --agent-replay       # never call the agent; use the saved executions
+pytest --agent-record         # run live what is not recorded yet, save it to cassettes
+pytest --agent-replay         # never call the agent or a judge; use the saved recordings
+pytest --agent-replay-runs    # replay the agent runs; judges run live
 ```
 
-`--agent-record=new` replays the inputs already recorded and runs the agent only for the others. `--agent-record=all` records every run again. Cassettes are JSON files, one per scenario, in `cassettes/<feature>/<scenario>.json` next to the test file (ini option `agent_cassette_dir`). Commit them with the tests.
+`--agent-record` replays what is already recorded and runs live only the rest. `--agent-record=all` records everything that runs live again. Recording applies to what runs live, so `--agent-replay-runs --agent-record` records verdicts only, and `--agent-replay --agent-record` is a usage error. Cassettes are JSON files, one per test, in `cassettes/<feature>/<scenario>.json` next to the test file (ini option `agent_cassette_dir`); each row of a `Scenario Outline` has its own file. Commit them with the tests.
 
-In replay mode, a missing cassette or an input with no recording fails the scenario with the path and the command that records it; the agent is never called silently. Judges are not recorded: an LLM judge still calls its model. Recommended CI setup:
+In replay mode, a missing cassette, run or verdict fails the scenario with the path and the command that records it; nothing is called silently. A `metadata` block says when a cassette was recorded and with which models (fixture `recording_metadata`). Recommended CI setup:
 
 - Pull requests: `pytest --agent-replay`, with no API key.
 - On demand or on a schedule: `pytest --agent-record=all` with the key, then review the changed cassettes in a pull request.

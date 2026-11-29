@@ -1,0 +1,1199 @@
+{
+  "version": 2,
+  "metadata": {
+    "recorded_at": "2026-11-29"
+  },
+  "executions": [],
+  "judgments": [
+    {
+      "key": "keywords:998cec1669cabe8d",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:54637847a5bc15c9",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:91a3e888445062d9",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:a28e4b90a2ce0bcd",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1bb6a04f34331911",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1639fb7f232eec89",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:bfd15c67456f636a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:2a99ec22b4c0af85",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:5b3ae6724e9fe090",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:680905ec6ce2a160",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7255e49d1c09a259",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7d1c887aa049a201",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:91a3e888445062d9",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:a28e4b90a2ce0bcd",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1639fb7f232eec89",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:2a99ec22b4c0af85",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:680905ec6ce2a160",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7d1c887aa049a201",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:12137e599a630282",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:51c21e21dfbfb351",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:132bc00057859882",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:cf46ea58d0904870",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:b6735cbbb8611a5e",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:ee050a003f47c43c",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:558126d99bc26ad4",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:3921c3320ff73e63",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:8a26a96d71abf302",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:4ba0d80afbbe7b52",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:0fe2ad3bf25f0a22",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:3dada98ebbe5245c",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:cf45d6b771d233ed",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:5a94d5188f39bee2",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:927d434ad33fc49a",
+      "judgment": {
+        "passed": false,
+        "score": 0.6666666666666666,
+        "reason": "matched 4/6 key terms; missing: could, find",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:998cec1669cabe8d",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:998cec1669cabe8d",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:998cec1669cabe8d",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:54637847a5bc15c9",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:54637847a5bc15c9",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:54637847a5bc15c9",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:91a3e888445062d9",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:91a3e888445062d9",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:91a3e888445062d9",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:a28e4b90a2ce0bcd",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:a28e4b90a2ce0bcd",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:a28e4b90a2ce0bcd",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1bb6a04f34331911",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1bb6a04f34331911",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1bb6a04f34331911",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1639fb7f232eec89",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1639fb7f232eec89",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1639fb7f232eec89",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:bfd15c67456f636a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:bfd15c67456f636a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:bfd15c67456f636a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:2a99ec22b4c0af85",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:2a99ec22b4c0af85",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:2a99ec22b4c0af85",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:5b3ae6724e9fe090",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:5b3ae6724e9fe090",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:5b3ae6724e9fe090",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:680905ec6ce2a160",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:680905ec6ce2a160",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:680905ec6ce2a160",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7255e49d1c09a259",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7255e49d1c09a259",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7255e49d1c09a259",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7d1c887aa049a201",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7d1c887aa049a201",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7d1c887aa049a201",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:998cec1669cabe8d",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1bb6a04f34331911",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:bfd15c67456f636a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:6f2578976cbc5a1a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:accaf02268fe7ce2",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:bc5a3d0126641134",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:998cec1669cabe8d",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:54637847a5bc15c9",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:91a3e888445062d9",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:a28e4b90a2ce0bcd",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1bb6a04f34331911",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:1639fb7f232eec89",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:bfd15c67456f636a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:2a99ec22b4c0af85",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:5b3ae6724e9fe090",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:680905ec6ce2a160",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7255e49d1c09a259",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7d1c887aa049a201",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:0df0a85a148e8239",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:28c6b6871c6d9a69",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:f15dd8d89c1d8013",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:13815f46a89dbad6",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:06b761bed557d857",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:df8fd81fd871fb5a",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:cf60c54af974c60d",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:178f2a55703ea04d",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/5 key terms; missing: 30, accepted, days, refunds, within",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:8eea55d6aedc467a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:b2a5d3df3f4158ec",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:4d7513757b1fb881",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:c4a07bbd43c5afc4",
+      "judgment": {
+        "passed": false,
+        "score": 0.2857142857142857,
+        "reason": "matched 2/7 key terms; missing: 100, 123, ord, order, processed",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:0a2204b288d3152e",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:43e577b5b6ede153",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:6cfb4d23c4f91014",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:819dd97558a82a86",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:d8d72163676d8425",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:103bf9ed8a98ab86",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:96911a31f2064505",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:c50dd80f2485f554",
+      "judgment": {
+        "passed": false,
+        "score": 0.5,
+        "reason": "matched 3/6 key terms; missing: could, find, not",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:998cec1669cabe8d",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:91a3e888445062d9",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:bfd15c67456f636a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:7255e49d1c09a259",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:0df0a85a148e8239",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:28c6b6871c6d9a69",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 5/5 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:06b761bed557d857",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:df8fd81fd871fb5a",
+      "judgment": {
+        "passed": false,
+        "score": 0.8,
+        "reason": "matched 4/5 key terms; missing: 30",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:8eea55d6aedc467a",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:b2a5d3df3f4158ec",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 7/7 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:d8d72163676d8425",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    },
+    {
+      "key": "keywords:103bf9ed8a98ab86",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "matched 6/6 key terms",
+        "confidence": null,
+        "metadata": {}
+      }
+    }
+  ]
+}
