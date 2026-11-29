@@ -52,6 +52,7 @@ pip install pytest-agent-bdd                 # core, no framework dependency
 pip install "pytest-agent-bdd[langgraph]"    # + LangGraph integration
 pip install "pytest-agent-bdd[openai-agents]" # + OpenAI Agents SDK integration
 pip install "pytest-agent-bdd[strands]"      # + Strands Agents (AWS) integration
+pip install "pytest-agent-bdd[pydantic-ai]"  # + Pydantic AI integration
 ```
 
 ## Your first agent acceptance test (no API key needed)
@@ -309,6 +310,12 @@ With an agent, its messages are cleared before each run. Tool calls are read fro
 conversation messages and paired by `toolUseId`; token usage and latency go to
 `AgentExecution.metadata`.
 
+For Pydantic AI, set `agent_integration = pydantic-ai` and return from `agent_under_test` a
+`pydantic_ai.Agent`, or a function without arguments that builds one, or that returns an
+`(agent, deps)` tuple for an agent that needs dependencies. Tool calls are read from the run
+messages and paired by `tool_call_id`; a tool result with the outcome `failed` or `retried` sets
+`ToolCall.error`. Values are JSON-safe, so runs can be recorded in cassettes.
+
 Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
 entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
 agent failures through `status`/`error` rather than raising. Check your adapter with the
@@ -321,6 +328,7 @@ shared `AdapterContract` suite, described in
 | LangGraph | Available (first-party) |
 | OpenAI Agents SDK | Available (first-party) |
 | Strands Agents (AWS) | Available (first-party) |
+| Pydantic AI | Available (first-party) |
 | CrewAI | Open for a community maintainer |
 
 ## Documentation

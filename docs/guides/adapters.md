@@ -68,6 +68,30 @@ def agent_under_test():
 
 Tool calls are read from the conversation messages: each `toolUse` block is paired with the `toolResult` block of the same `toolUseId`, and a result with status `error` sets `ToolCall.error`. Token usage goes to `metadata["usage"]` and latency to `metadata["duration_s"]`. The trace holds the run, tool call, tool output and message events; reasoning blocks and streamed tool events are not captured.
 
+## Pydantic AI
+
+Install the extra and select the integration:
+
+```ini
+[pytest]
+agent_integration = pydantic-ai
+```
+
+The `agent_under_test` fixture returns a `pydantic_ai.Agent`, or a function without arguments that builds one. An agent keeps no conversation between runs, so scenarios are isolated either way. The adapter tells the two apart with `isinstance(obj, AbstractAgent)`. An agent that needs dependencies (`deps_type`) is built by a function that returns an `(agent, deps)` tuple.
+
+```python
+import pytest
+from pydantic_ai import Agent
+
+@pytest.fixture
+def agent_under_test():
+    return lambda: (Agent("openai:gpt-5", deps_type=Shop, tools=[lookup_order]), Shop())
+```
+
+Tool calls are read from the run messages: each `ToolCallPart` is paired with the `ToolReturnPart` of the same `tool_call_id`, and an outcome of `failed` or `retried` sets `ToolCall.error`. The tool that delivers a structured output is not a tool call, and a structured output becomes its JSON text. Tool results are converted to JSON values, so a run can be recorded in a cassette. Token usage goes to `metadata["usage"]`. Extra keyword arguments of the adapter, such as `usage_limits`, are passed to `Agent.run_sync`. A run that raises keeps the tool calls made before the failure.
+
+To test without a provider, replace the model with `FunctionModel` or `TestModel` through `agent.override(model=...)`, and set `pydantic_ai.models.ALLOW_MODEL_REQUESTS = False`.
+
 ## Check your adapter with the contract suite
 
 Subclass `AdapterContract` in a test module and provide four fixtures:

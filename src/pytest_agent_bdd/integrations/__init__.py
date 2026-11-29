@@ -22,6 +22,7 @@ ENTRY_POINT_GROUP = "pytest_agent_bdd.integrations"
 BUILTIN_INTEGRATIONS: dict[str, tuple[str, str]] = {
     "langgraph": ("pytest_agent_bdd.integrations.langgraph", "LangGraphAdapter"),
     "openai-agents": ("pytest_agent_bdd.integrations.openai_agents", "OpenAIAgentsAdapter"),
+    "pydantic-ai": ("pytest_agent_bdd.integrations.pydantic_ai", "PydanticAIAdapter"),
     "strands": ("pytest_agent_bdd.integrations.strands", "StrandsAdapter"),
 }
 

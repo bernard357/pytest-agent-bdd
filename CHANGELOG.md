@@ -32,6 +32,10 @@
 - Strands Agents adapter (`agent_integration = strands`, extra `strands`): final output, tool
   calls paired with their results by `toolUseId` from the conversation messages, trace, token
   usage and latency in `metadata`. Accepts an agent or an agent factory.
+- Pydantic AI adapter (`agent_integration = pydantic-ai`, extra `pydantic-ai`): final output,
+  tool calls paired with their results by `tool_call_id` from the run messages, trace, token
+  usage in `metadata`, JSON-safe values for cassettes. Accepts an agent, or a factory returning
+  an agent or an `(agent, deps)` tuple.
 - OpenAI Agents SDK adapter (`agent_integration = openai-agents`): final output, tool calls
   paired with their outputs by call id, trace from run items including handoffs, token usage in
   `metadata`, run exceptions reported through `status` and `error`.
