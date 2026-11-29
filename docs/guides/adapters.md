@@ -83,6 +83,7 @@ The `agent_under_test` fixture returns a `pydantic_ai.Agent`, or a function with
 import pytest
 from pydantic_ai import Agent
 
+
 @pytest.fixture
 def agent_under_test():
     return lambda: (Agent("openai:gpt-5", deps_type=Shop, tools=[lookup_order]), Shop())
@@ -110,6 +111,7 @@ The `agent_under_test` fixture returns a `PiAgent`, or a function without argume
 ```python
 import pytest
 from pytest_agent_bdd.integrations.pi import PiAgent
+
 
 @pytest.fixture
 def agent_under_test(tmp_path):
