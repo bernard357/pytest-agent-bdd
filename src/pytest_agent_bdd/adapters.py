@@ -29,6 +29,7 @@ class ToolRecorder:
     def __init__(self) -> None:
         self.calls: list[ToolCall] = []
         self.trace: list[dict[str, Any]] = []
+        self.metadata: dict[str, Any] = {}
 
     def call(self, name: str, func: Callable[..., Any], /, **arguments: Any) -> Any:
         """Invoke ``func(**arguments)`` and record it as tool ``name``."""
@@ -46,6 +47,26 @@ class ToolRecorder:
         """Record a tool call that was executed elsewhere."""
         self.calls.append(ToolCall(name, dict(arguments), result))
         self.event("tool_call", tool=name, arguments=arguments)
+
+    def usage(
+        self,
+        *,
+        input_tokens: int | None = None,
+        output_tokens: int | None = None,
+        total_tokens: int | None = None,
+        cost_usd: float | None = None,
+    ) -> None:
+        """Report token usage and cost of the run, for the budget steps."""
+        tokens = {
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "total_tokens": total_tokens,
+        }
+        reported = {key: value for key, value in tokens.items() if value is not None}
+        if reported:
+            self.metadata.setdefault("usage", {}).update(reported)
+        if cost_usd is not None:
+            self.metadata["cost_usd"] = cost_usd
 
     def event(self, kind: str, **data: Any) -> None:
         self.trace.append({"event": kind, "t": time.monotonic(), **data})
@@ -85,6 +106,7 @@ class CallableAdapter:
             final_state=self._state() if self._state else None,
             status=status,
             error=error,
+            metadata=dict(recorder.metadata),
         )
 
 

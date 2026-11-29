@@ -26,6 +26,17 @@ class AgentExecution:
 
     Adapters translate framework-specific results into this structure so that
     the same Gherkin scenario can run against any agent framework.
+
+    ``metadata`` conventions read by the budget steps:
+
+    - ``duration_s``: wall-clock seconds of the run. ``AgentSession.run()`` sets it when
+      the adapter has not.
+    - ``usage``: a dict with ``input_tokens``, ``output_tokens`` and ``total_tokens``.
+      When ``total_tokens`` is absent, the sum of input and output tokens is used.
+    - ``cost_usd``: cost of the run in US dollars.
+
+    Adapters report ``usage`` and ``cost_usd`` only when the framework provides them.
+    A budget step fails when the data is missing, rather than passing silently.
     """
 
     input: Any

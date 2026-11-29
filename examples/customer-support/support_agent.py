@@ -42,6 +42,8 @@ def escalate(reason: str) -> str:
 
 def support_agent(input: dict[str, Any], tools: ToolRecorder) -> str:
     message = str(input.get("message", ""))
+    # A real agent would report what its model provider returned.
+    tools.usage(input_tokens=900, output_tokens=300)
     lowered = message.lower()
     match = re.search(r"ORD-\d+", message)
 

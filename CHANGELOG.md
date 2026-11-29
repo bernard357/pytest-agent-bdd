@@ -28,6 +28,13 @@
 - Pass-rate assertions: `When I ask "<text>" <n> times`, `When the agent is run <n> times`,
   aggregate Then steps ("at least K / P% of the runs ..."), the `agent_executions` fixture
   and the `assert_pass_rate` helper.
+- Strands Agents adapter (`agent_integration = strands`, extra `strands`): final output, tool
+  calls paired with their results by `toolUseId` from the conversation messages, trace, token
+  usage and latency in `metadata`. Accepts an agent or an agent factory.
 - OpenAI Agents SDK adapter (`agent_integration = openai-agents`): final output, tool calls
   paired with their outputs by call id, trace from run items including handoffs, token usage in
   `metadata`, run exceptions reported through `status` and `error`.
+- Budget and safety steps: limits on tool calls, calls to one tool, duration, tokens and cost,
+  plus `should not mention` and `should not be called with`. `AgentSession.run()` records
+  `metadata["duration_s"]`, `ToolRecorder.usage(...)` reports tokens and cost, and the
+  `assert_max_*`, `assert_output_not_mentions` and `assert_tool_not_called_with` helpers.

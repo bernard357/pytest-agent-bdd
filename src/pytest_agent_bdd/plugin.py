@@ -13,6 +13,7 @@ in ``conftest.py`` using normal pytest rules.
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 from typing import Any
 
@@ -53,12 +54,15 @@ class AgentSession:
         self.executions: list[AgentExecution] = []
 
     def run(self, input: Any) -> AgentExecution:
+        started = time.perf_counter()
         execution = self.adapter.run(input)
+        elapsed = time.perf_counter() - started
         if not isinstance(execution, AgentExecution):
             raise TypeError(
                 f"{type(self.adapter).__name__}.run() returned {type(execution).__name__}; "
                 "adapters must return pytest_agent_bdd.AgentExecution"
             )
+        execution.metadata.setdefault("duration_s", elapsed)
         self.executions.append(execution)
         return execution
 

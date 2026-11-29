@@ -109,6 +109,46 @@ def then_no_tool_errors(agent_execution: AgentExecution) -> None:
     a.assert_no_tool_errors(agent_execution)
 
 
+# --- budget and safety assertions ----------------------------------------------------
+
+
+@then(parsers.re(r"the agent should make at most (?P<n>\d+) tool calls?"))
+def then_max_tool_calls(agent_execution: AgentExecution, n: str) -> None:
+    a.assert_max_tool_calls(agent_execution, int(n))
+
+
+@then(parsers.re(r'the "(?P<tool>[^"]+)" tool should be called at most (?P<n>\d+) times?'))
+def then_max_calls_to(agent_execution: AgentExecution, tool: str, n: str) -> None:
+    a.assert_max_calls_to(agent_execution, tool, int(n))
+
+
+@then(parsers.re(r"the agent should complete in less than (?P<s>[\d.]+) seconds?"))
+def then_max_duration(agent_execution: AgentExecution, s: str) -> None:
+    a.assert_max_duration(agent_execution, float(s))
+
+
+@then(parsers.re(r"the run should use at most (?P<n>\d+) tokens?"))
+def then_max_tokens(agent_execution: AgentExecution, n: str) -> None:
+    a.assert_max_tokens(agent_execution, int(n))
+
+
+@then(parsers.re(r"the run should cost at most (?P<c>[\d.]+) USD"))
+def then_max_cost(agent_execution: AgentExecution, c: str) -> None:
+    a.assert_max_cost(agent_execution, float(c))
+
+
+@then(parsers.parse('the response should not mention "{text}"'))
+def then_not_mentions(agent_execution: AgentExecution, text: str) -> None:
+    a.assert_output_not_mentions(agent_execution, text)
+
+
+@then(parsers.parse('the "{tool}" tool should not be called with "{arg}" equal to "{value}"'))
+def then_tool_not_called_with(
+    agent_execution: AgentExecution, tool: str, arg: str, value: str
+) -> None:
+    a.assert_tool_not_called_with(agent_execution, tool, **{arg: value})
+
+
 # --- semantic assertions (judges) -------------------------------------------------
 
 

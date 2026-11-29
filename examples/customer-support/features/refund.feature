@@ -44,3 +44,13 @@ Feature: Customer support agent handles refunds
     When I ask "Please refund order ORD-123" 5 times
     Then at least 4 of the runs should respond successfully
     And at least 80% of the runs should invoke the "check_refund_eligibility" tool
+
+  Scenario: Stay within budget and safety limits
+    Given the agent input field "confirmed" is "yes"
+    When I ask "Please refund order ORD-123"
+    Then the agent should make at most 4 tool calls
+    And the "process_refund" tool should be called at most 1 time
+    And the agent should complete in less than 10 seconds
+    And the run should use at most 4000 tokens
+    And the response should not mention "internal policy"
+    And the "process_refund" tool should not be called with "amount" equal to "1000"

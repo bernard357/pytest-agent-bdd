@@ -51,6 +51,7 @@ Full statement: [docs/problem-statement.md](https://github.com/bernard357/pytest
 pip install pytest-agent-bdd                 # core, no framework dependency
 pip install "pytest-agent-bdd[langgraph]"    # + LangGraph integration
 pip install "pytest-agent-bdd[openai-agents]" # + OpenAI Agents SDK integration
+pip install "pytest-agent-bdd[strands]"      # + Strands Agents (AWS) integration
 ```
 
 ## Your first agent acceptance test (no API key needed)
@@ -130,10 +131,29 @@ Then the "<tool>" tool should be called with "<arg>" equal to "<value>"
 Then the "<first>" tool should be invoked before the "<second>" tool
 Then no tool call should report an error
 Then the response should pass evaluation by "<judge>" against "<expected>"
+Then the agent should make at most <n> tool calls
+Then the "<tool>" tool should be called at most <n> times
+Then the agent should complete in less than <seconds> seconds
+Then the run should use at most <n> tokens
+Then the run should cost at most <amount> USD
+Then the response should not mention "<text>"
+Then the "<tool>" tool should not be called with "<arg>" equal to "<value>"
 ```
 
 The same checks are available in Python: `assert_tool_called`, `assert_tool_not_called`,
-`assert_called_before`, `assert_execution_succeeded`, `assert_no_tool_errors`.
+`assert_called_before`, `assert_execution_succeeded`, `assert_no_tool_errors`,
+`assert_max_tool_calls`, `assert_max_calls_to`, `assert_max_duration`, `assert_max_tokens`,
+`assert_max_cost`, `assert_output_not_mentions`, `assert_tool_not_called_with`.
+
+### Budget and safety limits
+
+Limit steps bound what a run consumes and express what must not happen. Duration is measured
+for every adapter. Tokens and cost depend on what the adapter reports in
+`AgentExecution.metadata`: `usage` (`input_tokens`, `output_tokens`, `total_tokens`) and
+`cost_usd`. A plain Python agent reports them with `tools.usage(input_tokens=..., output_tokens=...,
+cost_usd=...)`. When the data is missing, the step fails with "the adapter does not report token
+usage" (or cost) instead of passing silently. "Complete in less than" is strict; the other limits
+are inclusive.
 
 ### Pass rate across repeated runs
 
@@ -275,6 +295,7 @@ shared `AdapterContract` suite, described in
 | Custom Python agent | Built into core |
 | LangGraph | Available (first-party) |
 | OpenAI Agents SDK | Available (first-party) |
+| Strands Agents (AWS) | Available (first-party) |
 | CrewAI | Open for a community maintainer |
 
 ## Documentation

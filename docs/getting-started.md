@@ -128,7 +128,24 @@ Then the "<tool>" tool should be called with "<arg>" equal to "<value>"
 Then the "<first>" tool should be invoked before the "<second>" tool
 Then no tool call should report an error
 Then the response should pass evaluation by "<judge>" against "<expected>"
+Then the agent should make at most <n> tool calls
+Then the "<tool>" tool should be called at most <n> times
+Then the agent should complete in less than <seconds> seconds
+Then the run should use at most <n> tokens
+Then the run should cost at most <amount> USD
+Then the response should not mention "<text>"
+Then the "<tool>" tool should not be called with "<arg>" equal to "<value>"
 ```
+
+### Budget and safety limits
+
+Limit steps bound what a run consumes and express what must not happen. Duration is measured
+for every adapter. Tokens and cost depend on what the adapter reports in
+`AgentExecution.metadata`: `usage` (`input_tokens`, `output_tokens`, `total_tokens`) and
+`cost_usd`. A plain Python agent reports them with `tools.usage(input_tokens=..., output_tokens=...,
+cost_usd=...)`. When the data is missing, the step fails with "the adapter does not report token
+usage" (or cost) instead of passing silently. "Complete in less than" is strict; the other limits
+are inclusive.
 
 Run subsets with markers:
 
