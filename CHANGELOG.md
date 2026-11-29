@@ -14,6 +14,8 @@
 - Judge protocol, registry and contract checks.
 - Judge validation: JSONL datasets, binary metrics, Cohen's kappa, per-category results,
   class-imbalance warnings, prompt-injection and repeatability tests.
+- Judge bias tests: paraphrase, verbosity and position, with optional dataset fields
+  `paraphrases` and `decisive_sentence`, flip-rate thresholds and three Gherkin steps.
 - Customer-support example runnable without an API key.
 - LangGraph adapter: node-level trace from `stream(stream_mode=["updates", "values"])`,
   tool calls paired with their `ToolMessage` result and error, partial trace kept on failure;

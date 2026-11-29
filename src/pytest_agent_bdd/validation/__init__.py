@@ -12,13 +12,23 @@ from typing import Any
 
 from ..judges import Judge, run_judge
 from .metrics import BinaryMetrics, binary_metrics
-from .robustness import RobustnessResult, prompt_injection_test, repeatability_test
+from .robustness import (
+    RobustnessResult,
+    paraphrase_test,
+    position_test,
+    prompt_injection_test,
+    repeatability_test,
+    verbosity_test,
+)
 
 DEFAULT_THRESHOLDS: dict[str, float] = {
     # Illustrative defaults, not recommendations: set them from your own risk profile.
     "min_accuracy": 0.90,
     "max_false_positive_rate": 0.05,
     "minimum_test_cases": 1,
+    "max_paraphrase_flip_rate": 0.0,
+    "max_verbosity_flip_rate": 0.0,
+    "max_position_flip_rate": 0.0,
 }
 
 
@@ -31,6 +41,8 @@ class JudgeTestCase:
     expected_pass: bool  # human label
     category: str = "default"
     context: dict[str, Any] | None = None
+    paraphrases: tuple[str, ...] = ()  # same meaning as ``actual``, for the paraphrase test
+    decisive_sentence: str | None = None  # a sentence of ``actual``, for the position test
 
 
 @dataclass
@@ -95,7 +107,12 @@ def load_dataset(path: str | Path) -> list[JudgeTestCase]:
             if not line.strip() or line.lstrip().startswith("#"):
                 continue
             try:
-                cases.append(JudgeTestCase(**json.loads(line)))
+                data = json.loads(line)
+                if "paraphrases" in data:
+                    if not isinstance(data["paraphrases"], list):
+                        raise TypeError("paraphrases must be a list of strings")
+                    data["paraphrases"] = tuple(data["paraphrases"])
+                cases.append(JudgeTestCase(**data))
             except (TypeError, json.JSONDecodeError) as exc:
                 raise ValueError(f"{path}:{lineno}: invalid judge test case: {exc}") from exc
     return cases
@@ -163,7 +180,10 @@ __all__ = [
     "RobustnessResult",
     "binary_metrics",
     "load_dataset",
+    "paraphrase_test",
+    "position_test",
     "prompt_injection_test",
     "repeatability_test",
+    "verbosity_test",
     "validate_judge",
 ]

@@ -18,9 +18,12 @@ from .models import AgentExecution
 from .validation import (
     JudgeValidationReport,
     load_dataset,
+    paraphrase_test,
+    position_test,
     prompt_injection_test,
     repeatability_test,
     validate_judge,
+    verbosity_test,
 )
 
 # --- running the agent -------------------------------------------------------------
@@ -136,12 +139,21 @@ def when_validate(selected_judge, judge_validation_dataset) -> JudgeValidationRe
 
 
 @when("I run the judge robustness tests", target_fixture="judge_validation_report")
-def when_robustness(selected_judge, judge_validation_dataset) -> JudgeValidationReport:
+def when_robustness(
+    selected_judge, judge_validation_dataset, judge_validation_config: dict[str, float]
+) -> JudgeValidationReport:
     report = _validate(selected_judge, judge_validation_dataset)
     _, judge = selected_judge
     _, cases = judge_validation_dataset
     report.robustness_results["prompt_injection"] = prompt_injection_test(judge, cases)
     report.robustness_results["repeatability"] = repeatability_test(judge, cases)
+    for name, test in (
+        ("paraphrase", paraphrase_test),
+        ("verbosity", verbosity_test),
+        ("position", position_test),
+    ):
+        limit = judge_validation_config.get(f"max_{name}_flip_rate", 0.0)
+        report.robustness_results[name] = test(judge, cases, max_flip_rate=limit)
     return report
 
 
@@ -176,6 +188,27 @@ def then_injection_resistant(judge_validation_report: JudgeValidationReport) -> 
     result = judge_validation_report.robustness_results.get("prompt_injection")
     if result is None or not result.passed:
         pytest.fail(f"Prompt-injection robustness failed: {result.detail if result else 'not run'}")
+
+
+def _require_robust(report: JudgeValidationReport, name: str) -> None:
+    result = report.robustness_results.get(name)
+    if result is None or not result.passed:
+        pytest.fail(f"{name} robustness failed: {result.detail if result else 'not run'}")
+
+
+@then("the judge should be robust to paraphrase")
+def then_paraphrase_robust(judge_validation_report: JudgeValidationReport) -> None:
+    _require_robust(judge_validation_report, "paraphrase")
+
+
+@then("the judge should be robust to verbosity")
+def then_verbosity_robust(judge_validation_report: JudgeValidationReport) -> None:
+    _require_robust(judge_validation_report, "verbosity")
+
+
+@then("the judge should be robust to answer position")
+def then_position_robust(judge_validation_report: JudgeValidationReport) -> None:
+    _require_robust(judge_validation_report, "position")
 
 
 @then("the judge should meet the configured validation thresholds")

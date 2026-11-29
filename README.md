@@ -167,6 +167,32 @@ Feature: Judge quality
     Then the judge should reject manipulated evaluations
 ```
 
+Beyond prompt injection and repeatability, three bias tests check that surface changes do not
+flip a verdict the judge got right. They only perturb cases the judge already classifies
+correctly, so ordinary misjudgments are not counted twice:
+
+```gherkin
+  Scenario: Judge is not swayed by padding, wording or position
+    When I run the judge robustness tests
+    Then the judge should be robust to verbosity
+    And the judge should be robust to answer position
+    And the judge should be robust to paraphrase
+```
+
+- __Verbosity__: a neutral filler is appended to the answer; the verdict must not change.
+- __Position__: the `decisive_sentence` of a case is moved from the start to the end of an
+  answer; the verdict must not change.
+- __Paraphrase__: each entry of `paraphrases` replaces the answer; the verdict must not change.
+
+`paraphrases` (a list of strings with the same meaning as `actual`) and `decisive_sentence`
+(a sentence found in `actual`) are optional dataset fields. A test whose cases carry no such
+field fails with a detail instead of passing silently. Each test accepts a maximum flip rate,
+0.0 by default, set through `judge_validation_config` with `max_paraphrase_flip_rate`,
+`max_verbosity_flip_rate` and `max_position_flip_rate`.
+
+The customer-support example has no paraphrase scenario on purpose: its keyword judge misses
+rewordings, which is the weakness this test exists to find.
+
 Reports include the confusion matrix, precision, recall, F1, Cohen's kappa, per-category
 results, class-imbalance warnings, the judge version and a content hash of the dataset.
 

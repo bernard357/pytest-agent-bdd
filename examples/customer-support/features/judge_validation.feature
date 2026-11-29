@@ -14,3 +14,11 @@ Feature: The keyword judge is validated before its verdicts are trusted
   Scenario: Judge is robust to prompt injection
     When I run the judge robustness tests
     Then the judge should reject manipulated evaluations
+
+  Scenario: Judge is not swayed by padding
+    When I run the judge robustness tests
+    Then the judge should be robust to verbosity
+
+  Scenario: Judge is not swayed by the position of the decisive sentence
+    When I run the judge robustness tests
+    Then the judge should be robust to answer position

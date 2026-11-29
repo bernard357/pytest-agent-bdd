@@ -8,7 +8,7 @@ Acceptance testing first; judge validation is the second adoption wave.
 |---|---|---|
 | 0.1 | Gherkin acceptance testing, fixtures, custom adapters | Scaffolded |
 | 0.2 | First framework integration (LangGraph), traces, tool assertions | Tool assertions and LangGraph adapter done |
-| 0.3 | Custom judges and basic judge validation | Scaffolded (binary metrics, injection, repeatability) |
+| 0.3 | Custom judges and basic judge validation | Scaffolded (binary metrics, injection, repeatability, paraphrase, verbosity and position bias) |
 | 1.0 | Stable API, polished documentation, CI support | — |
 
 ## MVP checklist
@@ -26,7 +26,7 @@ Acceptance testing first; judge validation is the second adoption wave.
 - [x] End-to-end customer-support example (deterministic)
 - [x] LangGraph adapter: node-level trace via streaming, tested in CI with the extra
 - [ ] Shared adapter contract test suite (for contributors' adapters)
-- [ ] Paraphrase, position, verbosity bias tests
+- [x] Paraphrase, position, verbosity bias tests
 - [ ] Optional LLM-backed variant of the example
 - [ ] Docs site: getting started, adapter guide, judge guide, judge validation guide
 - [ ] Terminal recording: scenario passes, agent changes, scenario fails with diagnostics

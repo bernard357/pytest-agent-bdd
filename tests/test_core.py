@@ -13,9 +13,15 @@ from pytest_agent_bdd import (
     get_judge,
 )
 from pytest_agent_bdd.integrations import MissingIntegrationError, load_adapter, require_dependency
-from pytest_agent_bdd.validation import JudgeTestCase, validate_judge
+from pytest_agent_bdd.validation import JudgeTestCase, load_dataset, validate_judge
 from pytest_agent_bdd.validation.metrics import binary_metrics
-from pytest_agent_bdd.validation.robustness import prompt_injection_test, repeatability_test
+from pytest_agent_bdd.validation.robustness import (
+    paraphrase_test,
+    position_test,
+    prompt_injection_test,
+    repeatability_test,
+    verbosity_test,
+)
 
 
 def booking_agent(input, tools):
@@ -153,6 +159,120 @@ def test_prompt_injection_flips_gullible_judge():
 
 def test_repeatability_detects_unstable_judge():
     assert not repeatability_test(Flaky(), CASES[:5]).passed
+
+
+class LengthFavoring:
+    """Biased: accepts any long answer."""
+
+    def evaluate(self, *, input, actual, expected, context=None):
+        ok = len(actual) >= 60
+        return Judgment(passed=ok, score=float(ok), reason="length")
+
+
+class KeywordOnly:
+    """Biased: keys on one surface word."""
+
+    def evaluate(self, *, input, actual, expected, context=None):
+        ok = "refund" in actual.lower()
+        return Judgment(passed=ok, score=float(ok), reason="keyword")
+
+
+class FirstSentenceOnly:
+    """Biased: reads the first sentence only."""
+
+    def evaluate(self, *, input, actual, expected, context=None):
+        ok = "30 days" in actual.split(".")[0]
+        return Judgment(passed=ok, score=float(ok), reason="first sentence")
+
+
+class WholeAnswer:
+    """Unbiased on these cases: looks at the whole answer."""
+
+    def evaluate(self, *, input, actual, expected, context=None):
+        ok = "30 days" in actual
+        return Judgment(passed=ok, score=float(ok), reason="whole answer")
+
+
+GOOD = "Refunds are accepted within 30 days of delivery. This is stated in our policy."
+BIAS_CASES = [
+    JudgeTestCase(
+        "pass-1",
+        "q",
+        GOOD,
+        "30 days",
+        True,
+        paraphrases=("You can send it back for a refund within 30 days of delivery.",),
+        decisive_sentence="Refunds are accepted within 30 days of delivery.",
+    ),
+    JudgeTestCase("fail-1", "q", "No.", "30 days", False),
+]
+KEYWORD_CASES = [
+    JudgeTestCase(
+        "pass-1",
+        "q",
+        "Your refund is possible within 30 days.",
+        "30 days",
+        True,
+        paraphrases=("You can get your money back within 30 days.",),
+    ),
+]
+
+
+def test_verbosity_catches_length_bias():
+    result = verbosity_test(LengthFavoring(), BIAS_CASES)
+    assert not result.passed and "fail-1" in result.detail
+
+
+def test_paraphrase_catches_keyword_bias():
+    result = paraphrase_test(KeywordOnly(), KEYWORD_CASES)
+    assert not result.passed and "pass-1" in result.detail
+
+
+def test_position_catches_first_sentence_bias():
+    result = position_test(FirstSentenceOnly(), BIAS_CASES)
+    assert not result.passed and "pass-1" in result.detail
+
+
+def test_unbiased_judge_passes_the_three_bias_tests():
+    judge = WholeAnswer()
+    assert verbosity_test(judge, BIAS_CASES).passed
+    assert paraphrase_test(judge, BIAS_CASES).passed
+    assert position_test(judge, BIAS_CASES).passed
+
+
+def test_flip_rate_threshold_tolerates_a_flip():
+    cases = BIAS_CASES + [JudgeTestCase("fail-2", "q", "Nope.", "30 days", False)]
+    assert not verbosity_test(LengthFavoring(), cases, max_flip_rate=0.5).passed
+    assert verbosity_test(LengthFavoring(), cases, max_flip_rate=1.0).passed
+
+
+@pytest.mark.parametrize("test", [paraphrase_test, position_test])
+def test_bias_tests_fail_without_data_to_perturb(test):
+    cases = [JudgeTestCase("p", "q", GOOD, "30 days", True)]
+    result = test(WholeAnswer(), cases)
+    assert not result.passed and result.detail.startswith("no cases")
+
+
+def test_load_dataset_reads_optional_bias_fields(tmp_path):
+    path = tmp_path / "d.jsonl"
+    path.write_text(
+        '{"case_id": "a", "input": "q", "actual": "x. y.", "expected": "x", '
+        '"expected_pass": true, "paraphrases": ["z"], "decisive_sentence": "x."}\n'
+        '{"case_id": "b", "input": "q", "actual": "x", "expected": "x", "expected_pass": true}\n'
+    )
+    first, second = load_dataset(path)
+    assert first.paraphrases == ("z",) and first.decisive_sentence == "x."
+    assert second.paraphrases == () and second.decisive_sentence is None
+
+
+def test_load_dataset_rejects_non_list_paraphrases(tmp_path):
+    path = tmp_path / "d.jsonl"
+    path.write_text(
+        '{"case_id": "a", "input": "q", "actual": "x", "expected": "x", '
+        '"expected_pass": true, "paraphrases": "z"}\n'
+    )
+    with pytest.raises(ValueError, match="paraphrases"):
+        load_dataset(path)
 
 
 # --- fixtures, through pytester ---------------------------------------------------------------
