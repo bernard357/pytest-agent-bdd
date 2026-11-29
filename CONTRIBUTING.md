@@ -79,3 +79,13 @@ make build-documentation   # same generation, then a production build
 Each integration has a maintainer who makes implementation decisions within the adapter
 contract. Major design decisions are discussed openly in issues; see
 [docs/architecture.md](docs/architecture.md).
+
+## Releasing
+
+Releases use CalVer. The version comes from the git tag, so nothing is edited to publish.
+
+1. Record the changes under `## Pending` in `CHANGES.md`, then move them under a new
+   `## vYYMMDD` section. The `release-github-version` skill does both.
+2. Run `make version` to check the version computed from git.
+3. Push an annotated tag named `vYYMMDD`. A second release on the same day is `vYYMMDD.HHMMSS`.
+   The tag triggers `.github/workflows/deploy-pypi.yml`, which publishes to PyPI.

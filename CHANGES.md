@@ -1,41 +1,18 @@
-# Changelog
+# Changes
 
-## Unreleased
-- "Use cases" section in the documentation site, between "Guides" and "Reference": ten pages
-  that import their Gherkin and fixtures from `examples/` and `tests/`, each with a real failure
-  message. `region` comments in `refund.feature` and in three adapter tests mark the imported parts.
-- Documentation brought in line with the code: absolute links in `README.md` (with
-  `tests/test_readme_links.py` to keep them so), a single "Recording and replaying runs"
-  sidebar entry, module map and decisions D17 to D19 in `docs/architecture.md`, finished
-  releases no longer "Scaffolded" in `docs/roadmap.md`, and the layout in `AGENTS.md`.
-- Removed the `crewai` extra, which installed CrewAI without an adapter; a test now requires
-  every framework extra to have an entry in `BUILTIN_INTEGRATIONS`. `AGENTS.md` now states the
-  standard-library dataclass rule that the code follows.
+## Pending
 
-- `Makefile` with the common commands (`setup`, `lint`, `format`, `test`, `build`,
-  documentation, `clean`, `rebase`, `push`); `AGENTS.md` and `CONTRIBUTING.md` point to it.
-- Project created from the design conversation of 26 November 2026
-  (docs/conversation/2026-11-26-gherkin-evaluation-contracts.md).
-- Normalized `AgentExecution` / `ToolCall` model and `AgentAdapter` protocol.
-- `CallableAdapter` and `ToolRecorder` for custom Python agents.
-- pytest plugin: core fixtures, `agent_integration` and `judge_datasets_dir` ini options,
-  `agent_bdd` and `judge_validation` markers.
-- Built-in Gherkin steps for outputs, tool calls, ordering, judges and judge validation.
-- Lazy integration loading, optional-dependency detection, entry-point discovery;
-  LangGraph adapter skeleton.
-- Judge protocol, registry and contract checks.
-- Judge validation: JSONL datasets, binary metrics, Cohen's kappa, per-category results,
-  class-imbalance warnings, prompt-injection and repeatability tests.
+### Added
+
 - Judge bias tests: paraphrase, verbosity and position, with optional dataset fields
   `paraphrases` and `decisive_sentence`, flip-rate thresholds and three Gherkin steps.
-- Customer-support example runnable without an API key.
 - Documentation site (VitePress, GitHub Pages) with getting started, adapter, judge and
   judge validation guides, an API reference generated from docstrings with griffe
   (`scripts/generate_reference.py`), and a VHS terminal
   recording (`docs/demo.tape`) of a scenario that passes, then fails with diagnostics.
 - LangGraph adapter: node-level trace from `stream(stream_mode=["updates", "values"])`,
   tool calls paired with their `ToolMessage` result and error, partial trace kept on failure;
-  tested with deterministic graphs in CI. Replaces the skeleton.
+  tested with deterministic graphs in CI. Replaces the skeleton of `v0.1.0.dev1`.
 - Shared adapter contract test suite: `AdapterContract`, importable from
   `pytest_agent_bdd.contract`, for adapter authors.
 - Pass-rate assertions: `When I ask "<text>" <n> times`, `When the agent is run <n> times`,
@@ -66,3 +43,42 @@
   repeated runs replayed in order; `to_dict()` / `from_dict()` on `ToolCall` and
   `AgentExecution`, `ReplayedAgentError` for recorded failures, and a clear failure for a
   missing cassette. Customer-support and LangGraph examples ship their cassettes.
+- "Use cases" section in the documentation site, between "Guides" and "Reference": ten pages
+  that import their Gherkin and fixtures from `examples/` and `tests/`, each with a real failure
+  message. `region` comments in `refund.feature` and in three adapter tests mark the imported parts.
+- `Makefile` with the common commands (`setup`, `lint`, `format`, `test`, `build`,
+  documentation, `clean`, `rebase`, `push`); `AGENTS.md` and `CONTRIBUTING.md` point to it.
+
+### Changed
+
+- Documentation brought in line with the code: absolute links in `README.md` (with
+  `tests/test_readme_links.py` to keep them so), a single "Recording and replaying runs"
+  sidebar entry, module map and decisions D17 to D19 in `docs/architecture.md`, finished
+  releases no longer "Scaffolded" in `docs/roadmap.md`, and the layout in `AGENTS.md`.
+- Version derived from `vYYMMDD` git tags with `hatch-vcs`; the changelog is now
+  `CHANGES.md` with a `## Pending` section; the roadmap lists capability milestones
+  instead of numbered releases.
+
+### Removed
+
+- Removed the `crewai` extra, which installed CrewAI without an adapter; a test now requires
+  every framework extra to have an entry in `BUILTIN_INTEGRATIONS`. `AGENTS.md` now states the
+  standard-library dataclass rule that the code follows.
+
+## v0.1.0.dev1
+
+First release on PyPI.
+
+- Project created from the design conversation of 26 November 2026
+  (docs/conversation/2026-11-26-gherkin-evaluation-contracts.md).
+- Normalized `AgentExecution` / `ToolCall` model and `AgentAdapter` protocol.
+- `CallableAdapter` and `ToolRecorder` for custom Python agents.
+- pytest plugin: core fixtures, `agent_integration` and `judge_datasets_dir` ini options,
+  `agent_bdd` and `judge_validation` markers.
+- Built-in Gherkin steps for outputs, tool calls, ordering, judges and judge validation.
+- Lazy integration loading, optional-dependency detection, entry-point discovery;
+  LangGraph adapter skeleton.
+- Judge protocol, registry and contract checks.
+- Judge validation: JSONL datasets, binary metrics, Cohen's kappa, per-category results,
+  class-imbalance warnings, prompt-injection and repeatability tests.
+- Customer-support example runnable without an API key.

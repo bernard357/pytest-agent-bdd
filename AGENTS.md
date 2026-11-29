@@ -2,7 +2,7 @@
 
 **pytest-agent-bdd** is a pre-alpha Python library for behavioral acceptance testing of AI agents using Gherkin and pytest. It lets engineers write Gherkin scenarios that assert on agent outputs, tool calls, execution order, and custom judge evaluations — within standard pytest workflows.
 
-Status: `0.1.0.dev1` — the API is being designed in the open.
+Status: pre-alpha — the API is being designed in the open.
 
 ## The Makefile is the toolbox
 
@@ -46,8 +46,8 @@ pytest-agent-bdd/
 ├── docs/                   # VitePress site: guides, design docs, generated reference
 ├── scripts/                # generate_reference.py (API reference from docstrings)
 ├── Makefile                # the single toolbox
-├── pyproject.toml          # metadata, deps, entry points (hatchling, tag-driven)
-└── CHANGELOG.md            # unreleased changes tracked here
+├── pyproject.toml          # metadata, deps, entry points (hatchling and hatch-vcs, tag-driven)
+└── CHANGES.md              # pending and released changes, one section per tag
 ```
 
 ## Documentation site
@@ -60,7 +60,7 @@ The site in `docs/` is built with VitePress. The API reference `docs/reference.m
 - **Standard-library dataclasses** for all data classes (`frozen=True` for value objects) — no Pydantic in the core; serialization goes through `to_dict()` / `from_dict()`.
 - **`X | None`, never `Optional[X]`**.
 - **src layout** — package lives in `src/pytest_agent_bdd/`; do not flatten it.
-- **Tag-driven releases** — version comes from the git tag via hatchling; no checked-in version string. Record changes in `CHANGELOG.md` under `## Unreleased`.
+- **Tag-driven releases** — CalVer `vYYMMDD` tags (a second release of the day is `vYYMMDD.HHMMSS`); the version comes from the git tag via hatch-vcs, with no checked-in version string. Record changes in `CHANGES.md` under `## Pending`; `make version` prints the computed version.
 - **Framework integrations are lazy extras** — core imports no agent framework; integrations load via `pytest_agent_bdd.integrations.load_adapter()`.
 - **Judges must be validated** — a judge that returns well-formed judgments is not necessarily reliable; validate against human-labelled JSONL before trusting verdicts.
 
@@ -68,7 +68,7 @@ The site in `docs/` is built with VitePress. The API reference `docs/reference.m
 
 - Never auto-commit or auto-stage — stage specific files only.
 - Always load the `write-git-commit` skill before committing — it drafts the message, shows it, and waits for approval.
-- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; record changes in `CHANGELOG.md` under `## Unreleased` first.
+- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; record changes in `CHANGES.md` under `## Pending` first.
 
 ## Running tests and checks
 

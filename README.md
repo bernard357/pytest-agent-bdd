@@ -18,7 +18,7 @@ Feature: Customer support agent handles refunds
 
 ![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/docs/assets/demo.gif)
 
-> Status: pre-alpha (0.1.0.dev1). The API is being designed in the open — see
+> Status: pre-alpha. The API is being designed in the open — see
 > [docs/roadmap.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/roadmap.md).
 
 ## The problem

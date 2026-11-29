@@ -1,15 +1,15 @@
 # Roadmap, sizing and adoption plan
 
-## Release sequence
+## Milestones
 
-Acceptance testing first; judge validation is the second adoption wave.
+Acceptance testing first; judge validation is the second adoption wave. Releases are CalVer tags (`vYYMMDD`) and carry no scope: each one ships the milestones that are done. The API-stability promise is carried by the "Development Status" classifier in `pyproject.toml`.
 
-| Release | Scope | Status |
+| Milestone | Scope | Status |
 |---|---|---|
-| 0.1 | Gherkin acceptance testing, fixtures, custom adapters | Done |
-| 0.2 | First framework integration (LangGraph), traces, tool assertions | Tool assertions and LangGraph adapter done |
-| 0.3 | Custom judges and basic judge validation | Done (binary metrics, injection, repeatability, paraphrase, verbosity and position bias) |
-| 1.0 | Stable API, polished documentation, CI support | — |
+| Acceptance testing | Gherkin acceptance testing, fixtures, custom adapters | Done |
+| Framework integrations | LangGraph, OpenAI Agents SDK, Strands Agents, Pydantic AI and Pi adapters, traces, tool assertions | Done |
+| Judges and validation | Custom judges and basic judge validation | Done (binary metrics, injection, repeatability, paraphrase, verbosity and position bias) |
+| Stable API | Stable API, polished documentation, CI support | Open |
 
 ## MVP checklist
 
@@ -34,7 +34,7 @@ Acceptance testing first; judge validation is the second adoption wave.
 - [ ] Optional LLM-backed variant of the example
 - [x] Docs site: getting started, adapter guide, judge guide, judge validation guide
 - [x] Terminal recording: scenario passes, agent changes, scenario fails with diagnostics
-- [ ] PyPI release
+- [ ] First CalVer release
 
 ## Size estimate (V1)
 

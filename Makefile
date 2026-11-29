@@ -5,6 +5,7 @@ help:
 	@echo "$$ make format    - Format Python code with Ruff"
 	@echo "$$ make test      - Run the pytest suite"
 	@echo "$$ make build     - Build the wheel and sdist with uv"
+	@echo "$$ make version   - Print the version computed from the git tags"
 	@echo "$$ make build-documentation - Generate the API reference and build the VitePress site"
 	@echo "$$ make serve-documentation - Generate the API reference and serve the site locally"
 	@echo "$$ make clean     - Remove build artifacts and caches"
@@ -14,7 +15,7 @@ help:
 
 # combine lines of each target
 .ONESHELL:
-.PHONY: help setup lint format test build build-documentation \
+.PHONY: help setup lint format test build version build-documentation \
 	serve-documentation generate-reference clean rebase push
 
 setup:
@@ -37,6 +38,9 @@ test:
 
 build:
 	uv build
+
+version:
+	.venv/bin/hatch version
 
 generate-reference:
 	.venv/bin/python scripts/generate_reference.py

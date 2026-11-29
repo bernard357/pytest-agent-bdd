@@ -1,5 +1,8 @@
 """pytest-agent-bdd: behavioral acceptance testing for AI agents with Gherkin and pytest."""
 
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _distribution_version
+
 from .adapters import AgentAdapter, CallableAdapter, ToolRecorder, as_adapter
 from .assertions import (
     AgentBehaviorError,
@@ -24,7 +27,10 @@ from .judges import Judge, JudgeContractError, check_judgment, get_judge, run_ju
 from .models import AgentExecution, Judgment, ToolCall
 from .validation import JudgeTestCase, JudgeValidationReport, load_dataset, validate_judge
 
-__version__ = "0.1.0.dev0"
+try:
+    __version__ = _distribution_version("pytest-agent-bdd")
+except PackageNotFoundError:  # running from an uninstalled source tree
+    __version__ = "0+unknown"
 
 __all__ = [
     "AdapterContract",

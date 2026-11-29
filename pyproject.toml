@@ -1,10 +1,10 @@
 [build-system]
-requires = ["hatchling>=1.24"]
+requires = ["hatchling>=1.24", "hatch-vcs>=0.4"]
 build-backend = "hatchling.build"
 
 [project]
 name = "pytest-agent-bdd"
-version = "0.1.0.dev1"
+dynamic = ["version"]
 description = "Behavioral acceptance testing for AI agents with Gherkin and pytest-bdd."
 readme = "README.md"
 license = {text = "MIT"}
@@ -29,7 +29,7 @@ Homepage = "https://github.com/bernard357/pytest-agent-bdd"
 Repository = "https://github.com/bernard357/pytest-agent-bdd"
 Documentation = "https://bernard357.github.io/pytest-agent-bdd/"
 Issues = "https://github.com/bernard357/pytest-agent-bdd/issues"
-Changelog = "https://github.com/bernard357/pytest-agent-bdd/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/bernard357/pytest-agent-bdd/blob/main/CHANGES.md"
 
 [project.optional-dependencies]
 # Framework integrations are extras: they install dependencies only.
@@ -39,7 +39,7 @@ openai-agents = ["openai-agents>=0.1"]
 strands = ["strands-agents>=1.0"]
 pydantic-ai = ["pydantic-ai-slim>=2.0"]
 docs = ["griffe>=1.0"]
-dev = ["ruff>=0.6", "mypy>=1.10", "hatch>=1.12", "twine>=5.0"]
+dev = ["ruff>=0.6", "mypy>=1.10", "hatch>=1.12", "hatch-vcs>=0.4", "twine>=5.0"]
 
 [project.entry-points.pytest11]
 agent_bdd = "pytest_agent_bdd.plugin"
@@ -49,6 +49,15 @@ agent_bdd_steps = "pytest_agent_bdd.steps"
 # [project.entry-points."pytest_agent_bdd.integrations"]
 # myframework = "pytest_agent_bdd_myframework:MyFrameworkAdapter"
 
+
+[tool.hatch.version]
+source = "vcs"
+
+# Only CalVer tags count: the old v0.1.0.dev1 tag cannot be bumped by hatch-vcs.
+# no-guess-dev reports 261201.post1.devN between tags instead of guessing the next date.
+[tool.hatch.version.raw-options]
+version_scheme = "no-guess-dev"
+git_describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--match", "v[0-9][0-9][0-9][0-9][0-9][0-9]*"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pytest_agent_bdd"]
