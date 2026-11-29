@@ -6,10 +6,10 @@ import pytest
 
 pytest.importorskip("pydantic_ai")
 
+from puppet_world import load_world  # noqa: E402
 from pydantic_ai import ModelRequest, ModelResponse, TextPart, ToolCallPart, ToolReturnPart  # noqa: E402
 from pydantic_ai.messages import UserPromptPart  # noqa: E402
 from pydantic_ai_puppet.brain import brain  # noqa: E402
-from pydantic_ai_puppet.world import load_world  # noqa: E402
 
 WORLDS = Path(__file__).resolve().parents[3] / "fixtures" / "puppet" / "worlds"
 REQUEST = "Order 3 ergonomic chairs for the Paris office"

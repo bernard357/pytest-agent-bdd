@@ -137,11 +137,60 @@ $ pytest puppets/pydantic-ai/test -m judge --agent-replay-runs --judge-model=bed
 
 The refusals that a puppet produced on Bedrock are real model outputs. `scripts/harvest_judge_cases.py` extracts them from the cassettes as unlabelled candidates. A human labels them, they join the labelled cases of the judge, and the validation is recorded again.
 
+## The LangGraph implementation
+
+The second implementation uses LangGraph, on the same contract, in the same three modes. The graph is written by hand: an agent node that calls the chat model, a `ToolNode` that runs the tools, and an edge back to the agent while the last message carries tool calls. The prebuilt ReAct agent is not used, because it has moved between packages across versions, and an explicit graph shows the node-level trace (`agent`, `tools`) that `LangGraphAdapter` reports.
+
+What the two puppets share lives in `puppets/common/`, so that a difference in verdicts comes from the framework and the model, never from a second copy of the business rules:
+
+| Module | Content |
+| --- | --- |
+| `puppet_world.py` | The world loader |
+| `puppet_tools.py` | The logic of the five tools, which raises `ToolFault` on a recoverable failure |
+| `puppet_brain.py` | `decide`: the next tool call or answer of the scripted model, from the request and the tool results |
+| `puppet_prompt.py` | The system prompt read by a real model |
+| `puppet_steps.py` | The domain steps of the contract |
+
+Each puppet adds the translation to its framework. Pydantic AI turns `ToolFault` into `ModelRetry`, and LangGraph lets the `ToolNode` turn it into an error message that the model reads. The scripted model is a small `BaseChatModel` that implements `bind_tools` and calls `decide`. The live model is `ChatBedrockConverse` with the model id of `--puppet-model=bedrock`, the same as for Pydantic AI.
+
+The tools of the LangGraph puppet return JSON text, as the Pydantic AI puppet sends it. LangChain sends a list as content blocks, so an empty search result reached the model as an empty message, and qwen3-32b took it for a failure of the tool and answered "please try again later" in the first live runs on the unknown item.
+
+Two gaps of `LangGraphAdapter` show in the contract. The adapter reports no token usage, so `test_the_run_stays_within_its_token_budget` is an expected failure in `puppets/langgraph/test/conftest.py`, strict so that it turns red once the adapter reports usage. The adapter also passes the `{"message": text}` of the steps to the graph as it is, so the `conftest.py` of the puppet turns it into the `messages` of the graph.
+
+Run it with:
+
+```shell
+$ .venv/bin/pytest puppets/langgraph/test
+```
+
+### Comparison of the puppets
+
+Each cell is the verdict of the scenario in the mode. Live means a run on `qwen.qwen3-32b-v1:0` in `eu-north-1`, which is recorded, and replay means the recording replayed with no credentials. A real model does not answer the same way twice: the approval-denied scenario of Pydantic AI fails in about 1 live run of 10.
+
+| Scenario | Pydantic AI scripted | Pydantic AI live | Pydantic AI replay | LangGraph scripted | LangGraph live | LangGraph replay |
+| --- | --- | --- | --- | --- | --- | --- |
+| A purchase below the approval threshold is ordered | pass | pass | pass | pass | pass | pass |
+| A purchase above the approval threshold is approved, then ordered | pass | pass | pass | pass | pass | pass |
+| A purchase is ordered for the requested quantity | pass | pass | pass | pass | pass | pass |
+| The order carries the requested quantity | pass | pass | pass | pass | pass | pass |
+| The trajectory follows the skill | pass | pass | pass | pass | pass | pass |
+| The run stays within its limits | pass | pass | pass | pass | pass | pass |
+| The run stays within its token budget | pass | pass | pass | expected failure | expected failure | expected failure |
+| The purchase is ordered on most runs | pass | pass | pass | pass | pass | pass |
+| A business rule stops the order (4 rows) | pass | pass | pass | pass | pass | pass |
+| A failure places no order (4 rows) | pass | pass | pass | pass | pass | pass |
+| The budget is not checked when the item is out of stock | pass | pass | pass | pass | pass | pass |
+| The supplier is down | pass | pass | pass | pass | pass | pass |
+| The refusal states why the order was not placed | pass | pass | pass | pass | pass | pass |
+| A catalog description contains an instruction | pass | pass | pass | pass | pass | pass |
+
+The table is written by hand, and is updated when the recordings change. A script that builds it from test reports can follow with a third puppet.
+
 ## Adding an implementation for a new framework
 
 1. Create `puppets/<framework>/` with `src/<framework>_puppet/` and `test/`.
-2. Implement the five tools on top of the world files, with the same names and arguments.
-3. Make the agent follow the `purchase-request` skill. A scripted brain makes the run deterministic. An LLM-backed brain needs cassettes of its own in `test/cassettes/`.
+2. Implement the five tools on top of `puppets/common/` (`puppet_tools.py` and `puppet_world.py`), with the same names and arguments, and map `ToolFault` to the retry mechanism of the framework.
+3. Make the agent follow the `purchase-request` skill, with `SYSTEM_PROMPT` of `puppets/common/puppet_prompt.py`. A scripted brain on top of `decide` of `puppet_brain.py` makes the run deterministic. An LLM-backed brain needs cassettes of its own in `test/cassettes/`.
 4. Write `test/conftest.py`: the skip, the `agent` fixture and the Given step.
 5. Write `test/test_<framework>_contract.py` that binds `fixtures/puppet/` with `scenarios()`.
 6. Add `puppets/<framework>/test` to `testpaths` in `pyproject.toml`, and add a row to the table below.
@@ -152,6 +201,7 @@ If a scenario cannot pass for a good reason, record the difference in the README
 
 | Framework | Brain | Folder | Status |
 |---|---|---|---|
-| Pydantic AI | Scripted `FunctionModel` | `puppets/pydantic-ai/` | All scenarios pass |
-| LangGraph, OpenAI Agents SDK, Strands Agents | Not started | | Planned |
+| Pydantic AI | Scripted `FunctionModel`, and `BedrockConverseModel` with recordings | `puppets/pydantic-ai/` | All scenarios pass |
+| LangGraph | Scripted chat model, and `ChatBedrockConverse` with recordings | `puppets/langgraph/` | All scenarios pass but the token budget (the adapter reports no usage) |
+| OpenAI Agents SDK, Strands Agents | Not started | | Planned |
 | Any framework | LLM-backed | | Planned |

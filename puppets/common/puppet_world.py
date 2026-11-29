@@ -1,4 +1,7 @@
-"""The world of a scenario: catalog, budgets, approval decision and injected faults."""
+"""The world of a scenario: catalog, budgets, approval decision and injected faults.
+
+Shared by every implementation of the puppet; import it as ``from puppet_world import ...``.
+"""
 
 from __future__ import annotations
 

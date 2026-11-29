@@ -45,8 +45,11 @@ test-wip:
 test-puppets:
 	.venv/bin/pytest puppets/pydantic-ai/test
 	.venv/bin/pytest puppets/pydantic-ai/test --agent-replay
+	.venv/bin/pytest puppets/langgraph/test
+	.venv/bin/pytest puppets/langgraph/test --agent-replay
 record-puppets:
 	.venv/bin/pytest puppets/pydantic-ai/test --puppet-model=bedrock --agent-record
+	.venv/bin/pytest puppets/langgraph/test --puppet-model=bedrock --agent-record
 build:
 	uv build
 

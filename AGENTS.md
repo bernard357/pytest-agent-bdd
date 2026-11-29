@@ -49,6 +49,8 @@ pytest-agent-bdd/
 │   └── puppet/             # the puppet contract: .feature files, worlds, skill
 ├── judges/                 # one folder per judge: src/ (rule-based and Bedrock variants), test/ and cassettes
 ├── puppets/                # one folder per framework implementation of the puppet
+│   ├── common/             # shared by every puppet: world, tool logic, scripted decisions, steps
+│   ├── langgraph/          # src/ (agent) and test/ (bindings and tests), scripted chat model
 │   └── pydantic-ai/        # src/ (agent) and test/ (bindings and tests), scripted model
 ├── tests/                  # pytest suite
 ├── documentation/          # VitePress site: guides, design docs, generated reference

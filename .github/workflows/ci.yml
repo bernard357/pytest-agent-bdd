@@ -37,6 +37,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev,langgraph]"
       - run: pytest tests/test_langgraph.py examples/langgraph
+      - run: pytest puppets/langgraph/test
+      - run: pytest puppets/langgraph/test --agent-replay
   openai-agents:
     runs-on: ubuntu-latest
     steps:
@@ -71,8 +73,8 @@ jobs:
       - run: pip install -e ".[dev,pydantic-ai]"
       - run: pytest tests/test_pydantic_ai.py tests/test_contract_pydantic_ai.py
       - run: pytest puppets/pydantic-ai/test
-  judges:
       - run: pytest puppets/pydantic-ai/test --agent-replay
+  judges:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
