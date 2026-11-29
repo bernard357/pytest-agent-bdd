@@ -130,6 +130,7 @@ Then the agent should not invoke the "<tool>" tool
 Then the "<tool>" tool should be called with "<arg>" equal to "<value>"
 Then the "<first>" tool should be invoked before the "<second>" tool
 Then no tool call should report an error
+Then the "<tool>" tool should report an error
 Then the response should pass evaluation by "<judge>" against "<expected>"
 Then the agent should make at most <n> tool calls
 Then the "<tool>" tool should be called at most <n> times

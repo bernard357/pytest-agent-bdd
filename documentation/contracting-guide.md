@@ -109,9 +109,10 @@ Tools fail. A contract says what the agent does then.
 | Step | Meaning | Assertion |
 |---|---|---|
 | `Then no tool call should report an error` | Every tool call returned without error | `assert_no_tool_errors` |
+| `Then the "<tool>" tool should report an error` | At least one call to the tool returned an error | `assert_tool_reported_error` |
 | `Then the "<tool>" tool should be called at most <n> times` | Bound the retries | `assert_max_calls_to` |
 
-On the happy path, `no tool call should report an error` is already part of the first scenario of chapter 1. When the supplier is down, errors are expected, and the contract bounds the retries instead:
+On the happy path, `no tool call should report an error` is already part of the first scenario of chapter 1. When the supplier is down, errors are expected. The contract states that `place_order` reported the error, and bounds the retries:
 
 <<< @/../fixtures/puppet/failures.feature#supplier{gherkin}
 

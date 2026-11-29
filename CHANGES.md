@@ -3,6 +3,7 @@
 ## Pending
 
 ### Added
+- The step `Then the "<tool>" tool should report an error` and `assert_tool_reported_error`, to state that a tool call failed, for example when the supplier is down. It passes when at least one call to the tool reported an error.
 - The Pydantic AI puppet runs on Amazon Bedrock as well as on its scripted model. `--puppet-model=scripted|bedrock` (shared by the puppets through `puppets/conftest.py`), `PUPPET_BEDROCK_MODEL`, a system prompt, the `puppets/pydantic-ai/requirements.txt` for the live mode, a token scenario in the contract, and `make test-puppets` and `make record-puppets`. Recordings go in `puppets/pydantic-ai/test/cassettes/` and carry the model id in their metadata.
 
 - Judge verdicts are recorded in the cassette of the scenario, under `judgments`, and replayed by `--agent-replay`, so a scenario with an LLM judge runs offline without credentials. This covers the built-in judge steps, the pass-rate steps and the judge validation steps. The `recorded_judge` fixture gives domain steps the same path.

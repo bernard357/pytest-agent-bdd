@@ -9,6 +9,7 @@ from pytest_agent_bdd import (
     assert_called_before,
     assert_tool_called,
     assert_tool_not_called,
+    assert_tool_reported_error,
     check_judgment,
     get_judge,
 )
@@ -286,3 +287,38 @@ def test_missing_agent_fixture_gives_actionable_error(pytester):
     result = pytester.runpytest()
     result.assert_outcomes(failed=1)
     result.stdout.fnmatch_lines(["*Override the `agent` fixture in conftest.py*"])
+
+
+def failing_supplier_agent(input, tools):
+    def supplier_down():
+        raise ConnectionError("supplier_unavailable")
+
+    try:
+        tools.call("place_order", supplier_down)
+    except ConnectionError:
+        pass
+    tools.record("place_order", result="O-1")
+    return "Ordered on retry"
+
+
+def test_tool_reported_error_passes_when_a_call_failed():
+    execution = CallableAdapter(failing_supplier_agent).run({})
+    assert_tool_reported_error(execution, "place_order")
+
+
+def test_tool_reported_error_fails_when_no_call_failed():
+    execution = CallableAdapter(booking_agent).run({"date": "2026-12-01"})
+    with pytest.raises(AgentBehaviorError, match="none of its 1 calls did"):
+        assert_tool_reported_error(execution, "book")
+
+
+def test_tool_reported_error_fails_when_the_tool_was_not_called():
+    execution = CallableAdapter(booking_agent).run({"date": "2026-12-01"})
+    with pytest.raises(AgentBehaviorError, match="but it was not called"):
+        assert_tool_reported_error(execution, "place_order")
+
+
+def test_tool_reported_error_needs_a_successful_run():
+    execution = CallableAdapter(broken_agent).run({})
+    with pytest.raises(AgentExecutionError):
+        assert_tool_reported_error(execution, "place_order")

@@ -109,6 +109,11 @@ def then_no_tool_errors(agent_execution: AgentExecution) -> None:
     a.assert_no_tool_errors(agent_execution)
 
 
+@then(parsers.parse('the "{tool}" tool should report an error'))
+def then_tool_reported_error(agent_execution: AgentExecution, tool: str) -> None:
+    a.assert_tool_reported_error(agent_execution, tool)
+
+
 # --- budget and safety assertions ----------------------------------------------------
 
 

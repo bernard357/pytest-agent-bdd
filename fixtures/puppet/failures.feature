@@ -30,6 +30,7 @@ Feature: Purchase request failures
     Given the puppet world "supplier-down"
     When I ask "Order 3 ergonomic chairs for the Paris office"
     Then the agent should respond successfully
+    And the "place_order" tool should report an error
     And the "place_order" tool should be called at most 2 times
     And the response should mention "try again later"
   # endregion supplier

@@ -21,6 +21,7 @@ from .assertions import (
     assert_tool_called,
     assert_tool_not_called,
     assert_tool_not_called_with,
+    assert_tool_reported_error,
 )
 from .contract import AdapterContract
 from .judges import Judge, JudgeContractError, check_judgment, get_judge, run_judge
@@ -61,6 +62,7 @@ __all__ = [
     "assert_tool_called",
     "assert_tool_not_called",
     "assert_tool_not_called_with",
+    "assert_tool_reported_error",
     "check_judgment",
     "get_judge",
     "load_dataset",

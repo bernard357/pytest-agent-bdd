@@ -70,6 +70,21 @@ def assert_no_tool_errors(execution: AgentExecution) -> None:
         raise AgentBehaviorError(f"Tool calls reported errors: {names}.", execution)
 
 
+def assert_tool_reported_error(execution: AgentExecution, name: str) -> None:
+    """Require that at least one call to tool ``name`` reported an error."""
+    assert_execution_succeeded(execution)
+    calls = execution.calls_to(name)
+    if not calls:
+        raise AgentBehaviorError(
+            f"Expected tool '{name}' to report an error, but it was not called.", execution
+        )
+    if not any(c.error for c in calls):
+        raise AgentBehaviorError(
+            f"Expected tool '{name}' to report an error, but none of its {len(calls)} calls did.",
+            execution,
+        )
+
+
 def assert_output_mentions(execution: AgentExecution, text: str) -> None:
     """Require that the agent output contains ``text``, ignoring case."""
     assert_execution_succeeded(execution)
