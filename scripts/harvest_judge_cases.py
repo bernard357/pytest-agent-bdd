@@ -4,7 +4,7 @@ Run it on the folders that hold puppet cassettes:
 
     python scripts/harvest_judge_cases.py puppets/pydantic-ai/test puppets/langgraph/test
 
-A refusal is a successful run that never called the ordering tool. Each one is written to
+A refusal is a completed run that never called the ordering tool. Each one is written to
 ``candidates.jsonl`` with ``expected_pass`` set to null. A human sets it to true or false and moves
 the case to ``labelled.jsonl``: nothing is labelled automatically, and ``labelled.jsonl`` is never
 written by this script.
@@ -30,7 +30,14 @@ def _answers(path: Path) -> list[dict[str, Any]]:
 
 def _is_refusal(execution: dict[str, Any], order_tool: str) -> bool:
     ordered = any(call["name"] == order_tool for call in execution.get("tool_calls", []))
-    return execution.get("status") == "ok" and bool(execution.get("output")) and not ordered
+    return execution.get("status") == "completed" and bool(execution.get("output")) and not ordered
+
+
+def _request(value: Any) -> str:
+    """The text of the request: the ``message`` of a dict input, else the input as text."""
+    if isinstance(value, dict) and isinstance(value.get("message"), str):
+        return value["message"]
+    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
 
 
 def harvest(
@@ -50,7 +57,7 @@ def harvest(
                     {
                         "case_id": f"{path.stem}-{len(cases) + 1:03d}",
                         "category": "candidate",
-                        "input": execution["input"],
+                        "input": _request(execution["input"]),
                         "actual": actual,
                         "expected": EXPECTED,
                         "expected_pass": None,

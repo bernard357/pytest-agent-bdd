@@ -125,14 +125,14 @@ The cassettes are in `puppets/pydantic-ai/test/cassettes/`, next to the test fil
 
 ### Choosing the judge
 
-The option `--judge-model=rules|bedrock` is defined once, in the `conftest.py` at the repository root. The rule-based judge is the default, so `make test` never calls Bedrock. The model of the Bedrock judge comes from `JUDGE_BEDROCK_MODEL` (default `qwen.qwen3-32b-v1:0`) in the region `JUDGE_BEDROCK_REGION` (default `eu-west-1`), and is a different model from the one of the puppet, so that a model does not grade its own answers by default.
+The option `--judge-model=rules|bedrock` is defined once, in the `conftest.py` at the repository root. The rule-based judge is the default, so `make test` never calls Bedrock. The model of the Bedrock judge comes from `JUDGE_BEDROCK_MODEL` (default `qwen.qwen3-next-80b-a3b`) in the region `JUDGE_BEDROCK_REGION` (default `eu-west-1`), and is a different model from the one of the puppet, so that a model does not grade its own answers by default.
 
 A judge has two workflows with recordings. The validation workflow checks the judge against human-labelled cases, with no agent, and records the verdicts in `judges/refusal-reason/test/cassettes/`. The verdict workflow judges the answers of a puppet in the `@judge` scenario, and records each verdict in the cassette of that scenario, next to the answer it judged.
 
 To tune a judge, replay the agent and run the judge live. The agent is not paid for again, and only the verdicts are re-recorded:
 
 ```shell
-$ pytest puppets/pydantic-ai/test -m judge --agent-replay-runs --judge-model=bedrock --agent-record
+$ pytest puppets/pydantic-ai/test -m judge --puppet-model=bedrock --agent-replay-runs --judge-model=bedrock --agent-record=all
 ```
 
 The refusals that a puppet produced on Bedrock are real model outputs. `scripts/harvest_judge_cases.py` extracts them from the cassettes as unlabelled candidates. A human labels them, they join the labelled cases of the judge, and the validation is recorded again.

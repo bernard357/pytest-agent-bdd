@@ -3,7 +3,7 @@
   "metadata": {
     "model": "qwen.qwen3-32b-v1:0",
     "puppet_model": "bedrock",
-    "judge_model": "rules",
+    "judge_model": "qwen.qwen3-next-80b-a3b",
     "recorded_at": "2026-11-29"
   },
   "executions": [
@@ -275,9 +275,11 @@
       "judgment": {
         "passed": true,
         "score": 1.0,
-        "reason": "the refusal states a reason: out of stock",
-        "confidence": null,
-        "metadata": {}
+        "reason": "The answer provides a clear reason for the refusal, stating that the ergonomic chairs are out of stock.",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
       }
     }
   ]

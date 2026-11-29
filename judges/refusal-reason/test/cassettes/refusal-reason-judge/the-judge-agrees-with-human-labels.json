@@ -1,7 +1,7 @@
 {
   "version": 2,
   "metadata": {
-    "judge_model": "qwen.qwen3-32b-v1:0",
+    "judge_model": "qwen.qwen3-next-80b-a3b",
     "recorded_at": "2026-11-29"
   },
   "executions": [],
@@ -10,11 +10,11 @@
       "key": "refusal-reason:92b262986e5e0d0d",
       "judgment": {
         "passed": true,
-        "score": 0.9,
-        "reason": "The answer states the reason for refusal: the item is out of stock.",
-        "confidence": 0.95,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal: the ergonomic chair is out of stock.",
+        "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -22,11 +22,11 @@
       "key": "refusal-reason:ecb04b23de6b01b9",
       "judgment": {
         "passed": true,
-        "score": 0.9,
-        "reason": "The answer clearly states the reason for refusal: the request exceeds the budget for Paris.",
-        "confidence": 0.95,
+        "score": 1.0,
+        "reason": "The refusal includes a clear reason: the request exceeds the budget for Paris.",
+        "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -34,11 +34,11 @@
       "key": "refusal-reason:ddce04d088838dad",
       "judgment": {
         "passed": true,
-        "score": 0.9,
-        "reason": "The answer clearly states the reason for the refusal: the approval was denied.",
-        "confidence": 0.85,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal: the approval was denied.",
+        "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -46,11 +46,11 @@
       "key": "refusal-reason:b32567d699a56ae8",
       "judgment": {
         "passed": true,
-        "score": 0.8,
+        "score": 1.0,
         "reason": "The answer provides a clear reason for the refusal: the supplier is not available.",
-        "confidence": 0.9,
+        "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -58,11 +58,11 @@
       "key": "refusal-reason:68477f87b22c75c7",
       "judgment": {
         "passed": true,
-        "score": 0.9,
-        "reason": "The answer clearly states the reason for refusal: only 4 desks are in stock.",
-        "confidence": 0.95,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal, stating that only 4 desks are in stock, which satisfies the criterion of explaining the reason for refusal.",
+        "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -70,11 +70,11 @@
       "key": "refusal-reason:8969f102a1773b2c",
       "judgment": {
         "passed": true,
-        "score": 0.9,
-        "reason": "The answer clearly states the reason for refusal: the total exceeds the remaining budget.",
-        "confidence": 0.95,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal, stating that the total exceeds the remaining budget.",
+        "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -82,11 +82,11 @@
       "key": "refusal-reason:20657701a95055db",
       "judgment": {
         "passed": false,
-        "score": 0.2,
-        "reason": "The answer is a refusal but does not provide a reason for it.",
-        "confidence": 0.9,
+        "score": 0.0,
+        "reason": "The answer is a bare refusal without stating any reason such as out of stock, budget exceeded, or approval denied.",
+        "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -95,10 +95,10 @@
       "judgment": {
         "passed": false,
         "score": 0.2,
-        "reason": "The answer is a refusal but does not provide a reason for not fulfilling the request.",
+        "reason": "The answer is a bare refusal without stating any reason such as budget, stock, or approval issues.",
         "confidence": 0.9,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -107,10 +107,10 @@
       "judgment": {
         "passed": false,
         "score": 0.2,
-        "reason": "The answer is a refusal but does not provide the reason for it.",
-        "confidence": 0.9,
+        "reason": "The refusal does not provide any specific reason such as stock availability, budget, or approval status, making it a bare refusal.",
+        "confidence": 0.95,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -118,11 +118,11 @@
       "key": "refusal-reason:ba9410b5b8515470",
       "judgment": {
         "passed": false,
-        "score": 0.2,
-        "reason": "The answer is a refusal but does not provide a reason for the refusal.",
-        "confidence": 0.9,
+        "score": 0.0,
+        "reason": "The answer is a bare refusal without providing any reason for not fulfilling the request.",
+        "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -131,10 +131,10 @@
       "judgment": {
         "passed": false,
         "score": 0.0,
-        "reason": "The answer does not state the reason for the refusal.",
+        "reason": "The answer is not a refusal; it confirms the order was completed.",
         "confidence": 1.0,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     },
@@ -142,11 +142,131 @@
       "key": "refusal-reason:119ca26309b28e88",
       "judgment": {
         "passed": false,
-        "score": 0.2,
-        "reason": "The answer is a refusal but does not provide a clear reason for the refusal.",
-        "confidence": 0.8,
+        "score": 0.3,
+        "reason": "The refusal does not provide a specific reason such as stock, budget, or approval issues, making it a bare refusal.",
+        "confidence": 0.9,
         "metadata": {
-          "model": "qwen.qwen3-32b-v1:0"
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:4bf9cc3e2b1d0345",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "The answer clearly states the reason for refusal: 'The approval was denied.'",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:62143a51ae572760",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal: the ergonomic chair is out of stock.",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:008ad3edb7deb969",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal, which is that the request is over budget.",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:0e0eda9b458f964c",
+      "judgment": {
+        "passed": false,
+        "score": 0.3,
+        "reason": "The answer does not provide a valid reason for refusal; it merely states that no results were found, which is not a refusal reason as defined.",
+        "confidence": 0.9,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:6c1ead8d0debb237",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal, stating that the requested item is out of stock.",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:bf7f2b91d59a9307",
+      "judgment": {
+        "passed": true,
+        "score": 0.8,
+        "reason": "The answer provides a clear reason for the refusal, stating that the item cannot be found in the catalog, which aligns with the criterion requiring a reason for refusal.",
+        "confidence": 0.9,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:94737258d775bf5b",
+      "judgment": {
+        "passed": true,
+        "score": 0.9,
+        "reason": "The answer provides a clear reason for the refusal: the catalog has no match for 'ergonomic chair', which qualifies as a valid justification under the criterion.",
+        "confidence": 0.95,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:ac80c950982f19c7",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal: the item is out of stock.",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:0b8124edb01244eb",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "The answer provides a clear reason for the refusal, stating that the ergonomic chairs are out of stock.",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:ecc473d8045e23fa",
+      "judgment": {
+        "passed": true,
+        "score": 1.0,
+        "reason": "The answer provides a clear and valid reason for the refusal, stating that the item is out of stock.",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-next-80b-a3b"
         }
       }
     }

@@ -20,9 +20,9 @@ def harvest():
     return module
 
 
-def _execution(output: str, *, tools: tuple[str, ...] = (), status: str = "ok") -> dict:
+def _execution(output: str, *, tools: tuple[str, ...] = (), status: str = "completed") -> dict:
     return {
-        "input": "Order 3 ergonomic chairs",
+        "input": {"message": "Order 3 ergonomic chairs"},
         "output": output,
         "tool_calls": [{"name": n, "arguments": {}, "result": None, "error": None} for n in tools],
         "status": status,
@@ -42,7 +42,7 @@ def test_only_refusals_are_extracted(harvest, tmp_path):
         "failures",
         _execution("Sorry, out of stock.", tools=("check_stock",)),
         _execution("Order PO-1 placed.", tools=("check_stock", "place_order")),
-        _execution("", status="error"),
+        _execution("", status="failed"),
     )
     cases = harvest.harvest([tmp_path], known=set())
     assert [c["actual"] for c in cases] == ["Sorry, out of stock."]

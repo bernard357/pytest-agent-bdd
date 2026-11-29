@@ -8,8 +8,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "judges" / "refusal-reason" / "src"))
 
-# A small Qwen model on Bedrock; override it with JUDGE_BEDROCK_MODEL and JUDGE_BEDROCK_REGION.
-DEFAULT_JUDGE_BEDROCK_MODEL = "qwen.qwen3-32b-v1:0"
+# A Qwen model other than the 32b of the puppets, so that no model grades its own answers.
+# Override with JUDGE_BEDROCK_MODEL and JUDGE_BEDROCK_REGION.
+DEFAULT_JUDGE_BEDROCK_MODEL = "qwen.qwen3-next-80b-a3b"
 DEFAULT_JUDGE_BEDROCK_REGION = "eu-west-1"
 
 

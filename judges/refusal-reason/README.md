@@ -28,7 +28,7 @@ $ pytest judges/refusal-reason/test --agent-replay      # replay the recorded Be
 
 ## Validate the Bedrock judge live
 
-Install `requirements.txt`, then sign in to AWS. The defaults are `qwen.qwen3-32b-v1:0` in `eu-west-1`; change them with `JUDGE_BEDROCK_MODEL` and `JUDGE_BEDROCK_REGION`.
+Install `requirements.txt`, then sign in to AWS. The defaults are `qwen.qwen3-next-80b-a3b` in `eu-west-1`, a model other than the `qwen.qwen3-32b-v1:0` of the puppets; change them with `JUDGE_BEDROCK_MODEL` and `JUDGE_BEDROCK_REGION`.
 
 ```shell
 $ export AWS_PROFILE=<profile>
