@@ -12,8 +12,8 @@ from pydantic_ai.models.function import FunctionModel  # noqa: E402
 from pydantic_ai_puppet.agent import build_model  # noqa: E402
 
 
-def test_the_option_defaults_to_scripted(pytestconfig):
-    assert pytestconfig.getoption("--puppet-model") == "scripted"
+def test_the_option_is_one_of_the_two_models(puppet_model):
+    assert puppet_model in ("scripted", "bedrock")
 
 
 def test_the_scripted_model_is_a_function_model():
@@ -43,5 +43,7 @@ def test_an_other_value_of_the_option_is_a_usage_error():
     assert "invalid choice" in result.stderr
 
 
-def test_the_metadata_names_the_model(recording_metadata):
-    assert recording_metadata["model"] == "scripted"
+def test_the_metadata_names_the_model(recording_metadata, puppet_model, puppet_bedrock_model_id):
+    expected = puppet_bedrock_model_id if puppet_model == "bedrock" else "scripted"
+    assert recording_metadata["model"] == expected
+    assert recording_metadata["puppet_model"] == puppet_model

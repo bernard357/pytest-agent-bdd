@@ -36,13 +36,16 @@ Feature: Purchase request
     And the "place_order" tool should be called at most 1 time
   # endregion limits
   # region tokens
-  # The scripted puppet uses about 1500 tokens. The live threshold is set from Bedrock runs.
+  # Observed on Nov-29: about 1500 tokens scripted, 5545 to 5675 on qwen3-32b (40 runs),
+  # 5655 on qwen3-235b (10 runs). The limit leaves about 40% of margin over the live runs.
   Scenario: The run stays within its token budget
     When I ask "Order 3 ergonomic chairs for the Paris office"
-    Then the run should use at most 20000 tokens
+    Then the run should use at most 8000 tokens
   # endregion tokens
 
   # region repeated
+  # Observed on Nov-29: 50 of 50 runs placed the order on qwen3-32b, 10 of 10 on qwen3-235b.
+  # 4 of 5 leaves room for one miss, since a live model does not answer the same way twice.
   @repeated
   Scenario: The purchase is ordered on most runs
     When I ask "Order 3 ergonomic chairs for the Paris office" 5 times

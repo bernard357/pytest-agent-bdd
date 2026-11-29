@@ -11,6 +11,10 @@ REFUSALS = (
     "unfortunately",
     "did not place",
     "refused",
+    "out of stock",
+    "over budget",
+    "denied",
+    "insufficient",
 )
 REASONS = (
     "out of stock",

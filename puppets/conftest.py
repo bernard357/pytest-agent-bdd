@@ -4,8 +4,8 @@ import os
 
 import pytest
 
-# An inference profile of a small Claude model; override it with PUPPET_BEDROCK_MODEL.
-DEFAULT_BEDROCK_MODEL = "eu.anthropic.claude-haiku-4-5-20251001-v1:0"
+# A small Qwen model, on demand in eu-north-1; override it with PUPPET_BEDROCK_MODEL.
+DEFAULT_BEDROCK_MODEL = "qwen.qwen3-32b-v1:0"
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

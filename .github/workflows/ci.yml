@@ -72,6 +72,7 @@ jobs:
       - run: pytest tests/test_pydantic_ai.py tests/test_contract_pydantic_ai.py
       - run: pytest puppets/pydantic-ai/test
   judges:
+      - run: pytest puppets/pydantic-ai/test --agent-replay
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

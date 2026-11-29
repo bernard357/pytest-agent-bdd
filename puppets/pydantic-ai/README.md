@@ -28,7 +28,7 @@ Install the requirements of the live mode, which are not a package extra:
 $ uv pip install --python .venv/bin/python -r puppets/pydantic-ai/requirements.txt
 ```
 
-Credentials come from the standard AWS credential chain (`AWS_PROFILE`, environment variables or `aws login`), and the region from `AWS_DEFAULT_REGION` or the region of the profile. The model is an inference profile of a small Claude model, set by `PUPPET_BEDROCK_MODEL`; the default is in `puppets/conftest.py`, and the model must be enabled in your account. A live run costs money and does not answer the same way twice.
+Credentials come from the standard AWS credential chain (`AWS_PROFILE`, environment variables or `aws login`), and the region from `AWS_DEFAULT_REGION` or the region of the profile. The model is set by `PUPPET_BEDROCK_MODEL`. The default, in `puppets/conftest.py`, is `qwen.qwen3-32b-v1:0`, available on demand in `eu-north-1`, and it must be enabled in your account. The cassettes were recorded with it. A live run costs money and does not answer the same way twice.
 
 The cassettes are in `test/cassettes/`, one per scenario and per row of an outline. Each one carries the model id in its metadata. To re-record a scenario, delete its cassette and run `make record-puppets`; `--agent-record=all` re-records everything that runs live.
 
