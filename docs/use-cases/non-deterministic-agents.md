@@ -1,0 +1,54 @@
+# Handle agents that do not answer the same way twice
+
+I want to check a behavior that a real model shows most of the time, not every time. One passing run proves little, and one failing run does not prove a regression.
+
+## The scenario
+
+Run the same request several times, then state a pass rate.
+
+<<< @/../examples/customer-support/features/refund.feature#pass-rate{gherkin}
+
+`5 times` runs the agent five times with the same input. The Then steps judge the whole set.
+
+| Step | Meaning |
+|---|---|
+| `at least 4 of the runs should respond successfully` | an absolute count of runs that finished without an agent error |
+| `at least 80% of the runs should invoke the "check_refund_eligibility" tool` | a share of runs that called the tool |
+
+A run where the agent itself failed counts as not passing. Choose the threshold from the risk of the behavior: a safety check deserves 100%, a style preference less.
+
+In Python, `assert_pass_rate` does the same with any predicate on an execution. See the [Python API](../reference.md).
+
+## Run it
+
+```shell
+$ pytest examples/customer-support -k reliably
+```
+
+The example agent has no model, so every run is identical. The threshold matters once you plug in a real one.
+
+## What a failure looks like
+
+I removed the eligibility check from the agent. All five runs fail the second Then step.
+
+```text
+    pytest_agent_bdd.assertions.AgentBehaviorError: Expected at least 80% of the runs (4 of 5) to invoke the 'check_refund_eligibility' tool, but only 0 of 5 did (0%).
+
+    --- run 1/5: FAIL ---
+    status: completed
+    input: {"message": "Please refund order ORD-123"}
+    output: Order ORD-123 is eligible for a refund of 100 EUR. Please confirm that you want to proceed.
+    tool calls:
+      1. lookup_order({"order_id": "ORD-123", "service_up": true})
+    trace (first 3 of 3):
+      - {"event": "run_started", "t": 761123.088225541}
+      - {"event": "tool_call", "t": 761123.088261041, "tool": "lookup_order", "arguments": {"order_id": "ORD-123", "service_up": true}}
+      - {"event": "run_finished", "t": 761123.088263791, "status": "completed"}
+--- runs 2/5 to 5/5: FAIL, identical to run 1 (omitted here) ---
+```
+
+The report starts with the rate that was expected and the rate that was observed. Every run is listed with its own tool calls, so you can tell a flaky agent (some runs fail) from a broken one (all runs fail).
+
+## Next
+
+- [Run offline in continuous integration](offline-ci.md): replay recorded runs instead of calling the model on each pull request.

@@ -17,6 +17,7 @@ from pytest_agent_bdd.integrations import (  # noqa: E402
 from pytest_agent_bdd.integrations.strands import StrandsAdapter  # noqa: E402
 
 
+# region tools
 @tool
 def lookup_order(order_id: str) -> str:
     """Look an order up."""
@@ -27,6 +28,9 @@ def lookup_order(order_id: str) -> str:
 def process_refund(order_id: str) -> str:
     """Refund an order."""
     return f"refund for {order_id} issued"
+
+
+# endregion tools
 
 
 @tool

@@ -54,6 +54,22 @@ export default withMermaid(
           ],
         },
         {
+          text: 'Use cases',
+          items: [
+            { text: 'Overview', link: '/use-cases/' },
+            { text: 'Tool-using agent', link: '/use-cases/tool-using-agent' },
+            { text: 'Non-deterministic agents', link: '/use-cases/non-deterministic-agents' },
+            { text: 'Budget and safety', link: '/use-cases/budget-and-safety' },
+            { text: 'Offline CI', link: '/use-cases/offline-ci' },
+            { text: 'Trusting a judge', link: '/use-cases/trusting-a-judge' },
+            { text: 'LangGraph agent', link: '/use-cases/langgraph-agent' },
+            { text: 'Coding agent (Pi)', link: '/use-cases/coding-agent-pi' },
+            { text: 'OpenAI Agents SDK', link: '/use-cases/openai-agents' },
+            { text: 'Strands Agents', link: '/use-cases/strands' },
+            { text: 'Pydantic AI', link: '/use-cases/pydantic-ai' },
+          ],
+        },
+        {
           text: 'Reference',
           items: [{ text: 'Python API', link: '/reference' }],
         },

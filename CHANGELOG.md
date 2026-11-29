@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- "Use cases" section in the documentation site, between "Guides" and "Reference": ten pages
+  that import their Gherkin and fixtures from `examples/` and `tests/`, each with a real failure
+  message. `region` comments in `refund.feature` and in three adapter tests mark the imported parts.
 - Documentation brought in line with the code: absolute links in `README.md` (with
   `tests/test_readme_links.py` to keep them so), a single "Recording and replaying runs"
   sidebar entry, module map and decisions D17 to D19 in `docs/architecture.md`, finished

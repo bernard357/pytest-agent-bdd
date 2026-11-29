@@ -34,6 +34,7 @@ def make_agent(*turns, tools=(), **kwargs) -> Agent:
     return agent
 
 
+# region tools
 def lookup_order(order_id: str) -> str:
     """Look an order up."""
     return f"order {order_id} found"
@@ -42,6 +43,9 @@ def lookup_order(order_id: str) -> str:
 def process_refund(order_id: str) -> str:
     """Refund an order."""
     return f"refund for {order_id} issued"
+
+
+# endregion tools
 
 
 def failing_tool(order_id: str) -> str:

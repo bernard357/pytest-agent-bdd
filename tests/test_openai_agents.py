@@ -17,6 +17,7 @@ from pytest_agent_bdd.integrations import (  # noqa: E402
 from pytest_agent_bdd.integrations.openai_agents import OpenAIAgentsAdapter  # noqa: E402
 
 
+# region tools
 @function_tool
 def lookup_order(order_id: str) -> str:
     return f"order {order_id} found"
@@ -25,6 +26,9 @@ def lookup_order(order_id: str) -> str:
 @function_tool
 def process_refund(order_id: str) -> str:
     return f"refund for {order_id} issued"
+
+
+# endregion tools
 
 
 @function_tool

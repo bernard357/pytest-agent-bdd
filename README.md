@@ -342,6 +342,7 @@ shared `AdapterContract` suite, described in
 ## Documentation
 
 - [Documentation site](https://bernard357.github.io/pytest-agent-bdd/): getting started, adapter, judge and judge validation guides, API reference
+- [Use cases](https://bernard357.github.io/pytest-agent-bdd/use-cases/): tested scenarios for tool order, pass rates, budgets, offline replay, judges and each framework
 
 - [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/problem-statement.md)
 - [Architecture and design decisions](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/architecture.md)

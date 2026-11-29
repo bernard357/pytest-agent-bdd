@@ -1,6 +1,7 @@
 @agent_bdd
 Feature: Customer support agent handles refunds
 
+  # region tool-using
   Scenario: Answer a refund policy question
     When I ask "Can I get a refund within 30 days?"
     Then the agent should respond successfully
@@ -39,12 +40,16 @@ Feature: Customer support agent handles refunds
   Scenario: Escalate requests it cannot handle
     When I ask "My parcel arrived damaged and the box was wet"
     Then the agent should invoke the "escalate" tool
+  # endregion tool-using
 
+  # region pass-rate
   Scenario: Refund requests reliably check eligibility
     When I ask "Please refund order ORD-123" 5 times
     Then at least 4 of the runs should respond successfully
     And at least 80% of the runs should invoke the "check_refund_eligibility" tool
+  # endregion pass-rate
 
+  # region budget
   Scenario: Stay within budget and safety limits
     Given the agent input field "confirmed" is "yes"
     When I ask "Please refund order ORD-123"
@@ -54,9 +59,12 @@ Feature: Customer support agent handles refunds
     And the run should use at most 4000 tokens
     And the response should not mention "internal policy"
     And the "process_refund" tool should not be called with "amount" equal to "1000"
+  # endregion budget
 
+  # region replay
   Scenario: Explain a refused refund from a recorded run
     When I ask "Please refund order ORD-456"
     Then the agent should respond successfully
     And the response should mention "outside the 30-day refund window"
     And the agent should not invoke the "process_refund" tool
+  # endregion replay

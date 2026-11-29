@@ -29,6 +29,7 @@ $ pip install pytest-agent-bdd
 - [Writing a judge](guides/judges.md): plug in your own evaluation logic.
 - [Validating a judge](guides/judge-validation.md): measure a judge before you trust it.
 - [Recording and replaying runs](guides/record-replay.md): run scenarios offline in CI from recorded executions.
+- [Use cases](use-cases/index.md): scenarios that answer common questions about testing agents.
 - [Reference](reference.md): the Python API, generated from docstrings.
 - [Problem statement](problem-statement.md): why this project exists.
 
