@@ -92,6 +92,38 @@ Tool calls are read from the run messages: each `ToolCallPart` is paired with th
 
 To test without a provider, replace the model with `FunctionModel` or `TestModel` through `agent.override(model=...)`, and set `pydantic_ai.models.ALLOW_MODEL_REQUESTS = False`.
 
+## Pi
+
+Pi is a command-line agent, not a Python framework, so there is nothing to install from PyPI and no extra. Install Pi (Node.js 22.19 or newer), then select the integration:
+
+```bash
+npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+```
+
+```ini
+[pytest]
+agent_integration = pi
+```
+
+The `agent_under_test` fixture returns a `PiAgent`, or a function without arguments that builds one. `PiAgent` describes the run: `cwd` (required), `provider`, `model`, `thinking`, `tools`, `skills`, `extensions`, `system_prompt`, `append_system_prompt`, `agent_dir`, `approve`, `env`, `executable` and `timeout_s`. The adapter tells a `PiAgent` from a function with `isinstance`.
+
+```python
+import pytest
+from pytest_agent_bdd.integrations.pi import PiAgent
+
+@pytest.fixture
+def agent_under_test(tmp_path):
+    return PiAgent(cwd=tmp_path, tools=["read", "grep", "find", "ls"], skills=["skills/my-skill"])
+```
+
+Each run starts `pi --mode json` once, with `--no-session`, `--offline` and `--no-approve`, so no session is stored, no catalog is refreshed and no project extension is loaded unless you set `approve=True`. Set `agent_dir` to a dedicated folder to keep your own `~/.pi/agent` settings, skills and extensions out of the test. Credentials come from the provider's environment variable.
+
+Tool calls are read from the `tool_execution_start` and `tool_execution_end` events, paired by `toolCallId`; a result with `isError` sets `ToolCall.error`. The output is the text of the last assistant message. Token usage, cost (when Pi prices the model) and the number of model requests go to `metadata`. A run is reported as failed when Pi is missing, exits with an error, times out, never emits `agent_settled`, emits an invalid record, or ends on a model error, an abort or a truncated answer. Pi exits with status 0 after a failed model call, so the adapter reads the stop reason of the last message. Streamed deltas, reasoning blocks and the system prompt are not part of the trace.
+
+Pi has no sandbox: its tools run with your permissions, and a scenario that allows `bash` or `write` really runs them. Use a throwaway `cwd` such as `tmp_path`, restrict `tools`, and run CI in a container.
+
+To test without a model, serve a scripted OpenAI-compatible endpoint (see `tests/pi_server.py`), declare it in `agent_dir/models.json`, or point `executable` at a script that replays recorded JSON lines.
+
 ## Check your adapter with the contract suite
 
 Subclass `AdapterContract` in a test module and provide four fixtures:

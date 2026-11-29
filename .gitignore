@@ -47,3 +47,6 @@ docs/reference.md
 # Environment variables
 .env
 .env.*
+
+# Scratch files and local tool installs
+tmp/

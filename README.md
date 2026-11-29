@@ -55,6 +55,8 @@ pip install "pytest-agent-bdd[strands]"      # + Strands Agents (AWS) integratio
 pip install "pytest-agent-bdd[pydantic-ai]"  # + Pydantic AI integration
 ```
 
+The Pi integration needs no extra, only the `pi` program (Node.js 22.19 or newer).
+
 ## Your first agent acceptance test (no API key needed)
 
 1. Wrap your agent. Any Python callable `agent(input, tools)` works; `tools` records tool calls:
@@ -316,6 +318,11 @@ For Pydantic AI, set `agent_integration = pydantic-ai` and return from `agent_un
 messages and paired by `tool_call_id`; a tool result with the outcome `failed` or `retried` sets
 `ToolCall.error`. Values are JSON-safe, so runs can be recorded in cassettes.
 
+For Pi, set `agent_integration = pi` and return a `PiAgent` (working folder, model, tools,
+skills, extensions) from `agent_under_test`. The adapter runs `pi --mode json` once per scenario
+and reads the tool calls, the final text and the usage from the event stream. Pi has no sandbox,
+so run it in a throwaway folder; see the [adapter guide](docs/guides/adapters.md#pi).
+
 Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
 entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
 agent failures through `status`/`error` rather than raising. Check your adapter with the
@@ -329,6 +336,7 @@ shared `AdapterContract` suite, described in
 | OpenAI Agents SDK | Available (first-party) |
 | Strands Agents (AWS) | Available (first-party) |
 | Pydantic AI | Available (first-party) |
+| Pi | Available (first-party, no extra) |
 | CrewAI | Open for a community maintainer |
 
 ## Documentation

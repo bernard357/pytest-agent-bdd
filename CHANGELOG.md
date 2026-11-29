@@ -38,6 +38,12 @@
   tool calls paired with their results by `tool_call_id` from the run messages, trace, token
   usage in `metadata`, JSON-safe values for cassettes. Accepts an agent, or a factory returning
   an agent or an `(agent, deps)` tuple.
+- Pi adapter (`agent_integration = pi`, no extra, needs the `pi` program): runs `pi --mode json`
+  once per scenario and normalizes the event stream: final output, tool calls paired by
+  `toolCallId`, trace including retries and compaction, token usage and cost in `metadata`.
+  Takes a `PiAgent` or a factory returning one. A failed model call, an abort, a truncated
+  answer, a non-zero exit, a timeout and a stream without `agent_settled` are reported through
+  `status` and `error`.
 - OpenAI Agents SDK adapter (`agent_integration = openai-agents`): final output, tool calls
   paired with their outputs by call id, trace from run items including handoffs, token usage in
   `metadata`, run exceptions reported through `status` and `error`.
