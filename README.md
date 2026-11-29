@@ -256,7 +256,9 @@ def agent_under_test():
 
 Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
 entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
-agent failures through `status`/`error` rather than raising.
+agent failures through `status`/`error` rather than raising. Check your adapter with the
+shared `AdapterContract` suite, described in
+[CONTRIBUTING.md](CONTRIBUTING.md#writing-an-adapter).
 
 | Integration | Status |
 |---|---|

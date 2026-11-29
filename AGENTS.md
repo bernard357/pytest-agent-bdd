@@ -12,6 +12,7 @@ pytest-agent-bdd/
 │   ├── plugin.py           # pytest plugin entry point
 │   ├── steps.py            # built-in Gherkin steps
 │   ├── adapters.py         # CallableAdapter and base adapter interface
+│   ├── contract.py         # AdapterContract: reusable test suite for adapter authors
 │   ├── assertions.py       # assert_tool_called, assert_called_before, etc.
 │   ├── models.py           # AgentExecution, ToolCall, Judgment pydantic models
 │   ├── judges/             # judge contract and built-in judges

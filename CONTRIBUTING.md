@@ -31,6 +31,38 @@ ruff check . && ruff format --check .
    `pytest_agent_bdd.integrations` entry-point group.
 3. Add tests with a mocked or deterministic execution, and a runnable example.
 4. Document what your adapter cannot capture (trace, state, tool results).
+5. Run the shared contract suite against your adapter. Subclass `AdapterContract` in a test
+   module and provide four fixtures:
+
+   ```python
+   import pytest
+   from pytest_agent_bdd import AdapterContract
+
+
+   class TestMyAdapterContract(AdapterContract):
+       @pytest.fixture
+       def adapter(self):
+           return MyAdapter(build_my_agent())  # a fresh adapter for each test
+
+       @pytest.fixture
+       def succeeding_input(self):
+           return "an input the agent handles"
+
+       @pytest.fixture
+       def failing_input(self):
+           return "an input that makes the agent fail"
+
+       @pytest.fixture
+       def tool_calling_input(self):
+           return "an input that makes the agent call at least two tools"
+   ```
+
+   The suite checks that `run()` returns an `AgentExecution`, that agent failures are reported
+   through `status` and `error` instead of being raised, that `succeeded` agrees with them,
+   that tool calls keep their invocation order and arguments, that trace entries are dicts with
+   an `event` key, and that nothing leaks from one run to the next. It must pass before a pull
+   request is reviewed. Framework-specific expectations (node names, streaming) stay in your
+   own tests.
 
 ## Ownership
 

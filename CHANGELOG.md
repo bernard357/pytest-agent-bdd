@@ -23,3 +23,5 @@
 - Pass-rate assertions: `When I ask "<text>" <n> times`, `When the agent is run <n> times`,
   aggregate Then steps ("at least K / P% of the runs ..."), the `agent_executions` fixture
   and the `assert_pass_rate` helper.
+- Shared adapter contract test suite: `AdapterContract`, importable from
+  `pytest_agent_bdd.contract`, for adapter authors.

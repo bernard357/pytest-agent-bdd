@@ -12,6 +12,7 @@ from .assertions import (
     assert_tool_called,
     assert_tool_not_called,
 )
+from .contract import AdapterContract
 from .judges import Judge, JudgeContractError, check_judgment, get_judge, run_judge
 from .models import AgentExecution, Judgment, ToolCall
 from .validation import JudgeTestCase, JudgeValidationReport, load_dataset, validate_judge
@@ -19,6 +20,7 @@ from .validation import JudgeTestCase, JudgeValidationReport, load_dataset, vali
 __version__ = "0.1.0.dev0"
 
 __all__ = [
+    "AdapterContract",
     "AgentAdapter",
     "AgentBehaviorError",
     "AgentExecution",
