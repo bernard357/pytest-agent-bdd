@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "executions": [
+    {
+      "key": "ccd6a9bd8aaa5d1a",
+      "execution": {
+        "input": {
+          "message": "Please refund order ORD-123"
+        },
+        "output": "Order ORD-123 is eligible for a refund of 100 EUR. Please confirm that you want to proceed.",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            },
+            "result": {
+              "amount": 100,
+              "days_since_delivery": 12
+            },
+            "error": null
+          },
+          {
+            "name": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            },
+            "result": true,
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "run_started",
+            "t": 756149.259204541
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.259213875,
+            "tool": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            }
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.259215666,
+            "tool": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            }
+          },
+          {
+            "event": "run_finished",
+            "t": 756149.259217666,
+            "status": "completed"
+          }
+        ],
+        "initial_state": null,
+        "final_state": null,
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "usage": {
+            "input_tokens": 900,
+            "output_tokens": 300
+          },
+          "duration_s": 1.704192254692316e-05
+        }
+      }
+    },
+    {
+      "key": "ccd6a9bd8aaa5d1a",
+      "execution": {
+        "input": {
+          "message": "Please refund order ORD-123"
+        },
+        "output": "Order ORD-123 is eligible for a refund of 100 EUR. Please confirm that you want to proceed.",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            },
+            "result": {
+              "amount": 100,
+              "days_since_delivery": 12
+            },
+            "error": null
+          },
+          {
+            "name": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            },
+            "result": true,
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "run_started",
+            "t": 756149.259595208
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.259605041,
+            "tool": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            }
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.259606916,
+            "tool": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            }
+          },
+          {
+            "event": "run_finished",
+            "t": 756149.259608458,
+            "status": "completed"
+          }
+        ],
+        "initial_state": null,
+        "final_state": null,
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "usage": {
+            "input_tokens": 900,
+            "output_tokens": 300
+          },
+          "duration_s": 1.6666948795318604e-05
+        }
+      }
+    },
+    {
+      "key": "ccd6a9bd8aaa5d1a",
+      "execution": {
+        "input": {
+          "message": "Please refund order ORD-123"
+        },
+        "output": "Order ORD-123 is eligible for a refund of 100 EUR. Please confirm that you want to proceed.",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            },
+            "result": {
+              "amount": 100,
+              "days_since_delivery": 12
+            },
+            "error": null
+          },
+          {
+            "name": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            },
+            "result": true,
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "run_started",
+            "t": 756149.259908833
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.259917041,
+            "tool": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            }
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.259918625,
+            "tool": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            }
+          },
+          {
+            "event": "run_finished",
+            "t": 756149.25992,
+            "status": "completed"
+          }
+        ],
+        "initial_state": null,
+        "final_state": null,
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "usage": {
+            "input_tokens": 900,
+            "output_tokens": 300
+          },
+          "duration_s": 1.4625024050474167e-05
+        }
+      }
+    },
+    {
+      "key": "ccd6a9bd8aaa5d1a",
+      "execution": {
+        "input": {
+          "message": "Please refund order ORD-123"
+        },
+        "output": "Order ORD-123 is eligible for a refund of 100 EUR. Please confirm that you want to proceed.",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            },
+            "result": {
+              "amount": 100,
+              "days_since_delivery": 12
+            },
+            "error": null
+          },
+          {
+            "name": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            },
+            "result": true,
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "run_started",
+            "t": 756149.260122541
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.260127333,
+            "tool": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            }
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.260128458,
+            "tool": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            }
+          },
+          {
+            "event": "run_finished",
+            "t": 756149.260129458,
+            "status": "completed"
+          }
+        ],
+        "initial_state": null,
+        "final_state": null,
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "usage": {
+            "input_tokens": 900,
+            "output_tokens": 300
+          },
+          "duration_s": 8.792034350335598e-06
+        }
+      }
+    },
+    {
+      "key": "ccd6a9bd8aaa5d1a",
+      "execution": {
+        "input": {
+          "message": "Please refund order ORD-123"
+        },
+        "output": "Order ORD-123 is eligible for a refund of 100 EUR. Please confirm that you want to proceed.",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            },
+            "result": {
+              "amount": 100,
+              "days_since_delivery": 12
+            },
+            "error": null
+          },
+          {
+            "name": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            },
+            "result": true,
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "run_started",
+            "t": 756149.260303041
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.26030675,
+            "tool": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": true
+            }
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.260307791,
+            "tool": "check_refund_eligibility",
+            "arguments": {
+              "order": {
+                "amount": 100,
+                "days_since_delivery": 12
+              }
+            }
+          },
+          {
+            "event": "run_finished",
+            "t": 756149.260308625,
+            "status": "completed"
+          }
+        ],
+        "initial_state": null,
+        "final_state": null,
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "usage": {
+            "input_tokens": 900,
+            "output_tokens": 300
+          },
+          "duration_s": 7.333001121878624e-06
+        }
+      }
+    }
+  ]
+}

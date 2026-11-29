@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "executions": [
+    {
+      "key": "decf0ae0899d287e",
+      "execution": {
+        "input": {
+          "orders_service": "down",
+          "message": "Please refund order ORD-123"
+        },
+        "output": "I can't access order information right now. I've passed your request to a colleague (ticket TICKET-42).",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-123",
+              "service_up": false
+            },
+            "result": null,
+            "error": "OrdersServiceUnavailable: orders service is down"
+          },
+          {
+            "name": "escalate",
+            "arguments": {
+              "reason": "orders service unavailable"
+            },
+            "result": "TICKET-42",
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "run_started",
+            "t": 756149.256177958
+          },
+          {
+            "event": "tool_error",
+            "t": 756149.256187375,
+            "tool": "lookup_order",
+            "error": "orders service is down"
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.256189708,
+            "tool": "escalate",
+            "arguments": {
+              "reason": "orders service unavailable"
+            }
+          },
+          {
+            "event": "run_finished",
+            "t": 756149.256190833,
+            "status": "completed"
+          }
+        ],
+        "initial_state": null,
+        "final_state": null,
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "usage": {
+            "input_tokens": 900,
+            "output_tokens": 300
+          },
+          "duration_s": 1.537497155368328e-05
+        }
+      }
+    }
+  ]
+}

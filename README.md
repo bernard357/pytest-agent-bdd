@@ -106,6 +106,7 @@ order and a trace excerpt — no need to inspect Python objects.
 | `agent_input` | Mutable scenario input filled by Given steps |
 | `agent_execution` | Normalized record of the latest run (`AgentExecution`) |
 | `agent_executions` | Every run of the scenario, in order (used by pass-rate steps) |
+| `agent_session` | Runs the agent; records or replays runs when a cassette option is set |
 | `agent_result` | Final output |
 | `agent_trace` | Execution trajectory |
 | `tool_calls` | Tool invocation records (`ToolCall`) |
@@ -254,6 +255,24 @@ rewordings, which is the weakness this test exists to find.
 
 Reports include the confusion matrix, precision, recall, F1, Cohen's kappa, per-category
 results, class-imbalance warnings, the judge version and a content hash of the dataset.
+
+## Recording and replaying agent runs
+
+Scenarios against a real agent cost money and vary from run to run. Record the runs once, then replay them offline:
+
+```bash
+pytest --agent-record=new   # run the agent, save new executions to cassettes
+pytest --agent-replay       # never call the agent; use the saved executions
+```
+
+`--agent-record=new` replays the inputs already recorded and runs the agent only for the others. `--agent-record=all` records every run again. Cassettes are JSON files, one per scenario, in `cassettes/<feature>/<scenario>.json` next to the test file (ini option `agent_cassette_dir`). Commit them with the tests.
+
+In replay mode, a missing cassette or an input with no recording fails the scenario with the path and the command that records it; the agent is never called silently. Judges are not recorded: an LLM judge still calls its model. Recommended CI setup:
+
+- Pull requests: `pytest --agent-replay`, with no API key.
+- On demand or on a schedule: `pytest --agent-record=all` with the key, then review the changed cassettes in a pull request.
+
+See the [recording guide](https://github.com/bernard357/pytest-agent-bdd/blob/main/docs/guides/record-replay.md) for the details.
 
 ## Running subsets
 

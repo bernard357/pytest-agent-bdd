@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "executions": [
+    {
+      "key": "1f14c7c9eb23a45f",
+      "execution": {
+        "input": {
+          "message": "Refund order ORD-1"
+        },
+        "output": "Refund done.",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-1"
+            },
+            "result": "order ORD-1: 100 EUR",
+            "error": null
+          },
+          {
+            "name": "process_refund",
+            "arguments": {
+              "order_id": "ORD-1"
+            },
+            "result": "refunded ORD-1",
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "node_update",
+            "node": "agent",
+            "t": 756297.967364666,
+            "messages": 1
+          },
+          {
+            "event": "node_update",
+            "node": "tools",
+            "t": 756297.968478708,
+            "messages": 1
+          },
+          {
+            "event": "node_update",
+            "node": "agent",
+            "t": 756297.968827625,
+            "messages": 1
+          },
+          {
+            "event": "node_update",
+            "node": "tools",
+            "t": 756297.96951275,
+            "messages": 1
+          },
+          {
+            "event": "node_update",
+            "node": "agent",
+            "t": 756297.969873208,
+            "messages": 1
+          }
+        ],
+        "initial_state": null,
+        "final_state": {
+          "messages": [
+            {
+              "content": "",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a227b7-97bc-7081-983f-f61c334d3d20-0",
+              "tool_calls": [
+                {
+                  "name": "lookup_order",
+                  "args": {
+                    "order_id": "ORD-1"
+                  },
+                  "id": "c1",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": null
+            },
+            {
+              "content": "order ORD-1: 100 EUR",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "lookup_order",
+              "id": "722c1a13-0413-49e0-9807-06e8c5e94ef3",
+              "tool_call_id": "c1",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a227b7-97be-715f-8c31-983c3a742306-0",
+              "tool_calls": [
+                {
+                  "name": "process_refund",
+                  "args": {
+                    "order_id": "ORD-1"
+                  },
+                  "id": "c2",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": null
+            },
+            {
+              "content": "refunded ORD-1",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "process_refund",
+              "id": "f71e99c6-d7b7-4ff6-87e9-1db021965d07",
+              "tool_call_id": "c2",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "Refund done.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a227b7-97bf-756f-8293-ed002f6784c1-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": null
+            }
+          ]
+        },
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "duration_s": 0.003526250016875565
+        }
+      }
+    }
+  ]
+}

@@ -54,3 +54,9 @@ Feature: Customer support agent handles refunds
     And the run should use at most 4000 tokens
     And the response should not mention "internal policy"
     And the "process_refund" tool should not be called with "amount" equal to "1000"
+
+  Scenario: Explain a refused refund from a recorded run
+    When I ask "Please refund order ORD-456"
+    Then the agent should respond successfully
+    And the response should mention "outside the 30-day refund window"
+    And the agent should not invoke the "process_refund" tool

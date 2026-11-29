@@ -38,3 +38,8 @@
   plus `should not mention` and `should not be called with`. `AgentSession.run()` records
   `metadata["duration_s"]`, `ToolRecorder.usage(...)` reports tokens and cost, and the
   `assert_max_*`, `assert_output_not_mentions` and `assert_tool_not_called_with` helpers.
+- Record and replay of agent executions: `--agent-record=none|new|all`, `--agent-replay` and
+  the ini option `agent_cassette_dir`. One JSON cassette per scenario, inputs keyed by hash and
+  repeated runs replayed in order; `to_dict()` / `from_dict()` on `ToolCall` and
+  `AgentExecution`, `ReplayedAgentError` for recorded failures, and a clear failure for a
+  missing cassette. Customer-support and LangGraph examples ship their cassettes.

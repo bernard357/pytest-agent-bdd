@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "executions": [
+    {
+      "key": "856212f7df18b164",
+      "execution": {
+        "input": {
+          "message": "Hello"
+        },
+        "output": "Hello, how can I help?",
+        "tool_calls": [],
+        "trace": [
+          {
+            "event": "node_update",
+            "node": "agent",
+            "t": 756297.955511375,
+            "messages": 1
+          }
+        ],
+        "initial_state": null,
+        "final_state": {
+          "messages": [
+            {
+              "content": "Hello, how can I help?",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a227b7-97b0-778d-af0a-127dd44154b9-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": null
+            }
+          ]
+        },
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "duration_s": 0.0040148330153897405
+        }
+      }
+    }
+  ]
+}

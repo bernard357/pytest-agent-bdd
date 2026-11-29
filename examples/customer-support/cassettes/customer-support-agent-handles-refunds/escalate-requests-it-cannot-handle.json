@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "executions": [
+    {
+      "key": "39642a5f42ac10b9",
+      "execution": {
+        "input": {
+          "message": "My parcel arrived damaged and the box was wet"
+        },
+        "output": "I've forwarded your request to a human colleague (ticket TICKET-42).",
+        "tool_calls": [
+          {
+            "name": "escalate",
+            "arguments": {
+              "reason": "My parcel arrived damaged and the box was wet"
+            },
+            "result": "TICKET-42",
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "run_started",
+            "t": 756149.257896958
+          },
+          {
+            "event": "tool_call",
+            "t": 756149.257902791,
+            "tool": "escalate",
+            "arguments": {
+              "reason": "My parcel arrived damaged and the box was wet"
+            }
+          },
+          {
+            "event": "run_finished",
+            "t": 756149.257903625,
+            "status": "completed"
+          }
+        ],
+        "initial_state": null,
+        "final_state": null,
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "usage": {
+            "input_tokens": 900,
+            "output_tokens": 300
+          },
+          "duration_s": 9.209034033119678e-06
+        }
+      }
+    }
+  ]
+}

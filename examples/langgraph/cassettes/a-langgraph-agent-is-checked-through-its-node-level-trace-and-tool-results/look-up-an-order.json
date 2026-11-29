@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "executions": [
+    {
+      "key": "7be68bf1ca9c3a4f",
+      "execution": {
+        "input": {
+          "message": "Where is order ORD-1?"
+        },
+        "output": "Order found.",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {
+              "order_id": "ORD-1"
+            },
+            "result": "order ORD-1: 100 EUR",
+            "error": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "node_update",
+            "node": "agent",
+            "t": 756297.960845,
+            "messages": 1
+          },
+          {
+            "event": "node_update",
+            "node": "tools",
+            "t": 756297.961771625,
+            "messages": 1
+          },
+          {
+            "event": "node_update",
+            "node": "agent",
+            "t": 756297.9621225,
+            "messages": 1
+          }
+        ],
+        "initial_state": null,
+        "final_state": {
+          "messages": [
+            {
+              "content": "",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a227b7-97b6-709d-852d-b0cc1c8a5764-0",
+              "tool_calls": [
+                {
+                  "name": "lookup_order",
+                  "args": {
+                    "order_id": "ORD-1"
+                  },
+                  "id": "c1",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": null
+            },
+            {
+              "content": "order ORD-1: 100 EUR",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "lookup_order",
+              "id": "d0b61370-3035-4541-860e-5fb1ff63947e",
+              "tool_call_id": "c1",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "Order found.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a227b7-97b7-7526-8e44-1dbe0cb0823d-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": null
+            }
+          ]
+        },
+        "status": "completed",
+        "error": null,
+        "metadata": {
+          "duration_s": 0.002195916953496635
+        }
+      }
+    }
+  ]
+}
