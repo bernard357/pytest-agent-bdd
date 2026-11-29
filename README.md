@@ -284,6 +284,12 @@ a tool exception into a generic message for the model, so the adapter flags a to
 when the output is the SDK's default message; with a custom `failure_error_function`, errors
 are not detected.
 
+For Strands Agents, set `agent_integration = strands` and return from `agent_under_test` a
+`strands.Agent`, or a function without arguments that builds one (a fresh agent for every run).
+With an agent, its messages are cleared before each run. Tool calls are read from the
+conversation messages and paired by `toolUseId`; token usage and latency go to
+`AgentExecution.metadata`.
+
 Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
 entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
 agent failures through `status`/`error` rather than raising. Check your adapter with the

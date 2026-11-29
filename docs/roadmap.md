@@ -28,6 +28,7 @@ Acceptance testing first; judge validation is the second adoption wave.
 - [x] Shared adapter contract test suite (for contributors' adapters)
 - [x] Paraphrase, position, verbosity bias tests
 - [x] OpenAI Agents SDK adapter: run items to trace, tool calls paired by call id, usage
+- [x] Strands Agents adapter: tool calls paired by `toolUseId` from the messages, usage, agent factory
 - [ ] Optional LLM-backed variant of the example
 - [x] Docs site: getting started, adapter guide, judge guide, judge validation guide
 - [x] Terminal recording: scenario passes, agent changes, scenario fails with diagnostics
@@ -86,5 +87,6 @@ acceptance test without changing the agent's architecture?
 | Custom Python agent | Built into core |
 | LangGraph | First-party |
 | OpenAI Agents SDK | First-party |
+| Strands Agents (AWS) | First-party |
 | CrewAI | Community or later |
 | Others | Documented adapter protocol + entry points |

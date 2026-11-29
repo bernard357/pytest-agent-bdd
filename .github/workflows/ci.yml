@@ -37,3 +37,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev,openai-agents]"
       - run: pytest tests/test_openai_agents.py tests/test_contract_openai_agents.py
+  strands:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,strands]"
+      - run: pytest tests/test_strands.py tests/test_contract_strands.py

@@ -45,6 +45,29 @@ agent_integration = myframework
 
 They provide the framework object through the `agent_under_test` fixture, and the integration wraps it.
 
+## Strands Agents
+
+Install the extra and select the integration:
+
+```ini
+[pytest]
+agent_integration = strands
+```
+
+The `agent_under_test` fixture returns a `strands.Agent`, or a function without arguments that builds one. A function is the safer choice: every run gets a fresh agent. With an agent, the adapter clears its messages before each run, so scenarios stay isolated. The adapter tells the two apart with `isinstance(obj, strands.Agent)`, because an agent is itself callable.
+
+```python
+import pytest
+from strands import Agent
+
+
+@pytest.fixture
+def agent_under_test():
+    return lambda: Agent(tools=[lookup_order])
+```
+
+Tool calls are read from the conversation messages: each `toolUse` block is paired with the `toolResult` block of the same `toolUseId`, and a result with status `error` sets `ToolCall.error`. Token usage goes to `metadata["usage"]` and latency to `metadata["duration_s"]`. The trace holds the run, tool call, tool output and message events; reasoning blocks and streamed tool events are not captured.
+
 ## Check your adapter with the contract suite
 
 Subclass `AdapterContract` in a test module and provide four fixtures:
