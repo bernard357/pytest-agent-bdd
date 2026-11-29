@@ -93,6 +93,24 @@ Run it with:
 $ .venv/bin/pytest puppets/pydantic-ai/test
 ```
 
+### Three modes
+
+The same agent, tools and skill run in three modes, chosen on the command line. The option `--puppet-model=scripted|bedrock` is defined once in `puppets/conftest.py`, so that every puppet shares it.
+
+| Mode | Command | Calls Bedrock? |
+| --- | --- | --- |
+| Scripted (default) | `pytest puppets/pydantic-ai/test` | No |
+| Live, recording | `pytest puppets/pydantic-ai/test --puppet-model=bedrock --agent-record` | Yes |
+| Replay | `pytest puppets/pydantic-ai/test --agent-replay` | No, and the agent is not built |
+
+`build_agent` builds a `FunctionModel` or a `BedrockConverseModel`. A system prompt tells a real model to load the `purchase-request` skill first, and the scripted model ignores it, so that a difference between the modes comes from the model only. `make test-puppets` runs every puppet scripted, then replayed, and `make record-puppets` runs them live.
+
+The live mode reads its credentials from the standard AWS credential chain and the model id from `PUPPET_BEDROCK_MODEL`, and needs `puppets/pydantic-ai/requirements.txt` (`pydantic-ai-slim[bedrock]`). It is not a package extra, because every extra maps to an adapter. The model id is stored in the metadata of each cassette.
+
+A real model does not answer the same way twice, so a scenario that fails live is triaged. An agent defect is fixed in the skill or in the system prompt. An over-specified step is rewritten to check a fact produced by a tool, such as the order reference or the quantity. No scenario is skipped for one mode. The thresholds of the repeated-run and token scenarios are set from live runs, with a margin.
+
+The cassettes are in `puppets/pydantic-ai/test/cassettes/`, next to the test files and not in `fixtures/`: one framework running one model produced them, and they are deleted with their puppet.
+
 ## Adding an implementation for a new framework
 
 1. Create `puppets/<framework>/` with `src/<framework>_puppet/` and `test/`.

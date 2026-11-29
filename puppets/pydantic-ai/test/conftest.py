@@ -27,7 +27,7 @@ def given_puppet_world(puppet_world: dict[str, str], name: str) -> None:
 
 
 @pytest.fixture
-def agent(puppet_world: dict[str, str]):
+def agent(puppet_world: dict[str, str], puppet_model: str, puppet_bedrock_model_id: str):
     # Imported here, so that collecting the folder works without the pydantic-ai extra:
     # each test module skips itself with importorskip.
     from pydantic_ai_puppet import build_agent, load_world
@@ -36,12 +36,6 @@ def agent(puppet_world: dict[str, str]):
 
     def fresh_agent():
         world = load_world(PUPPET / "worlds" / f"{puppet_world['name']}.json")
-        return build_agent(world, PUPPET / "skills")
+        return build_agent(world, PUPPET / "skills", puppet_model, puppet_bedrock_model_id)
 
     return PydanticAIAdapter(fresh_agent)
-
-
-@pytest.fixture
-def recording_metadata() -> dict[str, str]:
-    """Stored in each cassette, so that a recording says which model produced it."""
-    return {"model": "scripted-brain (pydantic_ai FunctionModel)"}

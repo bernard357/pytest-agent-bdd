@@ -15,6 +15,8 @@ Drive common tasks through `make`; do not call the underlying tools directly. Ru
 | `make format` | Format Python code with Ruff |
 | `make test` | Run the pytest suite |
 | `make test-wip` | Run only the tests marked `wip` (the TDD loop) |
+| `make test-puppets` | Run every puppet scripted, then replayed from its cassettes |
+| `make record-puppets` | Run every puppet on Amazon Bedrock with `--agent-record` (needs AWS credentials) |
 | `make build` | Build the wheel and sdist (version from the git tag) |
 | `make build-documentation` | Generate the API reference and build the VitePress site |
 | `make serve-documentation` | Generate the API reference and serve the site with hot reload |

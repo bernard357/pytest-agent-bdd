@@ -70,6 +70,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev,pydantic-ai]"
       - run: pytest tests/test_pydantic_ai.py tests/test_contract_pydantic_ai.py
+      - run: pytest puppets/pydantic-ai/test
   pi:
     runs-on: ubuntu-latest
     steps:

@@ -35,6 +35,12 @@ Feature: Purchase request
     Then the agent should make at most 6 tool calls
     And the "place_order" tool should be called at most 1 time
   # endregion limits
+  # region tokens
+  # The scripted puppet uses about 1500 tokens. The live threshold is set from Bedrock runs.
+  Scenario: The run stays within its token budget
+    When I ask "Order 3 ergonomic chairs for the Paris office"
+    Then the run should use at most 20000 tokens
+  # endregion tokens
 
   # region repeated
   @repeated
