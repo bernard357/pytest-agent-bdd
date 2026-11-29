@@ -63,7 +63,7 @@ git_describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--mat
 packages = ["src/pytest_agent_bdd"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "examples/customer-support", "examples/langgraph", "examples/pi", "puppets/pydantic-ai/test"]
+testpaths = ["tests", "examples/customer-support", "examples/langgraph", "examples/pi", "puppets/pydantic-ai/test", "judges/refusal-reason/test"]
 addopts = "-ra --strict-markers"
 markers = [
     "wip: tests related to current work in progress (select with make test-wip)",

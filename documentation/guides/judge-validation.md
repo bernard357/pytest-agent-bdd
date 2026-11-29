@@ -80,3 +80,14 @@ A test whose cases carry no matching field fails with a detail instead of passin
 The report includes the confusion matrix, precision, recall, F1, Cohen's kappa, per-category results, class-imbalance warnings, the judge version and a content hash of the dataset.
 
 The customer-support example validates a deliberately weak keyword judge. It has no paraphrase scenario on purpose: the judge misses rewordings, which is the weakness that test exists to find.
+
+## Validate an LLM judge with recordings
+
+A judge on a model has two workflows, and each one is recorded.
+
+- __Validation__: is the judge trustworthy? Run the judge against the labelled cases once, live, with `--agent-record`. The verdicts go to a cassette next to the test, and CI replays the validation offline with `--agent-replay`, with no credentials.
+- __Verdict__: does this answer pass? A scenario that evaluates an answer of an agent records the verdict in its own cassette. Replay the agent and run the judge live with `--agent-replay-runs` to tune the judge.
+
+The repository shows both on the `refusal-reason` judge, in `judges/refusal-reason/`. It has a rule-based variant and a variant on Amazon Bedrock, chosen with `--judge-model=rules|bedrock`. Set the thresholds from the live run, and write the observed accuracy and false positive rate next to them. Re-record the validation when the model, the prompt or the labelled cases change.
+
+Refusals that agents produced on a real model make good new cases. Harvest them from the cassettes, label them yourself, and validate again: the judge never labels its own validation cases.

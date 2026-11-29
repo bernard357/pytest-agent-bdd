@@ -30,8 +30,13 @@ def puppet_bedrock_model_id() -> str:
 
 
 @pytest.fixture
-def recording_metadata(puppet_model: str, puppet_bedrock_model_id: str) -> dict[str, str]:
-    """Written in the cassette: which model produced the recording."""
-    if puppet_model == "bedrock":
-        return {"model": puppet_bedrock_model_id, "puppet_model": "bedrock"}
-    return {"model": "scripted", "puppet_model": "scripted"}
+def recording_metadata(
+    puppet_model: str,
+    puppet_bedrock_model_id: str,
+    judge_model: str,
+    judge_bedrock_model_id: str,
+) -> dict[str, str]:
+    """Written in the cassette: which models produced the recording, the puppet and the judge."""
+    puppet = puppet_bedrock_model_id if puppet_model == "bedrock" else "scripted"
+    judge = judge_bedrock_model_id if judge_model == "bedrock" else "rules"
+    return {"model": puppet, "puppet_model": puppet_model, "judge_model": judge}

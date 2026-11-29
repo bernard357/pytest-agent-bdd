@@ -1,0 +1,2 @@
+# Needed only for the live Bedrock judge (--judge-model=bedrock); replay needs nothing.
+boto3

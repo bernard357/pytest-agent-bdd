@@ -45,11 +45,11 @@ fixtures/puppet/
 └── skills/purchase-request/SKILL.md
 ```
 
-The judge is validated apart, because validating it never runs an agent: its labelled dataset and its validation feature are in `fixtures/judges/refusal-reason/`, bound once by `tests/test_judges.py`.
+The judge is validated apart, because validating it never runs an agent: its labelled dataset and its validation feature are in `fixtures/judges/refusal-reason/`, bound once by `judges/refusal-reason/test/test_refusal_reason_validation.py`, with the judge code in `judges/refusal-reason/`.
 
 Every scenario runs for every implementation. Most assertions use the built-in steps (tool order, arguments, negative checks, tool errors, tool call limits). The contract adds `Given the puppet world "<name>"`, which each implementation provides, because it wires the world into the tools of its framework.
 
-The domain steps (`Then no order should be placed`, `Then a purchase order should be placed for <n> items`) and the `judges` fixture that registers the `refusal-reason` judge are shared: they live in `puppets/common/puppet_steps.py`, and each `conftest.py` imports them. They read only the `AgentExecution` that the adapter returns, so they do not depend on the framework.
+The domain steps (`Then no order should be placed`, `Then a purchase order should be placed for <n> items`) are shared: they live in `puppets/common/puppet_steps.py`, and each `conftest.py` imports them. The `judges` fixture that registers the `refusal-reason` judge is in the `conftest.py` at the repository root, so that the puppets and the validation get the same judge. They read only the `AgentExecution` that the adapter returns, so they do not depend on the framework.
 
 Tags mark the scenarios that a run may skip: `@judge` for those that call a judge, and `@repeated` for those that run the agent several times. An untagged scenario is part of the contract that every implementation must pass. Skip the tagged ones with `-m "not judge and not repeated"`.
 
@@ -110,6 +110,20 @@ The live mode reads its credentials from the standard AWS credential chain and t
 A real model does not answer the same way twice, so a scenario that fails live is triaged. An agent defect is fixed in the skill or in the system prompt. An over-specified step is rewritten to check a fact produced by a tool, such as the order reference or the quantity. No scenario is skipped for one mode. The thresholds of the repeated-run and token scenarios are set from live runs, with a margin.
 
 The cassettes are in `puppets/pydantic-ai/test/cassettes/`, next to the test files and not in `fixtures/`: one framework running one model produced them, and they are deleted with their puppet.
+
+### Choosing the judge
+
+The option `--judge-model=rules|bedrock` is defined once, in the `conftest.py` at the repository root. The rule-based judge is the default, so `make test` never calls Bedrock. The model of the Bedrock judge comes from `JUDGE_BEDROCK_MODEL` (default `qwen.qwen3-32b-v1:0`) in the region `JUDGE_BEDROCK_REGION` (default `eu-west-1`), and is a different model from the one of the puppet, so that a model does not grade its own answers by default.
+
+A judge has two workflows with recordings. The validation workflow checks the judge against human-labelled cases, with no agent, and records the verdicts in `judges/refusal-reason/test/cassettes/`. The verdict workflow judges the answers of a puppet in the `@judge` scenario, and records each verdict in the cassette of that scenario, next to the answer it judged.
+
+To tune a judge, replay the agent and run the judge live. The agent is not paid for again, and only the verdicts are re-recorded:
+
+```shell
+$ pytest puppets/pydantic-ai/test -m judge --agent-replay-runs --judge-model=bedrock --agent-record
+```
+
+The refusals that a puppet produced on Bedrock are real model outputs. `scripts/harvest_judge_cases.py` extracts them from the cassettes as unlabelled candidates. A human labels them, they join the labelled cases of the judge, and the validation is recorded again.
 
 ## Adding an implementation for a new framework
 

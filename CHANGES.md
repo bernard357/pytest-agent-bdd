@@ -3,6 +3,8 @@
 ## Pending
 
 ### Added
+- A Bedrock judge for `refusal-reason`, next to the rule-based one, in `judges/refusal-reason/` (the rule-based judge moves there from `tests/`). `--judge-model=rules|bedrock` chooses it, shared through the root `conftest.py`, with `JUDGE_BEDROCK_MODEL` and `JUDGE_BEDROCK_REGION`. The judge calls the Bedrock Converse API with a tool whose schema is the judgment, and creates its client at the first call, so replays need no credentials. Its validation is recorded in `judges/refusal-reason/test/cassettes/`.
+- `scripts/harvest_judge_cases.py` extracts the refusals of puppet cassettes into `fixtures/judges/refusal-reason/candidates.jsonl`, unlabelled, for a human to label.
 - The step `Then the "<tool>" tool should report an error` and `assert_tool_reported_error`, to state that a tool call failed, for example when the supplier is down. It passes when at least one call to the tool reported an error.
 - The Pydantic AI puppet runs on Amazon Bedrock as well as on its scripted model. `--puppet-model=scripted|bedrock` (shared by the puppets through `puppets/conftest.py`), `PUPPET_BEDROCK_MODEL`, a system prompt, the `puppets/pydantic-ai/requirements.txt` for the live mode, a token scenario in the contract, and `make test-puppets` and `make record-puppets`. Recordings go in `puppets/pydantic-ai/test/cassettes/` and carry the model id in their metadata.
 

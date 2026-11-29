@@ -23,7 +23,7 @@ jobs:
       - run: pytest
       - name: No wip mark left behind
         run: |
-          if git grep -n -E "pytest\.mark\.wip|^\s*@wip\b" -- tests examples src; then
+          if git grep -n -E "pytest\.mark\.wip|^\s*@wip\b" -- tests examples src judges puppets; then
             echo "Remove the wip marks before merging"; exit 1
           fi
   langgraph:
@@ -71,6 +71,19 @@ jobs:
       - run: pip install -e ".[dev,pydantic-ai]"
       - run: pytest tests/test_pydantic_ai.py tests/test_contract_pydantic_ai.py
       - run: pytest puppets/pydantic-ai/test
+  judges:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]" -r judges/refusal-reason/requirements.txt
+      - run: pytest judges/refusal-reason/test
+      - name: Replay the recorded validation, with no AWS credentials
+        run: pytest judges/refusal-reason/test --agent-replay
   pi:
     runs-on: ubuntu-latest
     steps:

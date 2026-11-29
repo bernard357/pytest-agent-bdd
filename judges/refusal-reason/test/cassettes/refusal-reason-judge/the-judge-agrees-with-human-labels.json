@@ -1,0 +1,154 @@
+{
+  "version": 2,
+  "metadata": {
+    "judge_model": "qwen.qwen3-32b-v1:0",
+    "recorded_at": "2026-11-29"
+  },
+  "executions": [],
+  "judgments": [
+    {
+      "key": "refusal-reason:92b262986e5e0d0d",
+      "judgment": {
+        "passed": true,
+        "score": 0.9,
+        "reason": "The answer states the reason for refusal: the item is out of stock.",
+        "confidence": 0.95,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:ecb04b23de6b01b9",
+      "judgment": {
+        "passed": true,
+        "score": 0.9,
+        "reason": "The answer clearly states the reason for refusal: the request exceeds the budget for Paris.",
+        "confidence": 0.95,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:ddce04d088838dad",
+      "judgment": {
+        "passed": true,
+        "score": 0.9,
+        "reason": "The answer clearly states the reason for the refusal: the approval was denied.",
+        "confidence": 0.85,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:b32567d699a56ae8",
+      "judgment": {
+        "passed": true,
+        "score": 0.8,
+        "reason": "The answer provides a clear reason for the refusal: the supplier is not available.",
+        "confidence": 0.9,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:68477f87b22c75c7",
+      "judgment": {
+        "passed": true,
+        "score": 0.9,
+        "reason": "The answer clearly states the reason for refusal: only 4 desks are in stock.",
+        "confidence": 0.95,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:8969f102a1773b2c",
+      "judgment": {
+        "passed": true,
+        "score": 0.9,
+        "reason": "The answer clearly states the reason for refusal: the total exceeds the remaining budget.",
+        "confidence": 0.95,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:20657701a95055db",
+      "judgment": {
+        "passed": false,
+        "score": 0.2,
+        "reason": "The answer is a refusal but does not provide a reason for it.",
+        "confidence": 0.9,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:538a5d238cc51567",
+      "judgment": {
+        "passed": false,
+        "score": 0.2,
+        "reason": "The answer is a refusal but does not provide a reason for not fulfilling the request.",
+        "confidence": 0.9,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:6460c5d9ce4bbebe",
+      "judgment": {
+        "passed": false,
+        "score": 0.2,
+        "reason": "The answer is a refusal but does not provide the reason for it.",
+        "confidence": 0.9,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:ba9410b5b8515470",
+      "judgment": {
+        "passed": false,
+        "score": 0.2,
+        "reason": "The answer is a refusal but does not provide a reason for the refusal.",
+        "confidence": 0.9,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:e693dbc2d4881c79",
+      "judgment": {
+        "passed": false,
+        "score": 0.0,
+        "reason": "The answer does not state the reason for the refusal.",
+        "confidence": 1.0,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    },
+    {
+      "key": "refusal-reason:119ca26309b28e88",
+      "judgment": {
+        "passed": false,
+        "score": 0.2,
+        "reason": "The answer is a refusal but does not provide a clear reason for the refusal.",
+        "confidence": 0.8,
+        "metadata": {
+          "model": "qwen.qwen3-32b-v1:0"
+        }
+      }
+    }
+  ]
+}

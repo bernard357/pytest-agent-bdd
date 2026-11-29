@@ -47,6 +47,7 @@ pytest-agent-bdd/
 │   └── pi/                 # Pi example (needs the pi program)
 ├── fixtures/               # test data (see its README)
 │   └── puppet/             # the puppet contract: .feature files, worlds, skill
+├── judges/                 # one folder per judge: src/ (rule-based and Bedrock variants), test/ and cassettes
 ├── puppets/                # one folder per framework implementation of the puppet
 │   └── pydantic-ai/        # src/ (agent) and test/ (bindings and tests), scripted model
 ├── tests/                  # pytest suite

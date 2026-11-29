@@ -1,29 +1,9 @@
-"""Validation of the judges kept in fixtures/judges/."""
+"""Recording and replay of the verdicts given during judge validation."""
 
 import json
 import textwrap
-from pathlib import Path
-
-import pytest
-from pytest_bdd import scenarios
-from refusal_reason_judge import RefusalReasonJudge
 
 pytest_plugins = ["pytester"]
-
-JUDGES = Path(__file__).resolve().parents[1] / "fixtures" / "judges"
-
-scenarios(str(JUDGES))
-
-
-@pytest.fixture
-def judges() -> dict:
-    return {"refusal-reason": RefusalReasonJudge()}
-
-
-@pytest.fixture
-def judge_datasets_dir() -> Path:
-    return JUDGES
-
 
 VALIDATION_CONFTEST = """
     from pathlib import Path
