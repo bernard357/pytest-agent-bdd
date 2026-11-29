@@ -42,7 +42,8 @@ pytest-agent-bdd/
 │   ├── customer-support/   # runnable end-to-end example (no API key needed)
 │   ├── langgraph/          # LangGraph example, with recorded cassettes
 │   └── pi/                 # Pi example (needs the pi program)
-├── fixtures/puppet/        # the puppet contract: .feature files, worlds, skill
+├── fixtures/               # test data (see its README)
+│   └── puppet/             # the puppet contract: .feature files, worlds, skill
 ├── puppets/                # one folder per framework implementation of the puppet
 │   └── pydantic-ai/        # src/ (agent) and test/ (bindings and tests), scripted model
 ├── tests/                  # pytest suite
@@ -64,6 +65,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 - **`X | None`, never `Optional[X]`**.
 - **src layout** — package lives in `src/pytest_agent_bdd/`; do not flatten it.
 - **Tag-driven releases** — CalVer `vYYMMDD` tags (a second release of the day is `vYYMMDD.HHMMSS`); the version comes from the git tag via hatch-vcs, with no checked-in version string. Record changes in `CHANGES.md` under `## Pending`; `make version` prints the computed version.
+- **Test data lives in `fixtures/`** — data that is recorded, replayed, shared by several tests or longer than a few lines goes to `fixtures/<topic>/`; templated or short data stays inline, and example data stays in its example. See `fixtures/README.md`.
 - **Framework integrations are lazy extras** — core imports no agent framework; integrations load via `pytest_agent_bdd.integrations.load_adapter()`.
 - **Judges must be validated** — a judge that returns well-formed judgments is not necessarily reliable; validate against human-labelled JSONL before trusting verdicts.
 

@@ -152,22 +152,6 @@ def test_limits_refuse_failed_runs():
 
 # --- Gherkin steps, through pytester --------------------------------------------------------
 
-FEATURE = """Feature: budget
-  Scenario: within limits
-    When I ask "go"
-    Then the agent should make at most 1 tool call
-    And the "t" tool should be called at most 1 time
-    And the agent should complete in less than 10 seconds
-    And the run should use at most 100 tokens
-    And the run should cost at most 0.5 USD
-    And the response should not mention "secret"
-    And the "t" tool should not be called with "n" equal to "2"
-
-  Scenario: over the tool-call limit
-    When I ask "go"
-    Then the agent should make at most 0 tool calls
-"""
-
 
 def test_budget_steps_run_end_to_end(pytester):
     pytester.makeconftest(
@@ -181,7 +165,7 @@ def test_budget_steps_run_end_to_end(pytester):
         "def agent():\n"
         "    return CallableAdapter(agent_fn)\n"
     )
-    pytester.makefile(".feature", budget=FEATURE)
+    pytester.copy_example("features/budget.feature")
     pytester.makepyfile("from pytest_bdd import scenarios\nscenarios('budget.feature')\n")
     result = pytester.runpytest()
     result.assert_outcomes(passed=1, failed=1)

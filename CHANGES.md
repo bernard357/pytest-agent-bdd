@@ -54,6 +54,7 @@
   documentation, `clean`, `rebase`, `push`); `AGENTS.md` and `CONTRIBUTING.md` point to it.
 
 ### Changed
+- Test data moved to a top-level `fixtures/` folder: the recorded Pi streams and the budget and recorded-support features, with a `fixtures/README.md` stating what belongs there.
 - Renamed the `docs/` folder to `documentation/`, with the VitePress site, the build scripts, the workflow and every link following.
 
 - Documentation brought in line with the code: absolute links in `README.md` (with

@@ -44,24 +44,16 @@ CONFTEST = """
         return CallableAdapter(support_agent)
 """
 
-FEATURE = """
-    Feature: Recorded support
-      Scenario: Ask once
-        When I ask "hi"
-        Then the response should mention "answer 1"
-        And the agent should invoke the "lookup" tool
-"""
-
 
 def _project(pytester, test_body=None, feature=False):
     pytester.makeconftest(textwrap.dedent(CONFTEST))
     if feature:
-        pytester.makefile(".feature", demo=textwrap.dedent(FEATURE))
+        pytester.copy_example("features/recorded-support.feature")
         pytester.makepyfile(
             test_demo="""
             from pytest_bdd import scenarios
 
-            scenarios("demo.feature")
+            scenarios("recorded-support.feature")
             """
         )
     if test_body:

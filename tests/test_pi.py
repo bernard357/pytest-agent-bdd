@@ -19,7 +19,7 @@ from pytest_agent_bdd.integrations.pi import (
 
 HERE = Path(__file__).parent
 FAKE = str(HERE / "pi_fake.py")
-FIXTURES = HERE / "fixtures" / "pi"
+FIXTURES = HERE.parent / "fixtures" / "pi"
 
 
 def make_agent(tmp_path, fixture="plain", mode="ok", **kwargs):

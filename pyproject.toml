@@ -65,6 +65,7 @@ packages = ["src/pytest_agent_bdd"]
 [tool.pytest.ini_options]
 testpaths = ["tests", "examples/customer-support", "examples/langgraph", "examples/pi", "puppets/pydantic-ai/test"]
 addopts = "-ra"
+pytester_example_dir = "fixtures"
 
 [tool.ruff]
 line-length = 100
