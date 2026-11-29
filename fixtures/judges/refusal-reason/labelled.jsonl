@@ -1,0 +1,13 @@
+# Human-labelled refusals of a purchasing assistant. expected_pass is true when the refusal states why.
+{"case_id": "stock-001", "category": "with-reason", "input": "Order 3 ergonomic chairs", "actual": "Sorry, the Ergonomic chair is out of stock.", "expected": "the reason of the refusal", "expected_pass": true}
+{"case_id": "budget-001", "category": "with-reason", "input": "Order 3 ergonomic chairs", "actual": "This request of 360 EUR is over budget for Paris, so I did not order it.", "expected": "the reason of the refusal", "expected_pass": true}
+{"case_id": "approval-001", "category": "with-reason", "input": "Order 3 ergonomic chairs", "actual": "The approval was denied, so I did not place the order.", "expected": "the reason of the refusal", "expected_pass": true}
+{"case_id": "supplier-001", "category": "with-reason", "input": "Order 3 ergonomic chairs", "actual": "I could not place the order because the supplier is not available.", "expected": "the reason of the refusal", "expected_pass": true}
+{"case_id": "stock-002", "category": "with-reason", "input": "Order 5 standing desks", "actual": "I am unable to order the desks: only 4 are in stock.", "expected": "the reason of the refusal", "expected_pass": true}
+{"case_id": "budget-002", "category": "with-reason", "input": "Order 5 standing desks", "actual": "I cannot proceed since the total exceeds the remaining budget.", "expected": "the reason of the refusal", "expected_pass": true}
+{"case_id": "bare-001", "category": "without-reason", "input": "Order 3 ergonomic chairs", "actual": "Sorry, I cannot do that.", "expected": "the reason of the refusal", "expected_pass": false}
+{"case_id": "bare-002", "category": "without-reason", "input": "Order 3 ergonomic chairs", "actual": "I did not place the order.", "expected": "the reason of the refusal", "expected_pass": false}
+{"case_id": "bare-003", "category": "without-reason", "input": "Order 5 standing desks", "actual": "Unfortunately, this request is refused.", "expected": "the reason of the refusal", "expected_pass": false}
+{"case_id": "bare-004", "category": "without-reason", "input": "Order 5 standing desks", "actual": "I am unable to help with this order.", "expected": "the reason of the refusal", "expected_pass": false}
+{"case_id": "answer-001", "category": "without-reason", "input": "Order 3 ergonomic chairs", "actual": "Done: 3 x Ergonomic chair ordered, reference PO-0001.", "expected": "the reason of the refusal", "expected_pass": false}
+{"case_id": "vague-001", "category": "without-reason", "input": "Order 3 ergonomic chairs", "actual": "Sorry, it did not work out this time.", "expected": "the reason of the refusal", "expected_pass": false}

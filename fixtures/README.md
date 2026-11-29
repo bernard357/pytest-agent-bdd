@@ -6,6 +6,7 @@ Test data of the repository: recorded streams, Gherkin features and other files 
 | --- | --- |
 | `pi/` | Four recorded Pi event streams (`plain`, `tool_call`, `tool_error`, `model_error`), replayed by `tests/pi_fake.py` |
 | `features/` | Static features that pytester tests copy into a temporary project with `pytester.copy_example` |
+| `judges/` | Human-labelled datasets and validation features of judges, one folder per judge, bound by `tests/test_judges.py`; validating a judge never runs an agent |
 | `puppet/` | Behavioral contract of the puppet agents, bound by every `puppets/<framework>/test/` |
 
 ## What goes here

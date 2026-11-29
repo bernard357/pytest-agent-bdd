@@ -68,6 +68,8 @@ addopts = "-ra --strict-markers"
 markers = [
     "wip: tests related to current work in progress (select with make test-wip)",
     "slow: tests that take more than 200ms",
+    "judge: scenarios that call a judge, which may cost time or money",
+    "repeated: scenarios that run the agent several times, which costs time or money",
 ]
 pytester_example_dir = "fixtures"
 

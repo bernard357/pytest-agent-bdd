@@ -4,6 +4,7 @@
 
 ### Added
 
+- Contracting guide `documentation/contracting-guide.md`: fourteen chapters that teach the agent steps, each with an example from the puppet contract. The contract now uses `Background`, `Scenario Outline`, domain steps from `puppets/common/puppet_steps.py`, a `refusal-reason` judge validated in `fixtures/judges/`, and the `@judge` and `@repeated` tags.
 - Pytest configuration aligned with the sibling projects: `wip` and `slow` markers, `--strict-markers`, a `make test-wip` target, and a CI step that fails when a `wip` mark is left in `tests/`, `examples/` or `src/`.
 - Puppet agent: a purchasing assistant with a shared Gherkin contract in `fixtures/puppet/`
   (happy, approved, failure and safety scenarios, with world files and a skill), a first

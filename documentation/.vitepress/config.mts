@@ -47,6 +47,7 @@ export default withMermaid(
         {
           text: 'Guides',
           items: [
+            { text: 'Writing a behavioral contract', link: '/contracting-guide' },
             { text: 'Writing an adapter', link: '/guides/adapters' },
             { text: 'Writing a judge', link: '/guides/judges' },
             { text: 'Validating a judge', link: '/guides/judge-validation' },

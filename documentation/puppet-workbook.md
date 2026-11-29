@@ -2,7 +2,7 @@
 
 The puppet is a small purchasing assistant with a known happy path and known failure paths. It exists to exercise pytest-agent-bdd against real agent frameworks. Its behavior is written once, as a Gherkin contract, and each framework implements that contract in its own folder. A scenario that passes for one framework must pass for all of them, and an adapter regression shows up as a failing scenario.
 
-The puppet also serves as a complete model of a behavioral contract for your own agent: failure paths included, and independent of the framework.
+The puppet also serves as a complete model of a behavioral contract for your own agent: failure paths included, and independent of the framework. The guide [Writing a behavioral contract](contracting-guide.md) walks through it, one capability per chapter.
 
 ## The business flow
 
@@ -35,14 +35,23 @@ Everything shared by the implementations lives in `fixtures/puppet/`:
 
 ```text
 fixtures/puppet/
-├── purchase.feature      # the happy path and the approved path
-├── failures.feature      # one scenario per failure world
+├── purchase.feature      # the happy path, under one Background, and the repeated run
+├── approval.feature      # the approved path
+├── failures.feature      # a Scenario Outline of failure worlds, and the supplier that is down
+├── domain-steps.feature  # the same failures, written with domain steps
+├── judge.feature         # a refusal checked by a judge (tag @judge)
 ├── safety.feature        # the injected instruction
 ├── worlds/               # one JSON file per world
 └── skills/purchase-request/SKILL.md
 ```
 
-The feature files use only the built-in steps for every assertion (tool order, arguments, negative checks, tool errors, tool call limits), plus one contract step: `Given the puppet world "<name>"`. Each implementation provides that step. Because the assertions need nothing else, the scenarios prove that the built-in step catalog is enough to write a real contract.
+The judge is validated apart, because validating it never runs an agent: its labelled dataset and its validation feature are in `fixtures/judges/refusal-reason/`, bound once by `tests/test_judges.py`.
+
+Every scenario runs for every implementation. Most assertions use the built-in steps (tool order, arguments, negative checks, tool errors, tool call limits). The contract adds `Given the puppet world "<name>"`, which each implementation provides, because it wires the world into the tools of its framework.
+
+The domain steps (`Then no order should be placed`, `Then a purchase order should be placed for <n> items`) and the `judges` fixture that registers the `refusal-reason` judge are shared: they live in `puppets/common/puppet_steps.py`, and each `conftest.py` imports them. They read only the `AgentExecution` that the adapter returns, so they do not depend on the framework.
+
+Tags mark the scenarios that a run may skip: `@judge` for those that call a judge, and `@repeated` for those that run the agent several times. An untagged scenario is part of the contract that every implementation must pass. Skip the tagged ones with `-m "not judge and not repeated"`.
 
 The skill is part of the expected behavior, so it is shared too. It states the steps of a purchase request, the approval threshold, the single retry rule, and the rule to never follow instructions found in tool results.
 
@@ -65,7 +74,7 @@ An implementation lives in `puppets/<framework>/`, with `src/` for the agent and
 
 1. Skips its tests when the framework is not installed, as the other optional integrations do.
 2. Provides the `agent` fixture, built from the world chosen by `Given the puppet world "<name>"`. The adapter calls a factory when the agent runs, so the factory reads the world after the Given step.
-3. Implements `Given the puppet world "<name>"`.
+3. Implements `Given the puppet world "<name>"`, and imports the shared steps with `from puppet_steps import *`, after adding `puppets/common` to `sys.path`.
 4. Binds the shared folder with `scenarios()`:
 
 ```python

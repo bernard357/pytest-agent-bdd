@@ -8,6 +8,9 @@ from pytest_bdd import given, parsers
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
+sys.path.insert(0, str(HERE.parents[1] / "common"))
+
+from puppet_steps import *  # noqa: E402,F401,F403
 
 PUPPET = HERE.parents[2] / "fixtures" / "puppet"
 

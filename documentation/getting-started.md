@@ -101,6 +101,9 @@ $ pytest examples/customer-support
 
 ## Built-in fixtures and steps
 
+The guide [Writing a behavioral contract](contracting-guide.md) explains each step, with an example, in the order a contract grows.
+
+
 | Fixture | Purpose |
 |---|---|
 | `agent` | Agent under test. Override it in `conftest.py`. |
