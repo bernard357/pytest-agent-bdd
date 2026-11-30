@@ -1,0 +1,2 @@
+openai-agents[litellm]
+boto3

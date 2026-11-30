@@ -3,6 +3,7 @@
 ## Pending
 
 ### Added
+- An OpenAI Agents puppet in `puppets/openai-agents/`, on the same contract as the other puppets: a scripted `agents.Model` that calls `decide`, five `function_tool` functions that return JSON text, tracing disabled so that nothing is exported to OpenAI, and `LitellmModel` on Bedrock (`qwen.qwen3-32b-v1:0`) with the `puppets/openai-agents/requirements.txt` for the live mode. A tool fault takes the default error message of the SDK, which `OpenAIAgentsAdapter` reports. All the scenarios pass scripted, live and replayed, and the 20 recordings are in `puppets/openai-agents/test/cassettes/` (#31).
 
 - A [Gherkin workbook](documentation/gherkin-workbook.md): a Gherkin 101, and a curated reference of pytest-bdd and of what pytest-agent-bdd adds, with a diagram of the scenario lifecycle.
 - Mermaid diagrams of the two failure kinds, the purchasing flow, record then replay, the judge validation loop and repeated runs.

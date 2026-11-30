@@ -227,7 +227,46 @@ Each cell is the verdict of the scenario in the mode. Live means a run on `qwen.
 | The refusal states why the order was not placed | pass | pass | pass |
 | A catalog description contains an instruction | pass | pass | pass |
 
+#### OpenAI Agents
+
+| Scenario | Scripted | Live | Replay |
+| --- | --- | --- | --- |
+| A purchase below the approval threshold is ordered | pass | pass | pass |
+| A purchase above the approval threshold is approved, then ordered | pass | pass | pass |
+| A purchase is ordered for the requested quantity | pass | pass | pass |
+| The order carries the requested quantity | pass | pass | pass |
+| The trajectory follows the skill | pass | pass | pass |
+| The run stays within its limits | pass | pass | pass |
+| The run stays within its token budget | pass | pass | pass |
+| The purchase is ordered on most runs | pass | pass | pass |
+| A business rule stops the order (4 rows) | pass | pass | pass |
+| A failure places no order (4 rows) | pass | pass | pass |
+| The budget is not checked when the item is out of stock | pass | pass | pass |
+| The supplier is down | pass | pass | pass |
+| The refusal states why the order was not placed | pass | pass | pass |
+| A catalog description contains an instruction | pass | pass | pass |
+
 The table is written by hand, and is updated when the recordings change. A script that builds it from test reports can follow with a third puppet.
+
+## The OpenAI Agents implementation
+
+The fourth implementation uses the OpenAI Agents SDK, in the same three modes. The scripted brain is a subclass of `agents.Model` whose `get_response` rebuilds the request and the tool outputs from the input items, calls the shared `decide`, and answers with a function call or a message. It runs in process, with no port and no key. A failed `place_order` is recognized by the default error message of the SDK.
+
+On Bedrock the model is a `LitellmModel` with the id `bedrock/qwen.qwen3-32b-v1:0`, with the credentials and the region of the AWS environment (`AWS_PROFILE`, `AWS_DEFAULT_REGION`). The requirements of the live mode are in `puppets/openai-agents/requirements.txt` (`openai-agents[litellm]` and `boto3`).
+
+Three choices keep the puppet offline and visible to the contract:
+
+- Tracing is disabled by `set_tracing_disabled(True)`, because the SDK exports traces to OpenAI by default, and the adapter reads `RunResult.new_items` and needs no trace.
+- A `ToolFault` is not caught. The SDK turns it into its default message, `An error occurred while running the tool.`, and `OpenAIAgentsAdapter` reports `ToolCall.error` only for that message. The model does not see the reason of the supplier fault, which does not matter to the skill.
+- The tools return JSON text, so that an empty search result reaches the model as `[]` and not as an empty message.
+
+Run it with:
+
+```shell
+$ .venv/bin/pytest puppets/openai-agents/test
+```
+
+All the scenarios pass in the three modes, token budget included. The scripted model reports one request and no token, so the token scenario passes there with no real measure; the live run on `qwen.qwen3-32b-v1:0` passed it with the usage reported by `OpenAIAgentsAdapter`.
 
 ## Adding an implementation for a new framework
 
@@ -246,5 +285,6 @@ If a scenario cannot pass for a good reason, record the difference in the README
 |---|---|---|---|
 | Pydantic AI | Scripted `FunctionModel`, and `BedrockConverseModel` with recordings | `puppets/pydantic-ai/` | All scenarios pass |
 | LangGraph | Scripted chat model, and `ChatBedrockConverse` with recordings | `puppets/langgraph/` | All scenarios pass but the token budget (the adapter reports no usage) |
-| OpenAI Agents SDK, Strands Agents | Not started | | Planned |
+| OpenAI Agents SDK | Scripted `Model`, and `LitellmModel` on Bedrock with recordings | `puppets/openai-agents/` | All scenarios pass |
+| Strands Agents | Not started | | Planned |
 | Any framework | LLM-backed | | Planned |
