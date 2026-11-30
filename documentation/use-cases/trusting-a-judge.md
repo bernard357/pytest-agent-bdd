@@ -2,6 +2,8 @@
 
 I want to grade free-text answers with a judge, and I need to know how often that judge is wrong.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. A judge scores a free-text answer. Validation measures its accuracy against cases that people labelled. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The scenarios
 
 The judge is checked against cases that people labelled. The thresholds are explicit.

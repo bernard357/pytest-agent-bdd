@@ -2,6 +2,8 @@
 
 I want to stop an agent that loops, spends too much, leaks something it must not say or sends a dangerous argument to a tool.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. Budget steps bound what a run consumes, and safety steps state what must never happen. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The scenario
 
 One scenario holds all the ceilings. Each Then step is independent.

@@ -42,6 +42,7 @@ export default withMermaid(
           items: [
             { text: 'Home', link: '/' },
             { text: 'Getting started', link: '/getting-started' },
+            { text: 'Gherkin workbook', link: '/gherkin-workbook' },
           ],
         },
         {

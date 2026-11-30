@@ -4,6 +4,8 @@ __Test your AI agents like you test your software.__
 
 Write behavioral acceptance tests for AI agents using Gherkin and pytest. Test outputs, tool calls, execution traces and custom evaluation criteria, and validate the judges you rely on.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. An adapter connects your agent framework to those steps, and a judge scores an answer that a keyword cannot check. New to Gherkin? Start with the [Gherkin workbook](gherkin-workbook.md), then run [Getting started](getting-started.md).
+
 ![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/documentation/assets/demo.gif)
 
 ```gherkin
@@ -25,6 +27,7 @@ $ pip install pytest-agent-bdd
 ## Where to go next
 
 - [Getting started](getting-started.md): a first passing test in under 10 minutes, no API key.
+- [Gherkin workbook](gherkin-workbook.md): Gherkin 101, and how pytest-bdd and this plugin bind scenarios to code.
 - [Writing an adapter](guides/adapters.md): connect an agent framework.
 - [Writing a judge](guides/judges.md): plug in your own evaluation logic.
 - [Validating a judge](guides/judge-validation.md): measure a judge before you trust it.

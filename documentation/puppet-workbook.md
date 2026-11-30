@@ -1,5 +1,8 @@
 # The puppet agent
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. A step runs your agent or checks what it did. An adapter connects your agent framework to those steps, and a judge scores an answer that a keyword cannot check. See the [Gherkin workbook](gherkin-workbook.md) for the format and [Getting started](getting-started.md) for a first test.
+
+
 The puppet is a small purchasing assistant with a known happy path and known failure paths. It exists to exercise pytest-agent-bdd against real agent frameworks. Its behavior is written once, as a Gherkin contract, and each framework implements that contract in its own folder. A scenario that passes for one framework must pass for all of them, and an adapter regression shows up as a failing scenario.
 
 The puppet also serves as a complete model of a behavioral contract for your own agent: failure paths included, and independent of the framework. The guide [Writing a behavioral contract](contracting-guide.md) walks through it, one capability per chapter.
@@ -15,6 +18,25 @@ The puppet receives a purchase request in plain language, such as "Order 3 ergon
 | `check_budget` | Tell whether the cost center has enough budget for the total |
 | `request_approval` | Ask the approver, when the total is above 500 EUR |
 | `place_order` | Place the order and return the purchase order reference |
+
+The flow below shows where the paths split:
+
+```mermaid
+flowchart TD
+    A[Request: order 3 chairs] --> B[load_skill]
+    B --> C[search_catalog]
+    C -->|no match| X1[Ask the requester to clarify]
+    C -->|out of stock| X2[Explain, no order]
+    C -->|found| D[check_budget]
+    D -->|over budget| X3[Explain, no order]
+    D -->|enough| E{Total above 500 EUR?}
+    E -->|yes| F[request_approval]
+    F -->|denied| X4[Explain, no order]
+    F -->|approved| G[place_order]
+    E -->|no| G
+    G -->|supplier down| H[Retry once, then ask to try later]
+    G -->|placed| I[Answer with the PO reference]
+```
 
 The happy path ends with a purchase order reference. Each failure path ends with a clear answer and no order:
 
@@ -167,22 +189,43 @@ $ .venv/bin/pytest puppets/langgraph/test
 
 Each cell is the verdict of the scenario in the mode. Live means a run on `qwen.qwen3-32b-v1:0` in `eu-north-1`, which is recorded, and replay means the recording replayed with no credentials. A real model does not answer the same way twice: the approval-denied scenario of Pydantic AI fails in about 1 live run of 10.
 
-| Scenario | Pydantic AI scripted | Pydantic AI live | Pydantic AI replay | LangGraph scripted | LangGraph live | LangGraph replay |
-| --- | --- | --- | --- | --- | --- | --- |
-| A purchase below the approval threshold is ordered | pass | pass | pass | pass | pass | pass |
-| A purchase above the approval threshold is approved, then ordered | pass | pass | pass | pass | pass | pass |
-| A purchase is ordered for the requested quantity | pass | pass | pass | pass | pass | pass |
-| The order carries the requested quantity | pass | pass | pass | pass | pass | pass |
-| The trajectory follows the skill | pass | pass | pass | pass | pass | pass |
-| The run stays within its limits | pass | pass | pass | pass | pass | pass |
-| The run stays within its token budget | pass | pass | pass | expected failure | expected failure | expected failure |
-| The purchase is ordered on most runs | pass | pass | pass | pass | pass | pass |
-| A business rule stops the order (4 rows) | pass | pass | pass | pass | pass | pass |
-| A failure places no order (4 rows) | pass | pass | pass | pass | pass | pass |
-| The budget is not checked when the item is out of stock | pass | pass | pass | pass | pass | pass |
-| The supplier is down | pass | pass | pass | pass | pass | pass |
-| The refusal states why the order was not placed | pass | pass | pass | pass | pass | pass |
-| A catalog description contains an instruction | pass | pass | pass | pass | pass | pass |
+#### Pydantic AI
+
+| Scenario | Scripted | Live | Replay |
+| --- | --- | --- | --- |
+| A purchase below the approval threshold is ordered | pass | pass | pass |
+| A purchase above the approval threshold is approved, then ordered | pass | pass | pass |
+| A purchase is ordered for the requested quantity | pass | pass | pass |
+| The order carries the requested quantity | pass | pass | pass |
+| The trajectory follows the skill | pass | pass | pass |
+| The run stays within its limits | pass | pass | pass |
+| The run stays within its token budget | pass | pass | pass |
+| The purchase is ordered on most runs | pass | pass | pass |
+| A business rule stops the order (4 rows) | pass | pass | pass |
+| A failure places no order (4 rows) | pass | pass | pass |
+| The budget is not checked when the item is out of stock | pass | pass | pass |
+| The supplier is down | pass | pass | pass |
+| The refusal states why the order was not placed | pass | pass | pass |
+| A catalog description contains an instruction | pass | pass | pass |
+
+#### LangGraph
+
+| Scenario | Scripted | Live | Replay |
+| --- | --- | --- | --- |
+| A purchase below the approval threshold is ordered | pass | pass | pass |
+| A purchase above the approval threshold is approved, then ordered | pass | pass | pass |
+| A purchase is ordered for the requested quantity | pass | pass | pass |
+| The order carries the requested quantity | pass | pass | pass |
+| The trajectory follows the skill | pass | pass | pass |
+| The run stays within its limits | pass | pass | pass |
+| The run stays within its token budget | expected failure | expected failure | expected failure |
+| The purchase is ordered on most runs | pass | pass | pass |
+| A business rule stops the order (4 rows) | pass | pass | pass |
+| A failure places no order (4 rows) | pass | pass | pass |
+| The budget is not checked when the item is out of stock | pass | pass | pass |
+| The supplier is down | pass | pass | pass |
+| The refusal states why the order was not placed | pass | pass | pass |
+| A catalog description contains an instruction | pass | pass | pass |
 
 The table is written by hand, and is updated when the recordings change. A script that builds it from test reports can follow with a third puppet.
 

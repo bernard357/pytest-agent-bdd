@@ -1,5 +1,7 @@
 # Architecture and design decisions
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. An adapter connects your agent framework to those steps, and a judge scores an answer that a keyword cannot check. The page below describes how the plugin is built: read the [Gherkin workbook](gherkin-workbook.md) and [Getting started](getting-started.md) first if these words are new.
+
 ```mermaid
 flowchart TD
     F["Gherkin feature files<br/>behavioral contract: WHAT must be true"]
@@ -114,13 +116,30 @@ price is that every value an adapter returns must be JSON-safe.
 **D19 — Each integration reads tool calls from the most stable record the framework exposes.**
 Nothing global is configured: no tracing processor, no hook.
 
-| Integration | Source of tool calls | Pairing key |
-|---|---|---|
-| LangGraph | `AIMessage.tool_calls` and `ToolMessage` from streamed values | call id |
-| OpenAI Agents SDK | `RunResult.new_items` (run items) | call id |
-| Strands Agents | `toolUse` and `toolResult` blocks of the added messages | `toolUseId` |
-| Pydantic AI | `ToolCallPart` and `ToolReturnPart` of the added messages | `tool_call_id` |
-| Pi | `tool_execution_*` events of the JSON event stream | `toolCallId` |
+__LangGraph__
+
+- Source of tool calls: `AIMessage.tool_calls` and `ToolMessage` from streamed values
+- Pairing key: call id
+
+__OpenAI Agents SDK__
+
+- Source of tool calls: `RunResult.new_items` (run items)
+- Pairing key: call id
+
+__Strands Agents__
+
+- Source of tool calls: `toolUse` and `toolResult` blocks of the added messages
+- Pairing key: `toolUseId`
+
+__Pydantic AI__
+
+- Source of tool calls: `ToolCallPart` and `ToolReturnPart` of the added messages
+- Pairing key: `tool_call_id`
+
+__Pi__
+
+- Source of tool calls: `tool_execution_*` events of the JSON event stream
+- Pairing key: `toolCallId`
 
 ## Open questions
 

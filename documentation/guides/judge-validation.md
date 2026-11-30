@@ -2,6 +2,22 @@
 
 Measure a judge against independent, human-labelled cases before you trust its verdicts. Labels must come from people, never from the judge under test.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. A judge scores an answer, and validating it means running it on cases that people labelled, in a scenario that never runs an agent. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
+The validation loop runs once per judge, and again whenever the judge changes:
+
+```mermaid
+flowchart TD
+    A[People label cases in a JSONL dataset] --> B[Run the judge on every case]
+    B --> C[Compare verdicts with labels: accuracy, false positives, kappa]
+    B --> D[Perturb cases: verbosity, position, paraphrase, injection]
+    C --> E{Within the thresholds?}
+    D --> E
+    E -->|yes| F[Trust the judge in scenarios]
+    E -->|no| G[Fix the judge or relax the thresholds on purpose]
+    G --> B
+```
+
 ## Write a dataset
 
 A dataset is a JSONL file, one case per line. Lines that start with `#` are ignored.

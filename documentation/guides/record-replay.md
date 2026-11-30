@@ -2,20 +2,69 @@
 
 Scenarios against a real LLM-backed agent cost money, need an API key and give different answers from one run to the next. Record them once, then replay them in continuous integration: the same Gherkin scenarios run offline, for free, with the same result every time.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. The adapter runs your agent and returns an `AgentExecution`. A judge scores answers. Recording saves those results to files, and replay reads them back. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 Recording happens at two boundaries. Each `AgentExecution` returned by the adapter is saved to a cassette file. Each verdict of a judge called through the built-in steps is saved in the same cassette, next to the answer it judged. In replay mode the sessions return what was saved and never call the agent or the judge.
+
+The two modes fit together in a loop:
+
+```mermaid
+flowchart LR
+    A[pytest --agent-record] --> B[Agent and judge run live]
+    B --> C[Cassette files saved]
+    C --> D[Commit the cassettes]
+    D --> E[pytest --agent-replay in CI]
+    E --> F[Same result, offline, no cost]
+    F -.->|agent, model or judge changed| A
+```
 
 ## Options
 
-| Command line | The agent | The judges | Saved |
-|---|---|---|---|
-| (no option) | live | live | nothing |
-| `--agent-record` | replayed when recorded, live otherwise | replayed when recorded, live otherwise | what ran live |
-| `--agent-record=all` | live | live | everything, rewritten |
-| `--agent-replay` | replayed, never called | replayed, never called | nothing |
-| `--agent-replay-runs` | replayed, never called | live | nothing |
-| `--agent-replay-runs --agent-record` | replayed, never called | replayed when recorded, live otherwise | the missing verdicts |
-| `--agent-replay-runs --agent-record=all` | replayed, never called | live | the verdicts, rewritten |
-| `--agent-replay --agent-record` | usage error: nothing runs live | | |
+No option
+
+- The agent: live
+- The judges: live
+- Saved: nothing
+
+`--agent-record`
+
+- The agent: replayed when recorded, live otherwise
+- The judges: replayed when recorded, live otherwise
+- Saved: what ran live
+
+`--agent-record=all`
+
+- The agent: live
+- The judges: live
+- Saved: everything, rewritten
+
+`--agent-replay`
+
+- The agent: replayed, never called
+- The judges: replayed, never called
+- Saved: nothing
+
+`--agent-replay-runs`
+
+- The agent: replayed, never called
+- The judges: live
+- Saved: nothing
+
+`--agent-replay-runs --agent-record`
+
+- The agent: replayed, never called
+- The judges: replayed when recorded, live otherwise
+- Saved: the missing verdicts
+
+`--agent-replay-runs --agent-record=all`
+
+- The agent: replayed, never called
+- The judges: live
+- Saved: the verdicts, rewritten
+
+`--agent-replay --agent-record`
+
+- Result: usage error: nothing runs live
 
 `--agent-record` alone means `--agent-record=new`. The value `none` does not exist: leave the option out. Recording applies to whatever runs live, so there is nothing to record under `--agent-replay`, and pytest stops with a usage error.
 

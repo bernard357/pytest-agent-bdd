@@ -2,6 +2,8 @@
 
 I want to check what a coding agent does in a working folder: which files it reads and which tools it uses, before it answers.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. Tool steps check which tools the agent called and with which arguments. Pi is a coding agent that an adapter runs for the steps. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The scenarios
 
 <<< @/../examples/pi/features/pi_agent.feature{gherkin}

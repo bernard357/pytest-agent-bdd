@@ -3,7 +3,14 @@
 ## Pending
 
 ### Added
+
+- A [Gherkin workbook](documentation/gherkin-workbook.md): a Gherkin 101, and a curated reference of pytest-bdd and of what pytest-agent-bdd adds, with a diagram of the scenario lifecycle.
+- Mermaid diagrams of the two failure kinds, the purchasing flow, record then replay, the judge validation loop and repeated runs.
 ### Changed
+
+- The documentation is progressive: the contracting guide shows an example before the steps, and lists each step as a vertical block (step, meaning, assertion). The built-in steps of Getting started and of the README open with a complete scenario and are grouped by purpose.
+- Wide tables became vertical layouts (use cases index, record and replay options, problem statement, architecture), and the puppet comparison is one table per framework.
+- Every page of the guides and use cases opens with a short paragraph that recalls the core concepts and links to the Gherkin workbook and Getting started.
 ### Fixed
 ### Removed
 

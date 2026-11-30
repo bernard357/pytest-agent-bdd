@@ -2,6 +2,8 @@
 
 I want to check a behavior that a real model shows most of the time, not every time. One passing run proves little, and one failing run does not prove a regression.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. A repeated-run step runs the agent several times and checks the share of runs that pass. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The scenario
 
 Run the same request several times, then state a pass rate.
@@ -10,10 +12,30 @@ Run the same request several times, then state a pass rate.
 
 `5 times` runs the agent five times with the same input. The Then steps judge the whole set.
 
-| Step | Meaning |
-|---|---|
-| `at least 4 of the runs should respond successfully` | an absolute count of runs that finished without an agent error |
-| `at least 80% of the runs should invoke the "check_refund_eligibility" tool` | a share of runs that called the tool |
+`at least 4 of the runs should respond successfully`
+
+- Meaning: an absolute count of runs that finished without an agent error
+
+`at least 80% of the runs should invoke the "check_refund_eligibility" tool`
+
+- Meaning: a share of runs that called the tool
+
+```mermaid
+flowchart LR
+    A[I ask the same request 5 times] --> B[Run 1]
+    A --> C[Run 2]
+    A --> D[Run 3]
+    A --> E[Run 4]
+    A --> F[Run 5]
+    B --> G[Count the runs that pass the check]
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    G --> H{Pass rate at least the threshold?}
+    H -->|yes| I[Scenario passes]
+    H -->|no| J[AgentBehaviorError with every run listed]
+```
 
 A run where the agent itself failed counts as not passing. Choose the threshold from the risk of the behavior: a safety check deserves 100%, a style preference less.
 

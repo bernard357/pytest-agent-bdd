@@ -2,6 +2,8 @@
 
 I want to run Gherkin scenarios against an agent built with Pydantic AI, without calling a provider.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. An adapter connects Pydantic AI to those steps. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The setup
 
 Install the extra and select the integration.

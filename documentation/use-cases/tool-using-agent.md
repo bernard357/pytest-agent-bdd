@@ -2,6 +2,8 @@
 
 I want to check that my support agent calls its tools in the right order, with the right arguments, and that it stops to ask before it moves money.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. Tool steps check which tools the agent called, in which order and with which arguments. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The scenarios
 
 The agent looks orders up, checks eligibility and processes refunds. These scenarios come straight from the example in the repository, so what you read here is what the test suite runs.

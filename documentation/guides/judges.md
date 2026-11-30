@@ -2,6 +2,8 @@
 
 A judge evaluates an answer when a keyword check is not enough. It can be an LLM, a Python function, an external service or a human workflow. The plugin never assumes it is an LLM.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. A judge scores an answer when a keyword check is not enough, and a step such as `the response should pass evaluation by` calls it. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The contract
 
 ```python

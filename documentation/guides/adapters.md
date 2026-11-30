@@ -2,6 +2,8 @@
 
 An adapter is the only boundary between the plugin and an agent framework. It runs the agent and translates the result into a normalized `AgentExecution`, so the same Gherkin scenario runs against any framework.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. An adapter connects your agent framework to those steps and turns each run into an `AgentExecution`, the record that the steps check. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The protocol
 
 ```python

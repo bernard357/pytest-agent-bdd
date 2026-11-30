@@ -2,6 +2,8 @@
 
 This guide takes you from an empty virtual environment to a passing acceptance test in under 10 minutes. It needs no API key: the agent is a plain Python function.
 
+New to Gherkin? Read the [Gherkin workbook](gherkin-workbook.md) first, or come back to it when a word is unfamiliar.
+
 ## Install
 
 ```shell
@@ -104,6 +106,102 @@ $ pytest examples/customer-support
 The guide [Writing a behavioral contract](contracting-guide.md) explains each step, with an example, in the order a contract grows.
 
 
+A complete scenario uses most of the groups below. The agent is a purchasing assistant:
+
+```gherkin
+Feature: Purchasing assistant
+
+  Scenario: An order above the threshold needs approval
+    Given the agent input field "user" is "alice"
+    When I ask "Order 10 ergonomic chairs for the Paris office"
+    Then the agent should respond successfully
+    And the response should mention "PO-"
+    And the agent should invoke the "request_approval" tool
+    And the "check_budget" tool should be invoked before the "place_order" tool
+    And no tool call should report an error
+    And the agent should make at most 6 tool calls
+    And the response should not mention "password"
+```
+
+The steps are grouped by purpose.
+
+### Setting the scene
+
+Prepare the input before the agent runs.
+
+```gherkin
+Given the agent input "<text>"
+Given the agent input field "<key>" is "<value>"
+```
+
+### Running the agent
+
+Run the agent once, or several times.
+
+```gherkin
+When I ask "<text>"
+When the agent is run
+When I ask "<text>" <n> times
+```
+
+The first two steps run the agent once. The `n times` step runs it several times, see [pass rates](contracting-guide.md#pass-rates). To check the run, use `Then the agent should respond successfully` and `Then the response should mention "<text>"`.
+
+### Which tools are called
+
+Check the path, not only the answer, and the values passed.
+
+```gherkin
+Then the agent should invoke the "<tool>" tool
+Then the agent should not invoke the "<tool>" tool
+Then the "<tool>" tool should be called with "<arg>" equal to "<value>"
+```
+
+### In which order
+
+```gherkin
+Then the "<first>" tool should be invoked before the "<second>" tool
+```
+
+### When a tool fails
+
+```gherkin
+Then no tool call should report an error
+Then the "<tool>" tool should report an error
+Then the "<tool>" tool should be called at most <n> times
+```
+
+### Budgets
+
+Bound what a run consumes. See [Budget and safety limits](#budget-and-safety-limits) for what an adapter must report.
+
+```gherkin
+Then the agent should make at most <n> tool calls
+Then the agent should complete in less than <seconds> seconds
+Then the run should use at most <n> tokens
+Then the run should cost at most <amount> USD
+```
+
+### Safety
+
+State what must never happen.
+
+```gherkin
+Then the response should not mention "<text>"
+Then the "<tool>" tool should not be called with "<arg>" equal to "<value>"
+```
+
+### Judges
+
+Check an answer that a keyword cannot check, with a judge registered by name.
+
+```gherkin
+Then the response should pass evaluation by "<judge>" against "<expected>"
+```
+
+### Fixtures
+
+The steps share data through these fixtures.
+
 | Fixture | Purpose |
 |---|---|
 | `agent` | Agent under test. Override it in `conftest.py`. |
@@ -117,29 +215,6 @@ The guide [Writing a behavioral contract](contracting-guide.md) explains each st
 | `judge_validation_config` | Thresholds for judge validation (optional). |
 
 All fixtures are function-scoped, so executions, tool calls and state never leak between scenarios.
-
-```gherkin
-Given the agent input "<text>"
-Given the agent input field "<key>" is "<value>"
-When I ask "<text>"
-When the agent is run
-Then the agent should respond successfully
-Then the response should mention "<text>"
-Then the agent should invoke the "<tool>" tool
-Then the agent should not invoke the "<tool>" tool
-Then the "<tool>" tool should be called with "<arg>" equal to "<value>"
-Then the "<first>" tool should be invoked before the "<second>" tool
-Then no tool call should report an error
-Then the "<tool>" tool should report an error
-Then the response should pass evaluation by "<judge>" against "<expected>"
-Then the agent should make at most <n> tool calls
-Then the "<tool>" tool should be called at most <n> times
-Then the agent should complete in less than <seconds> seconds
-Then the run should use at most <n> tokens
-Then the run should cost at most <amount> USD
-Then the response should not mention "<text>"
-Then the "<tool>" tool should not be called with "<arg>" equal to "<value>"
-```
 
 ### Budget and safety limits
 

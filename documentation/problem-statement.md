@@ -1,5 +1,7 @@
 # Problem statement — acceptance testing for agentic AI systems
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. An adapter connects your agent framework to those steps, and a judge scores an answer that a keyword cannot check. See the [Gherkin workbook](gherkin-workbook.md) for the format and [Getting started](getting-started.md) for a first test.
+
 ## The problem
 
 LLM-based agents are probabilistic, context-dependent and often non-deterministic. They
@@ -64,13 +66,30 @@ Scenario: Process an authorized refund
 
 ## What it is not
 
-| Category | Its purpose | pytest-agent-bdd |
-|---|---|---|
-| LLM benchmarking | Compare models on datasets | Test application-specific behavior |
-| LLM evaluation | Measure output quality | Define executable acceptance criteria |
-| Observability | Understand what happened | Decide whether behavior was acceptable |
-| Agent simulation | Generate interactions | Validate expected behavior |
-| Unit testing | Test isolated components | Test complete agent workflows |
+__LLM benchmarking__
+
+- Its purpose: Compare models on datasets
+- pytest-agent-bdd: Test application-specific behavior
+
+__LLM evaluation__
+
+- Its purpose: Measure output quality
+- pytest-agent-bdd: Define executable acceptance criteria
+
+__Observability__
+
+- Its purpose: Understand what happened
+- pytest-agent-bdd: Decide whether behavior was acceptable
+
+__Agent simulation__
+
+- Its purpose: Generate interactions
+- pytest-agent-bdd: Validate expected behavior
+
+__Unit testing__
+
+- Its purpose: Test isolated components
+- pytest-agent-bdd: Test complete agent workflows
 
 These complement the plugin rather than compete with it.
 

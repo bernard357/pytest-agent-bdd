@@ -2,6 +2,8 @@
 
 I want to assert on what my LangGraph graph did, node by node, and on the results of its tools.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. An adapter turns a LangGraph run into an `AgentExecution`, and the steps check its tool calls and trace. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The scenarios
 
 <<< @/../examples/langgraph/features/langgraph_agent.feature{gherkin}

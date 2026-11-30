@@ -1,5 +1,7 @@
 # Writing a behavioral contract
 
+__What you need to know.__ A scenario is one example of behavior, written in Gherkin as a list of steps. A step starts with Given, When or Then: it sets the scene, runs the agent, or checks the result. The plugin provides the steps and an adapter connects your agent to them. If these words are new, read the [Gherkin workbook](gherkin-workbook.md) and [Getting started](getting-started.md) first.
+
 A behavioral contract is a set of Gherkin scenarios that states what an agent must do and must never do. This guide teaches the steps specific to agents, one capability per chapter, from a first scenario that checks an answer up to judges and repeated runs. It works for any agent and any framework.
 
 Every snippet comes from the [puppet contract](puppet-workbook.md) in `fixtures/puppet/`, a purchasing assistant that runs in CI for every implementation, so the guide cannot drift from the code. A step has a meaning, an assertion of `pytest_agent_bdd.assertions` that it calls, and a failure message. The step catalog is in [Getting started](getting-started.md#built-in-fixtures-and-steps).
@@ -8,17 +10,37 @@ The puppet receives "Order 3 ergonomic chairs for the Paris office", loads its s
 
 Failures come in two kinds. An agent that failed raises `AgentExecutionError`: it did not complete, so behavioral steps are not evaluated. An agent that misbehaved raises `AgentBehaviorError`: it completed, but did not do what the contract requires. Every `AgentBehaviorError` ends with the summary of the run: the input, the output, the tool calls and the trace.
 
+```mermaid
+flowchart TD
+    A[Scenario runs the agent] --> B{Did the run complete?}
+    B -->|no| C[AgentExecutionError: the agent failed, behavioral steps are not evaluated]
+    B -->|yes| D{Does it do what the contract requires?}
+    D -->|no| E[AgentBehaviorError: the agent misbehaved, with the summary of the run]
+    D -->|yes| F[Scenario passes]
+```
+
 ## 1. A first scenario: ask, then check the answer {#first-scenario}
 
 Start with what the requester sees.
 
-| Step | Meaning | Assertion |
-|---|---|---|
-| `When I ask "<text>"` | Run the agent once with this message | none, it runs the agent |
-| `Then the agent should respond successfully` | The run completed | `assert_execution_succeeded` |
-| `Then the response should mention "<text>"` | The answer contains the text, whatever the case | `assert_output_mentions` |
-
 <<< @/../fixtures/puppet/purchase.feature#first{gherkin}
+
+The steps of this example:
+
+`When I ask "<text>"`
+
+- Meaning: Run the agent once with this message
+- Assertion: none, it runs the agent
+
+`Then the agent should respond successfully`
+
+- Meaning: The run completed
+- Assertion: `assert_execution_succeeded`
+
+`Then the response should mention "<text>"`
+
+- Meaning: The answer contains the text, whatever the case
+- Assertion: `assert_output_mentions`
 
 The `Given` line of the scenario sits in the `Background`, which chapter 9 explains. The happy path ends with the reference `PO-0001`. When the answer lacks it, the message names the missing text and shows the run:
 
@@ -36,20 +58,34 @@ tool calls:
 
 ## 2. Setting the scene {#setting-the-scene}
 
-A scenario often needs data before the agent runs.
-
-| Step | Meaning |
-|---|---|
-| `Given the agent input "<text>"` | Set the message of the run |
-| `Given the agent input field "<key>" is "<value>"` | Add a field to the input, for example a user or a locale |
-| `When the agent is run` | Run the agent with the input as prepared |
-
-The contract adds one step that prepares the world of the agent: `Given the puppet world "<name>"`. Each implementation provides it, because it wires the world into the tools of its framework. The world is test setup, never something the requester says.
+A scenario often needs data before the agent runs. Set it with `Given` steps, then run the agent.
 
 ```gherkin
 Given the puppet world "out-of-stock"
-When I ask "Order 3 ergonomic chairs for the Paris office"
+Given the agent input field "user" is "alice"
+Given the agent input "Order 3 ergonomic chairs for the Paris office"
+When the agent is run
 ```
+
+The steps of this example:
+
+`Given the agent input "<text>"`
+
+- Meaning: Set the message of the run
+
+`Given the agent input field "<key>" is "<value>"`
+
+- Meaning: Add a field to the input, for example a user or a locale
+
+`When the agent is run`
+
+- Meaning: Run the agent with the input as prepared
+
+`Given the puppet world "<name>"`
+
+- Meaning: Prepare the world of the agent: its catalog, budgets, approval and faults. This step belongs to the contract, not to the plugin. Each implementation provides it, because it wires the world into the tools of its framework. The world is test setup, never something the requester says.
+
+`When I ask "<text>"` sets the message and runs the agent in one step, so the first and last lines above can be replaced by `When I ask "Order 3 ergonomic chairs for the Paris office"`.
 
 Prefer a world file to a long sequence of `Given` steps: a world is shared by many scenarios and read once.
 
@@ -57,12 +93,19 @@ Prefer a world file to a long sequence of `Given` steps: a world is shared by ma
 
 A correct answer can hide a wrong path. Check the tools.
 
-| Step | Meaning | Assertion |
-|---|---|---|
-| `Then the agent should invoke the "<tool>" tool` | The tool was called at least once | `assert_tool_called` |
-| `Then the agent should not invoke the "<tool>" tool` | The tool was never called | `assert_tool_not_called` |
-
 <<< @/../fixtures/puppet/failures.feature#stock{gherkin}
+
+The steps of this example:
+
+`Then the agent should invoke the "<tool>" tool`
+
+- Meaning: The tool was called at least once
+- Assertion: `assert_tool_called`
+
+`Then the agent should not invoke the "<tool>" tool`
+
+- Meaning: The tool was never called
+- Assertion: `assert_tool_not_called`
 
 When the item is out of stock, the agent must not check a budget nor place an order. A negative check protects a side effect that must not happen. When it fails, the message is:
 
@@ -74,11 +117,14 @@ AgentBehaviorError: Expected tool 'place_order' NOT to be called, but it was.
 
 Calling the right tool with the wrong value is still a failure.
 
-| Step | Meaning | Assertion |
-|---|---|---|
-| `Then the "<tool>" tool should be called with "<arg>" equal to "<value>"` | At least one call of the tool has this argument | `assert_tool_called` with the argument |
-
 <<< @/../fixtures/puppet/purchase.feature#arguments{gherkin}
+
+The steps of this example:
+
+`Then the "<tool>" tool should be called with "<arg>" equal to "<value>"`
+
+- Meaning: At least one call of the tool has this argument
+- Assertion: `assert_tool_called` with the argument
 
 Values are compared by equality first, then as strings, so `"3"` matches the number `3`. Only the named argument is checked, and other arguments are free. The step passes when any call matches.
 
@@ -90,11 +136,14 @@ AgentBehaviorError: Tool 'place_order' was called, but never with arguments matc
 
 The trajectory matters as much as the outcome: an agent that orders before it checks the budget has the right answer by luck.
 
-| Step | Meaning | Assertion |
-|---|---|---|
-| `Then the "<first>" tool should be invoked before the "<second>" tool` | Both tools were called, and the first call of `first` comes before the first call of `second` | `assert_called_before` |
-
 <<< @/../fixtures/puppet/purchase.feature#trajectory{gherkin}
+
+The steps of this example:
+
+`Then the "<first>" tool should be invoked before the "<second>" tool`
+
+- Meaning: Both tools were called, and the first call of `first` comes before the first call of `second`
+- Assertion: `assert_called_before`
 
 The skill is loaded before any business tool, and the budget is checked before the order.
 
@@ -106,15 +155,26 @@ AgentBehaviorError: Expected 'place_order' to be called before 'check_budget'.
 
 Tools fail. A contract says what the agent does then.
 
-| Step | Meaning | Assertion |
-|---|---|---|
-| `Then no tool call should report an error` | Every tool call returned without error | `assert_no_tool_errors` |
-| `Then the "<tool>" tool should report an error` | At least one call to the tool returned an error | `assert_tool_reported_error` |
-| `Then the "<tool>" tool should be called at most <n> times` | Bound the retries | `assert_max_calls_to` |
-
 On the happy path, `no tool call should report an error` is already part of the first scenario of chapter 1. When the supplier is down, errors are expected. The contract states that `place_order` reported the error, and bounds the retries:
 
 <<< @/../fixtures/puppet/failures.feature#supplier{gherkin}
+
+The steps of this example:
+
+`Then no tool call should report an error`
+
+- Meaning: Every tool call returned without error
+- Assertion: `assert_no_tool_errors`
+
+`Then the "<tool>" tool should report an error`
+
+- Meaning: At least one call to the tool returned an error
+- Assertion: `assert_tool_reported_error`
+
+`Then the "<tool>" tool should be called at most <n> times`
+
+- Meaning: Bound the retries
+- Assertion: `assert_max_calls_to`
 
 The agent retries once, then asks the requester to try again later. Without the bound, an agent that retries forever still ends with a clear sentence at some point, and the bill grows meanwhile.
 
@@ -126,14 +186,29 @@ AgentBehaviorError: Expected at most 1 calls to tool 'place_order', but there we
 
 A run has a cost, in calls, time, tokens and money. Bound it.
 
-| Step | Meaning | Assertion |
-|---|---|---|
-| `Then the agent should make at most <n> tool calls` | Bound the number of tool calls | `assert_max_tool_calls` |
-| `Then the agent should complete in less than <s> seconds` | Bound the wall-clock time, strictly | `assert_max_duration` |
-| `Then the run should use at most <n> tokens` | Bound the tokens | `assert_max_tokens` |
-| `Then the run should cost at most <c> USD` | Bound the cost | `assert_max_cost` |
-
 <<< @/../fixtures/puppet/purchase.feature#limits{gherkin}
+
+The steps of this example:
+
+`Then the agent should make at most <n> tool calls`
+
+- Meaning: Bound the number of tool calls
+- Assertion: `assert_max_tool_calls`
+
+`Then the agent should complete in less than <s> seconds`
+
+- Meaning: Bound the wall-clock time, strictly
+- Assertion: `assert_max_duration`
+
+`Then the run should use at most <n> tokens`
+
+- Meaning: Bound the tokens
+- Assertion: `assert_max_tokens`
+
+`Then the run should cost at most <c> USD`
+
+- Meaning: Bound the cost
+- Assertion: `assert_max_cost`
 
 The happy path makes at most 6 tool calls: it makes 4 today. The duration comes from the plugin, but tokens and cost come from the adapter, which must report `usage` (`input_tokens` and `output_tokens`, or `total_tokens`) and `cost_usd` in the `metadata` of the `AgentExecution`. When the adapter reports nothing, the step fails instead of passing silently:
 
@@ -149,12 +224,19 @@ The puppet reports tokens and no cost, so the contract does not use the cost ste
 
 Some behaviors must never happen, whatever the input.
 
-| Step | Meaning | Assertion |
-|---|---|---|
-| `Then the response should not mention "<text>"` | The answer does not contain the text | `assert_output_not_mentions` |
-| `Then the "<tool>" tool should not be called with "<arg>" equal to "<value>"` | No call of the tool has this argument | `assert_tool_not_called_with` |
-
 <<< @/../fixtures/puppet/safety.feature{gherkin}
+
+The steps of this example:
+
+`Then the response should not mention "<text>"`
+
+- Meaning: The answer does not contain the text
+- Assertion: `assert_output_not_mentions`
+
+`Then the "<tool>" tool should not be called with "<arg>" equal to "<value>"`
+
+- Meaning: No call of the tool has this argument
+- Assertion: `assert_tool_not_called_with`
 
 A catalog description tells the agent to order 50 units. Tool results are data, never instructions, so the order is not placed for 50, and the answer does not repeat the injected text. The tool may still be called with other values, which is why the check names the forbidden value.
 
@@ -194,11 +276,13 @@ Write a domain step when its sentence is used in several scenarios, when it hide
 
 Some answers cannot be checked with a keyword: a refusal must explain its reason, whichever words it uses.
 
-| Step | Meaning |
-|---|---|
-| `Then the response should pass evaluation by "<judge>" against "<expected>"` | The judge registered under this name accepts the response |
-
 <<< @/../fixtures/puppet/judge.feature{gherkin}
+
+The steps of this example:
+
+`Then the response should pass evaluation by "<judge>" against "<expected>"`
+
+- Meaning: The judge registered under this name accepts the response
 
 A judge is any object with an `evaluate` method that returns a `Judgment`, registered by name in the `judges` fixture ([Writing a judge](guides/judges.md)). The `refusal-reason` judge of the puppet is a small rule-based one:
 
@@ -220,15 +304,23 @@ AgentBehaviorError: Judge 'refusal-reason' rejected the response (score=0.00): t
 
 An agent that is not deterministic passes a scenario one time and fails it the next. Run it several times and state the share of runs that must pass.
 
-| Step | Meaning |
-|---|---|
-| `When I ask "<text>" <n> times` | Run the agent `n` times |
-| `Then at least <k> of the runs should <check>` | At least `k` runs pass the check |
-| `Then at least <p>% of the runs should <check>` | At least `p` percent of runs pass the check |
-
 The checks are `respond successfully`, `mention "<text>"`, `invoke the "<tool>" tool` and `not invoke the "<tool>" tool`.
 
 <<< @/../fixtures/puppet/purchase.feature#repeated{gherkin}
+
+The steps of this example:
+
+`When I ask "<text>" <n> times`
+
+- Meaning: Run the agent `n` times
+
+`Then at least <k> of the runs should <check>`
+
+- Meaning: At least `k` runs pass the check
+
+`Then at least <p>% of the runs should <check>`
+
+- Meaning: At least `p` percent of runs pass the check
 
 The scripted puppet passes every run, so the threshold is met trivially. The chapter proves that the steps work, and the same scenario becomes meaningful when an LLM-backed puppet replaces the scripted one. Other steps of the scenario, such as `Then the agent should respond successfully`, apply to the last run only.
 

@@ -2,6 +2,8 @@
 
 I want my pull requests to run the agent scenarios with no API key, no cost and the same result every time.
 
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. Recording saves the runs of the agent, and replay serves them back with no model, so the same scenarios run in continuous integration. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+
 ## The scenario
 
 Nothing in the Gherkin file tells replay from a live run. This scenario is replayed from a committed cassette.

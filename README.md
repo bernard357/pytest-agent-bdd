@@ -122,26 +122,96 @@ Your own When steps should use `target_fixture="agent_execution"`.
 
 ## Built-in steps
 
+A complete scenario uses most of the groups below. The agent is a purchasing assistant:
+
+```gherkin
+Feature: Purchasing assistant
+
+  Scenario: An order above the threshold needs approval
+    Given the agent input field "user" is "alice"
+    When I ask "Order 10 ergonomic chairs for the Paris office"
+    Then the agent should respond successfully
+    And the response should mention "PO-"
+    And the agent should invoke the "request_approval" tool
+    And the "check_budget" tool should be invoked before the "place_order" tool
+    And no tool call should report an error
+    And the agent should make at most 6 tool calls
+    And the response should not mention "password"
+```
+
+The steps are grouped by purpose.
+
+### Setting the scene
+
+Prepare the input before the agent runs.
+
 ```gherkin
 Given the agent input "<text>"
 Given the agent input field "<key>" is "<value>"
+```
+
+### Running the agent
+
+Run the agent once, or several times.
+
+```gherkin
 When I ask "<text>"
 When the agent is run
-Then the agent should respond successfully
-Then the response should mention "<text>"
+When I ask "<text>" <n> times
+```
+
+The first two steps run the agent once. The `n times` step runs it several times, see [pass rates](https://bernard357.github.io/pytest-agent-bdd/contracting-guide#pass-rates). To check the run, use `Then the agent should respond successfully` and `Then the response should mention "<text>"`.
+
+### Which tools are called
+
+Check the path, not only the answer, and the values passed.
+
+```gherkin
 Then the agent should invoke the "<tool>" tool
 Then the agent should not invoke the "<tool>" tool
 Then the "<tool>" tool should be called with "<arg>" equal to "<value>"
+```
+
+### In which order
+
+```gherkin
 Then the "<first>" tool should be invoked before the "<second>" tool
+```
+
+### When a tool fails
+
+```gherkin
 Then no tool call should report an error
-Then the response should pass evaluation by "<judge>" against "<expected>"
-Then the agent should make at most <n> tool calls
+Then the "<tool>" tool should report an error
 Then the "<tool>" tool should be called at most <n> times
+```
+
+### Budgets
+
+Bound what a run consumes. See [Budget and safety limits](#budget-and-safety-limits) for what an adapter must report.
+
+```gherkin
+Then the agent should make at most <n> tool calls
 Then the agent should complete in less than <seconds> seconds
 Then the run should use at most <n> tokens
 Then the run should cost at most <amount> USD
+```
+
+### Safety
+
+State what must never happen.
+
+```gherkin
 Then the response should not mention "<text>"
 Then the "<tool>" tool should not be called with "<arg>" equal to "<value>"
+```
+
+### Judges
+
+Check an answer that a keyword cannot check, with a judge registered by name.
+
+```gherkin
+Then the response should pass evaluation by "<judge>" against "<expected>"
 ```
 
 The same checks are available in Python: `assert_tool_called`, `assert_tool_not_called`,
@@ -343,6 +413,7 @@ shared `AdapterContract` suite, described in
 ## Documentation
 
 - [Documentation site](https://bernard357.github.io/pytest-agent-bdd/): getting started, adapter, judge and judge validation guides, API reference
+- [Gherkin workbook](https://bernard357.github.io/pytest-agent-bdd/gherkin-workbook): Gherkin 101, and how pytest-bdd and this plugin bind scenarios to code
 - [Use cases](https://bernard357.github.io/pytest-agent-bdd/use-cases/): tested scenarios for tool order, pass rates, budgets, offline replay, judges and each framework
 
 - [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/problem-statement.md)
