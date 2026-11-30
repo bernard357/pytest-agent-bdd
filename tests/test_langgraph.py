@@ -1,6 +1,6 @@
 import pytest
 
-pytest.importorskip("langgraph")
+pytest.importorskip("langgraph.graph")
 
 import langgraph_graphs as graphs  # noqa: E402
 

@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-pytest.importorskip("langgraph")
+pytest.importorskip("langgraph.graph")
 
 from pytest_agent_bdd import AdapterContract  # noqa: E402
 from pytest_agent_bdd.integrations.langgraph import LangGraphAdapter  # noqa: E402

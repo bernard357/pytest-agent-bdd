@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("langgraph")
+pytest.importorskip("langgraph.graph")
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage  # noqa: E402
 from langgraph_puppet import build_agent  # noqa: E402

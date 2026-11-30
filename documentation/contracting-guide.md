@@ -202,13 +202,13 @@ Some answers cannot be checked with a keyword: a refusal must explain its reason
 
 A judge is any object with an `evaluate` method that returns a `Judgment`, registered by name in the `judges` fixture ([Writing a judge](guides/judges.md)). The `refusal-reason` judge of the puppet is a small rule-based one:
 
-<<< @/../tests/refusal_reason_judge.py{python}
+<<< @/../judges/refusal-reason/src/refusal_reason_judge/rules.py{python}
 
 A judge that returns well-formed judgments is not a good judge by that alone. Validate it against cases labelled by people before you trust its verdicts, in a feature that never runs an agent, and keep what it takes in `fixtures/judges/<name>/`:
 
 <<< @/../fixtures/judges/refusal-reason/validation.feature{gherkin}
 
-The dataset `fixtures/judges/refusal-reason/labelled.jsonl` has refusals with and without a reason, each with its human label. The core suite validates the judge once in `tests/test_judges.py`, instead of once per framework. See [Validating a judge](guides/judge-validation.md).
+The dataset `fixtures/judges/refusal-reason/labelled.jsonl` has refusals with and without a reason, each with its human label. The judge is validated once in `judges/refusal-reason/test/`, instead of once per framework. See [Validating a judge](guides/judge-validation.md).
 
 When the judge rejects a response, the message carries its score and its reason:
 
