@@ -107,6 +107,7 @@ A step function is registered with `given`, `when` or `then`, and a parser extra
 ```python
 from pytest_bdd import then, parsers
 
+
 @then(parsers.parse('the answer should contain "{word}"'))
 def then_contains(agent_execution, word):
     assert word in str(agent_execution.output).lower()
@@ -120,6 +121,7 @@ A step can create a fixture for the next steps with `target_fixture`. Your own `
 
 ```python
 from pytest_bdd import when
+
 
 @when("I ask the agent in French", target_fixture="agent_execution")
 def when_french(agent):
