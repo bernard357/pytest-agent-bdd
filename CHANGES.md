@@ -3,6 +3,16 @@
 ## Pending
 
 ### Added
+### Changed
+### Fixed
+### Removed
+
+## v261130
+
+First CalVer release: five framework adapters checked by a shared contract suite, with record and replay so agent tests run offline in CI. A purchasing puppet holds Pydantic AI and LangGraph to one Gherkin contract, scripted and live on Amazon Bedrock.
+
+### Added
+- Pydantic AI adapter reports the cost of a run in `metadata["cost_usd"]`, from the prices Pydantic AI computes (release 2.23 or later); nothing is reported when any response is unpriced, so the cost step cannot pass on a partial sum (#30).
 - A LangGraph puppet in `puppets/langgraph/`, on the same contract as the Pydantic AI puppet: a hand-written `StateGraph` with an agent node and a `ToolNode`, and a scripted chat model. It runs live on `ChatBedrockConverse` (`qwen.qwen3-32b-v1:0`), with its recordings in `puppets/langgraph/test/cassettes/` replayed in CI, and a table in the puppet workbook compares the verdicts of the two puppets in each mode. The system prompt moved to `puppets/common/puppet_prompt.py`. The world loader, the tool logic and the decisions of the scripted model moved to `puppets/common/` (`puppet_world.py`, `puppet_tools.py`, `puppet_brain.py`), and a tool fault is a neutral `ToolFault` that each puppet maps to its own retry. One scenario is an expected failure: `LangGraphAdapter` does not report token usage.
 - A Bedrock judge for `refusal-reason`, next to the rule-based one, in `judges/refusal-reason/` (the rule-based judge moves there from `tests/`). `--judge-model=rules|bedrock` chooses it, shared through the root `conftest.py`, with `JUDGE_BEDROCK_MODEL` and `JUDGE_BEDROCK_REGION`. The judge calls the Bedrock Converse API with a tool whose schema is the judgment, and creates its client at the first call, so replays need no credentials. Its validation is recorded in `judges/refusal-reason/test/cassettes/`.
 - `scripts/harvest_judge_cases.py` extracts the refusals of puppet cassettes into `fixtures/judges/refusal-reason/candidates.jsonl`, unlabelled, for a human to label.
@@ -78,11 +88,22 @@
 - `--agent-record` takes an optional value: alone it means `new`, and `all` records everything that runs live again. The value `none` is dropped: leave the option out. `--agent-replay` with `--agent-record` is a usage error.
 - One cassette per parametrized test: the file name ends with the slug of the pytest parameter id, so the rows of a `Scenario Outline` no longer overwrite each other. Cassettes of tests without parameters keep their name.
 
+### Fixed
+
+- LangGraph tests skip again when LangGraph is not installed: `puppets/langgraph/` on `sys.path` passed for the `langgraph` package, so the tests now skip on `langgraph.graph`.
+- Documentation site builds again: the contracting guide imported the `refusal-reason` judge from `tests/`, where it no longer is since #28.
+
 ### Removed
 
 - Removed the `crewai` extra, which installed CrewAI without an adapter; a test now requires
   every framework extra to have an entry in `BUILTIN_INTEGRATIONS`. `AGENTS.md` now states the
   standard-library dataclass rule that the code follows.
+
+### Metrics
+
+- test coverage: 69% (368 tests)
+- python: 5331 lines (86 files)
+- markdown: 2299 lines (34 files)
 
 ## v0.1.0.dev1
 
