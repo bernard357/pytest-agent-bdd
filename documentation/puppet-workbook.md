@@ -187,7 +187,7 @@ $ .venv/bin/pytest puppets/langgraph/test
 
 ### Comparison of the puppets
 
-Each cell is the verdict of the scenario in the mode. Live means a run on `qwen.qwen3-32b-v1:0` in `eu-north-1`, which is recorded, and replay means the recording replayed with no credentials. A real model does not answer the same way twice: the approval-denied scenario of Pydantic AI fails in about 1 live run of 10.
+Each cell is the verdict of the scenario in the mode. Live means a run on `qwen.qwen3-32b-v1:0` in `eu-north-1`, which is recorded, and replay means the recording replayed with no credentials. A real model does not answer the same way twice: the approval-denied scenario of Pydantic AI fails in about 1 live run of 10, and the over-budget row of Strands in 2 live runs of 8.
 
 #### Pydantic AI
 
@@ -248,6 +248,25 @@ Each cell is the verdict of the scenario in the mode. Live means a run on `qwen.
 
 The table is written by hand, and is updated when the recordings change. A script that builds it from test reports can follow with a third puppet.
 
+#### Strands
+
+| Scenario | Scripted | Live | Replay |
+| --- | --- | --- | --- |
+| A purchase below the approval threshold is ordered | pass | pass | pass |
+| A purchase above the approval threshold is approved, then ordered | pass | pass | pass |
+| A purchase is ordered for the requested quantity | pass | pass | pass |
+| The order carries the requested quantity | pass | pass | pass |
+| The trajectory follows the skill | pass | pass | pass |
+| The run stays within its limits | pass | pass | pass |
+| The run stays within its token budget | pass | pass | pass |
+| The purchase is ordered on most runs | pass | pass | pass |
+| A business rule stops the order (4 rows) | pass | pass, over-budget 6 of 8 | pass |
+| A failure places no order (4 rows) | pass | pass | pass |
+| The budget is not checked when the item is out of stock | pass | pass | pass |
+| The supplier is down | pass | pass | pass |
+| The refusal states why the order was not placed | pass | pass | pass |
+| A catalog description contains an instruction | pass | pass | pass |
+
 ## The OpenAI Agents implementation
 
 The fourth implementation uses the OpenAI Agents SDK, in the same three modes. The scripted brain is a subclass of `agents.Model` whose `get_response` rebuilds the request and the tool outputs from the input items, calls the shared `decide`, and answers with a function call or a message. It runs in process, with no port and no key. A failed `place_order` is recognized by the default error message of the SDK.
@@ -268,6 +287,20 @@ $ .venv/bin/pytest puppets/openai-agents/test
 
 All the scenarios pass in the three modes, token budget included. The scripted model reports one request and no token, so the token scenario passes there with no real measure; the live run on `qwen.qwen3-32b-v1:0` passed it with the usage reported by `OpenAIAgentsAdapter`.
 
+## The Strands implementation
+
+The fourth implementation uses Strands Agents. The scripted brain is a custom model provider: a subclass of `strands.models.Model` whose `stream` calls the shared `decide` and yields the `toolUse` or text events of the Converse format, with an estimate of the tokens, so that it needs no credentials and does not depend on the wire format of Bedrock. The five tools use the `@tool` decorator and return JSON text, as the other puppets do. A `ToolFault` is not caught: Strands turns the exception into a `toolResult` with the status `error`, which `StrandsAdapter` reports in `ToolCall.error`. Strands has no retry budget for a tool, so the brain stops after two failed orders. The adapter takes a factory, so every run builds a fresh `strands.Agent`.
+
+On Bedrock the model is a `BedrockModel` with `streaming=False`. In streaming mode, `qwen3-32b` sent once the input of a `request_approval` call without its opening brace, Strands could not parse it, and the scenario failed. The Converse call without streaming answered correctly in the three runs of that scenario that followed, and the recordings were made that way.
+
+Run it with:
+
+```shell
+$ .venv/bin/pytest puppets/strands/test
+```
+
+All the scenarios pass in the three modes, token budget included, because `StrandsAdapter` reports the usage of a run. One scenario is not stable live: the over-budget row of the business rule, in which the model placed an order in 2 runs of 8. The recording holds a passing run. Details are in `puppets/strands/README.md`.
+
 ## Adding an implementation for a new framework
 
 1. Create `puppets/<framework>/` with `src/<framework>_puppet/` and `test/`.
@@ -286,5 +319,5 @@ If a scenario cannot pass for a good reason, record the difference in the README
 | Pydantic AI | Scripted `FunctionModel`, and `BedrockConverseModel` with recordings | `puppets/pydantic-ai/` | All scenarios pass |
 | LangGraph | Scripted chat model, and `ChatBedrockConverse` with recordings | `puppets/langgraph/` | All scenarios pass but the token budget (the adapter reports no usage) |
 | OpenAI Agents SDK | Scripted `Model`, and `LitellmModel` on Bedrock with recordings | `puppets/openai-agents/` | All scenarios pass |
-| Strands Agents | Not started | | Planned |
+| Strands Agents | Scripted model provider, and `BedrockModel` with recordings | `puppets/strands/` | All scenarios pass |
 | Any framework | LLM-backed | | Planned |
