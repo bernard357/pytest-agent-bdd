@@ -31,10 +31,10 @@ Acceptance testing first; judge validation is the second adoption wave. Releases
 - [x] Strands Agents adapter: tool calls paired by `toolUseId` from the messages, usage, agent factory
 - [x] Pydantic AI adapter: tool calls paired by `tool_call_id` from the run messages, usage, agent factory with deps
 - [x] Pi adapter: runs `pi --mode json`, tool calls paired by `toolCallId` from the event stream, usage and cost
-- [ ] Optional LLM-backed variant of the example
+- [x] LLM-backed example: the puppet runs live on Amazon Bedrock for Pydantic AI and LangGraph, with recordings replayed in CI
 - [x] Docs site: getting started, adapter guide, judge guide, judge validation guide
 - [x] Terminal recording: scenario passes, agent changes, scenario fails with diagnostics
-- [ ] First CalVer release
+- [x] First CalVer release (`v261130`, published to PyPI as `261130`)
 
 ## Size estimate (V1)
 
