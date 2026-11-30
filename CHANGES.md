@@ -8,6 +8,7 @@
 
 - A [Gherkin workbook](documentation/gherkin-workbook.md): a Gherkin 101, and a curated reference of pytest-bdd and of what pytest-agent-bdd adds, with a diagram of the scenario lifecycle.
 - Mermaid diagrams of the two failure kinds, the purchasing flow, record then replay, the judge validation loop and repeated runs.
+- A Pi puppet in `puppets/pi/`, on the same contract as the other puppets: a Pi extension declares the five tools and runs `python -m pi_puppet.tools` for each call, a local OpenAI-compatible server serves `decide` as the scripted model, and the `amazon-bedrock` provider of Pi runs `qwen.qwen3-32b-v1:0` for the live mode. Each run is isolated in a temporary folder with a dedicated agent folder, `--no-builtin-tools`, `--no-context-files` and `--no-skills`. All the scenarios pass scripted, live and replayed; a replay never starts Pi, and the CI job of Pi runs the puppet scripted and replayed (#33).
 ### Changed
 
 - The documentation is progressive: the contracting guide shows an example before the steps, and lists each step as a vertical block (step, meaning, assertion). The built-in steps of Getting started and of the README open with a complete scenario and are grouped by purpose.

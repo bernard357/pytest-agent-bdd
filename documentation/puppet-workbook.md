@@ -246,8 +246,6 @@ Each cell is the verdict of the scenario in the mode. Live means a run on `qwen.
 | The refusal states why the order was not placed | pass | pass | pass |
 | A catalog description contains an instruction | pass | pass | pass |
 
-The table is written by hand, and is updated when the recordings change. A script that builds it from test reports can follow with a third puppet.
-
 #### Strands
 
 | Scenario | Scripted | Live | Replay |
@@ -266,6 +264,27 @@ The table is written by hand, and is updated when the recordings change. A scrip
 | The supplier is down | pass | pass | pass |
 | The refusal states why the order was not placed | pass | pass | pass |
 | A catalog description contains an instruction | pass | pass | pass |
+
+#### Pi
+
+| Scenario | Scripted | Live | Replay |
+| --- | --- | --- | --- |
+| A purchase below the approval threshold is ordered | pass | pass | pass |
+| A purchase above the approval threshold is approved, then ordered | pass | pass | pass |
+| A purchase is ordered for the requested quantity | pass | pass | pass |
+| The order carries the requested quantity | pass | pass | pass |
+| The trajectory follows the skill | pass | pass | pass |
+| The run stays within its limits | pass | pass | pass |
+| The run stays within its token budget | pass | pass | pass |
+| The purchase is ordered on most runs | pass | pass | pass |
+| A business rule stops the order (4 rows) | pass | pass, approval-denied 10 of 11 | pass |
+| A failure places no order (4 rows) | pass | pass | pass |
+| The budget is not checked when the item is out of stock | pass | pass | pass |
+| The supplier is down | pass | pass | pass |
+| The refusal states why the order was not placed | pass | pass | pass |
+| A catalog description contains an instruction | pass | pass | pass |
+
+The table is written by hand, and is updated when the recordings change. A script that builds it from test reports can follow with a third puppet.
 
 ## The OpenAI Agents implementation
 
@@ -301,6 +320,24 @@ $ .venv/bin/pytest puppets/strands/test
 
 All the scenarios pass in the three modes, token budget included, because `StrandsAdapter` reports the usage of a run. One scenario is not stable live: the over-budget row of the business rule, in which the model placed an order in 2 runs of 8. The recording holds a passing run. Details are in `puppets/strands/README.md`.
 
+## The Pi implementation
+
+The fifth implementation runs Pi, a command-line agent written in TypeScript, in the same three modes. It is the only puppet that is not a Python framework: `PiAdapter` starts `pi --mode json` once per scenario and reads its event stream, so the puppet checks the parsing of that stream, the tool errors and the stop reasons on the full contract.
+
+The five tools are declared by a Pi extension, `puppets/pi/extension/puppet-tools.ts`. Each call runs `python -m pi_puppet.tools <tool> <arguments>` with the world and the skills named in the environment, and a non-zero exit code throws, which Pi reports as a failed tool call. The business rules stay in `puppets/common/`, so a difference in verdicts comes from the agent and the model, never from a TypeScript copy of the tools.
+
+The scripted brain is a local OpenAI-compatible server that calls the shared `decide`, declared to Pi in the `models.json` of a dedicated agent folder. Pi sends the whole conversation with every request, so the server keeps no state. The real Pi runs, extension and event stream included, and only the model is scripted. On Bedrock, the `amazon-bedrock` provider of Pi runs `qwen.qwen3-32b-v1:0` with the credentials and the region of the AWS environment.
+
+Pi has no sandbox, so each run starts in a temporary folder with a dedicated agent folder, with `--no-builtin-tools`, `--no-context-files` and `--no-skills`: only the five tools reach the model, and no setting of the developer reaches the run. The skill is read through `load_skill`, as in the other puppets, and not through the skills of Pi.
+
+Run it with Pi 1.7.0 installed:
+
+```shell
+$ .venv/bin/pytest puppets/pi/test
+```
+
+All the scenarios pass in the three modes, token budget included, with about 6,200 tokens per live run. The scripted and live modes are skipped without the `pi` program, but a replay never starts Pi, so CI replays the recordings with no AWS credentials. On Bedrock, qwen3-32b skipped `check_budget` in 2 of 16 runs: one of them failed the approval-denied row and was recorded again after 10 passing runs. Details are in `puppets/pi/README.md`.
+
 ## Adding an implementation for a new framework
 
 1. Create `puppets/<framework>/` with `src/<framework>_puppet/` and `test/`.
@@ -320,4 +357,5 @@ If a scenario cannot pass for a good reason, record the difference in the README
 | LangGraph | Scripted chat model, and `ChatBedrockConverse` with recordings | `puppets/langgraph/` | All scenarios pass but the token budget (the adapter reports no usage) |
 | OpenAI Agents SDK | Scripted `Model`, and `LitellmModel` on Bedrock with recordings | `puppets/openai-agents/` | All scenarios pass |
 | Strands Agents | Scripted model provider, and `BedrockModel` with recordings | `puppets/strands/` | All scenarios pass |
+| Pi | Scripted OpenAI-compatible server, and the `amazon-bedrock` provider of Pi with recordings | `puppets/pi/` | All scenarios pass |
 | Any framework | LLM-backed | | Planned |

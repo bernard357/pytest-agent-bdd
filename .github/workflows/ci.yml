@@ -102,3 +102,6 @@ jobs:
       - run: npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.7.0
       - run: pip install -e ".[dev]"
       - run: pytest tests/test_pi.py tests/test_contract_pi.py tests/test_pi_real.py examples/pi
+      - run: pytest puppets/pi/test
+      - name: Replay the recorded Pi puppet, with no AWS credentials
+        run: pytest puppets/pi/test --agent-replay

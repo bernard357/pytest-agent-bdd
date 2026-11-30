@@ -51,11 +51,14 @@ test-puppets:
 	.venv/bin/pytest puppets/openai-agents/test --agent-replay
 	.venv/bin/pytest puppets/strands/test
 	.venv/bin/pytest puppets/strands/test --agent-replay
+	.venv/bin/pytest puppets/pi/test
+	.venv/bin/pytest puppets/pi/test --agent-replay
 record-puppets:
 	.venv/bin/pytest puppets/pydantic-ai/test --puppet-model=bedrock --agent-record
 	.venv/bin/pytest puppets/langgraph/test --puppet-model=bedrock --agent-record
 	.venv/bin/pytest puppets/openai-agents/test --puppet-model=bedrock --agent-record
 	.venv/bin/pytest puppets/strands/test --puppet-model=bedrock --agent-record
+	.venv/bin/pytest puppets/pi/test --puppet-model=bedrock --agent-record
 build:
 	uv build
 
