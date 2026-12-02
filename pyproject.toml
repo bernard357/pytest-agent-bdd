@@ -76,6 +76,9 @@ pytester_example_dir = "fixtures"
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# The Spec Kit CLI vendors scripts under .specify/ and rewrites them on refresh;
+# they are not ours to format (the adoption of the process layer, #38).
+extend-exclude = [".specify"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

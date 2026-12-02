@@ -56,11 +56,15 @@ pytest-agent-bdd/
 ├── documentation/          # VitePress site: guides, design docs, generated reference
 ├── skills/                 # agent skills shipped with the project (gherkin-workflows router and companions)
 ├── extension/              # Spec Kit extension package, generated from skills/ by scripts/build_extension.py
+├── .specify/               # Spec Kit process layer: constitution, templates, scripts, extension registry (CLI-managed)
+├── .opencode/commands/     # /speckit.* commands rendered for OpenCode, core plus the gherkin extension (CLI-managed)
 ├── scripts/                # generate_reference.py (API reference from docstrings)
 ├── Makefile                # the single toolbox
 ├── pyproject.toml          # metadata, deps, entry points (hatchling and hatch-vcs, tag-driven)
 └── CHANGES.md              # pending and released changes, one section per tag
 ```
+
+The repository dogfoods the process layer it tests: `/speckit.*` commands run here through the extension installed from `extension/` (`specify extension add --dev ./extension`). Per the constitution (`.specify/memory/constitution.md`), `specs/NNN-<short-name>/` are ephemeral working documents, gitignored and never shipped; `fixtures/` and the pytest suite remain the executable truth.
 
 ## Documentation site
 

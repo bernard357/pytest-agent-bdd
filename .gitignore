@@ -50,3 +50,11 @@ documentation/reference.md
 
 # Scratch files and local tool installs
 tmp/
+
+# Spec Kit working artefacts — ephemeral in this repository per the constitution
+# (.specify/memory/constitution.md §Spec-Driven Workflow): specs are fed to the
+# gherkin extension, whose drafts land in features/ for review. fixtures/ and the
+# pytest suite stay the executable truth. Downstream projects commit their own
+# specs; see documentation/guides/spec-kit.md.
+specs/
+features/
