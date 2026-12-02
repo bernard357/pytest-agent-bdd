@@ -1,0 +1,5 @@
+# Development-only content of the extension package.
+README.md
+__pycache__/
+*.pyc
+.DS_Store

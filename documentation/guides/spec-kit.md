@@ -23,7 +23,11 @@ $ mkdir -p .agents/skills
 $ cp -r <path-to>/pytest-agent-bdd/skills/gherkin-* .agents/skills/
 ```
 
-A Spec Kit extension that installs the same loop as `speckit.gherkin.draft` and `speckit.gherkin.scaffold` commands is a planned follow-up; until then, copy is the route.
+The same loop ships as a Spec Kit extension from `extension/`: from the root of a clone of
+this repository, `specify extension add --dev ./extension` (or `specify extension add gherkin
+--from <release-zip>` once packaged) registers the commands `speckit.gherkin.draft` and
+`speckit.gherkin.scaffold`, rendered into each integration's native form. The folder README
+lists both install routes.
 
 ## The loop: draft, scaffold, run
 
@@ -78,7 +82,12 @@ Spec Kit-shaped `spec.md` of the customer-support example agent, its expected dr
 
 ## The boundary of the Spec Kit extension
 
-A future Spec Kit extension will package **only** the two companions, as commands `speckit.gherkin.draft` and `speckit.gherkin.scaffold`. The selection rule: a skill belongs in the extension only if its input is a Spec Kit artefact or the immediate output of a skill that reads one. The `gherkin-workflows` router stays on this side — it only makes sense where the whole family is installed.
+The Spec Kit extension in `extension/` packages **only** the two companions, as commands
+`speckit.gherkin.draft` and `speckit.gherkin.scaffold`. The selection rule: a skill belongs
+in the extension only if its input is a Spec Kit artefact or the immediate output of a skill
+that reads one. The `gherkin-workflows` router stays on this side — it only makes sense where
+the whole family is installed. Its command files are generated from the skills by
+`scripts/build_extension.py`; edit the `SKILL.md`, never the `extension/` output.
 
 ## Limits
 

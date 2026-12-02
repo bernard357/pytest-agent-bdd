@@ -1,0 +1,57 @@
+# Spec Kit extension: Gherkin from Spec Kit
+
+The extension package for the Gherkin extraction skills (#35). This folder is the
+installable unit; it is built from the skills in `skills/`, never edited by hand.
+
+```text
+extension/
+├── extension.yml                       # manifest, authored by hand
+├── .extensionignore                    # keeps dev files out of the package
+├── commands/draft.md                   # GENERATED from skills/gherkin-from-spec-kit/SKILL.md
+├── commands/scaffold.md                # GENERATED from skills/gherkin-scaffold-steps/SKILL.md
+└── references/spec-kit-template.md     # GENERATED copy of the skill's mapping reference
+```
+
+## Build and freshness
+
+`scripts/build_extension.py` regenerates `commands/` and `references/` from the skills;
+`tests/test_extension_fresh.py` fails when the committed output is stale. After editing a
+`SKILL.md`, rerun the generator and bump `extension.version` in `extension.yml` — an
+unversioned content change is never delivered to installed copies (`specify extension
+update` is version-driven).
+
+## Manifest facts verified against the current toolkit
+
+Checked Dec-02 against the `github/spec-kit` extension development guide and the local
+`specify` CLI 1.4.6:
+
+- `schema_version: "1.0"` is the current manifest schema.
+- Extension id must match `^[a-z0-9-]+$`; `gherkin` is valid. Version format: PEP 440,
+  SemVer recommended; `1.0.0` used.
+- Command names must match `^speckit\.[a-z0-9-]+\.[a-z0-9-]+$` — `speckit.gherkin.draft`
+  and `speckit.gherkin.scaffold` comply. Command `file` paths are extension-root-relative.
+- `requires.commands` lists the core commands whose artefacts this extension consumes:
+  `speckit.specify` (produces `spec.md`) and `speckit.plan` (the hook anchor).
+- Per-command `resources` enables **copy mode**: listed files are copied into the generated
+  skill preserving extension-relative paths, and **no paths are rewritten** — so the draft
+  command body must reference `references/spec-kit-template.md` exactly as installed.
+- Hook points include `after_plan`; hook objects take `command`, `optional`, `prompt`.
+  The draft hook is optional (a human gate is the point).
+- `.extensionignore` uses gitignore-style patterns; the file itself is always excluded.
+- Distribution: `specify extension add --dev <dir>` for development, ZIP archives via
+  `--from <url>` for release installs; community catalog submission is deferred (#36
+  decision).
+- Rendering is per integration: Copilot gets skills at `.github/skills/speckit-gherkin-*/`,
+  opencode gets commands at `.opencode/commands/`; one package covers every integration.
+
+## Install routes
+
+From this repository, with a Spec Kit project as the target:
+
+```shell
+# development, from the repository root of pytest-agent-bdd
+$ specify extension add --dev ./extension
+
+# release, once the folder ships as a ZIP asset
+$ specify extension add gherkin --from <release-zip-url>
+```

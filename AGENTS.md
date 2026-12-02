@@ -55,6 +55,7 @@ pytest-agent-bdd/
 ├── tests/                  # pytest suite
 ├── documentation/          # VitePress site: guides, design docs, generated reference
 ├── skills/                 # agent skills shipped with the project (gherkin-workflows router and companions)
+├── extension/              # Spec Kit extension package, generated from skills/ by scripts/build_extension.py
 ├── scripts/                # generate_reference.py (API reference from docstrings)
 ├── Makefile                # the single toolbox
 ├── pyproject.toml          # metadata, deps, entry points (hatchling and hatch-vcs, tag-driven)
