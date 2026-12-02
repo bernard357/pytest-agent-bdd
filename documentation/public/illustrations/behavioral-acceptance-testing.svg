@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <style>
+      .ink { stroke: #23262b; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .tag { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #23262b; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1536" height="1024" fill="#9ad8f2"/>
+
+  <!-- sun, upper right (half outside the square crop, by design) -->
+  <g class="ink" fill="none">
+    <line x1="1300" y1="50" x2="1300" y2="72"/>
+    <line x1="1300" y1="230" x2="1300" y2="210"/>
+    <line x1="1372" y1="140" x2="1396" y2="140"/>
+    <line x1="1228" y1="140" x2="1204" y2="140"/>
+    <line x1="1351" y1="89" x2="1367" y2="73"/>
+    <line x1="1249" y1="89" x2="1233" y2="73"/>
+    <line x1="1351" y1="191" x2="1367" y2="207"/>
+    <line x1="1249" y1="191" x2="1233" y2="207"/>
+  </g>
+  <circle cx="1300" cy="140" r="52" fill="#ffd84a" class="ink"/>
+  <path d="M1278,112 Q1290,101 1306,104" fill="none" stroke="#fff3b0" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- clouds -->
+  <path class="ink" fill="#ffffff" d="M300,170 Q296,138 332,138 Q342,106 382,114 Q408,90 442,114 Q482,116 478,148 Q494,170 468,170 Z"/>
+  <path class="ink" fill="#ffffff" d="M780,120 Q777,98 804,98 Q812,75 841,81 Q860,64 884,81 Q910,83 907,106 Q919,120 900,120 Z"/>
+  <path class="ink" fill="#ffffff" d="M1330,300 Q1327,280 1350,280 Q1357,260 1382,265 Q1398,251 1418,265 Q1440,267 1437,287 Q1447,300 1430,300 Z"/>
+
+  <!-- birds -->
+  <path d="M560,240 q10,-10 20,0 q10,-10 20,0" fill="none" stroke="#23262b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M960,185 q9,-9 18,0 q9,-9 18,0" fill="none" stroke="#23262b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- hills -->
+  <path class="ink" fill="#a5d86f" d="M-10,680 Q320,595 660,660 T1546,635 L1546,1034 L-10,1034 Z"/>
+  <path class="ink" fill="#6cc04a" d="M-10,780 Q400,725 768,765 T1546,745 L1546,1034 L-10,1034 Z"/>
+
+  <!-- left tree -->
+  <rect x="105" y="430" width="36" height="300" fill="#9b6a3c" class="ink"/>
+  <path class="ink" fill="#3f9a3a" d="M45,360 Q35,290 95,278 Q105,225 165,242 Q215,242 210,300 Q240,336 208,380 Q175,405 130,395 Q65,405 45,360 Z"/>
+
+  <!-- right tree, with apples -->
+  <rect x="1412" y="420" width="36" height="315" fill="#9b6a3c" class="ink"/>
+  <path class="ink" fill="#3f9a3a" d="M1352,350 Q1342,280 1402,268 Q1412,215 1472,232 Q1522,232 1517,290 Q1547,326 1515,370 Q1482,395 1437,385 Q1372,395 1352,350 Z"/>
+  <circle cx="1400" cy="310" r="9" fill="#e05a47" class="ink" stroke-width="3"/>
+  <circle cx="1455" cy="340" r="9" fill="#e05a47" class="ink" stroke-width="3"/>
+  <circle cx="1412" cy="378" r="9" fill="#e05a47" class="ink" stroke-width="3"/>
+
+  <!-- house: chimney, then roof, then wall -->
+  <rect x="958" y="318" width="62" height="150" fill="#c9433a" class="ink"/>
+  <!-- smoke puffs -->
+  <circle cx="1040" cy="292" r="13" fill="#ffffff" class="ink" stroke-width="4"/>
+  <circle cx="1070" cy="256" r="17" fill="#ffffff" class="ink" stroke-width="4"/>
+  <circle cx="1108" cy="218" r="22" fill="#ffffff" class="ink" stroke-width="4"/>
+
+  <polygon class="ink" fill="#e4553f" points="768,306 1122,472 414,472"/>
+  <path class="ink" fill="#e4553f" d="M408,462 L1128,462 Q1142,462 1142,476 L1142,488 Q1142,496 1132,496 L404,496 Q394,496 394,488 L394,476 Q394,462 408,462 Z"/>
+
+  <!-- attic round window -->
+  <circle cx="768" cy="404" r="34" fill="#f7f8fa" class="ink"/>
+  <path class="ink" fill="none" stroke-width="4" d="M768,376 L768,432 M740,404 L796,404"/>
+
+  <!-- wall with boards -->
+  <rect x="470" y="496" width="596" height="265" fill="#3b82c4" class="ink"/>
+  <g stroke="#2f6cab" stroke-width="3">
+    <line x1="510" y1="500" x2="510" y2="757"/>
+    <line x1="550" y1="500" x2="550" y2="757"/>
+    <line x1="590" y1="500" x2="590" y2="757"/>
+    <line x1="630" y1="500" x2="630" y2="757"/>
+    <line x1="670" y1="500" x2="670" y2="757"/>
+    <line x1="850" y1="500" x2="850" y2="757"/>
+    <line x1="890" y1="500" x2="890" y2="757"/>
+    <line x1="930" y1="500" x2="930" y2="757"/>
+    <line x1="970" y1="500" x2="970" y2="757"/>
+    <line x1="1010" y1="500" x2="1010" y2="757"/>
+    <line x1="1050" y1="500" x2="1050" y2="757"/>
+  </g>
+
+  <!-- wall window, left of the door -->
+  <rect x="560" y="560" width="96" height="84" rx="8" fill="#f7f8fa" class="ink"/>
+  <path class="ink" fill="none" stroke-width="4" d="M608,564 L608,640 M564,602 L652,602"/>
+
+  <!-- door -->
+  <rect x="722" y="584" width="92" height="177" rx="8" fill="#f2b234" class="ink"/>
+  <rect x="738" y="602" width="60" height="46" rx="5" fill="#f7f8fa" class="ink" stroke-width="4"/>
+  <circle cx="800" cy="694" r="6" fill="#23262b"/>
+
+  <!-- path from the door -->
+  <path class="ink" fill="#efd9a0" d="M722,761 L814,761 L920,1034 L616,1034 Z"/>
+
+  <!-- stack of finished tool blocks on the grass -->
+  <rect x="340" y="802" width="95" height="95" rx="10" fill="#f4a93b" class="ink"/>
+  <text x="387" y="864" class="tag" style="font-size:20px">search</text>
+  <rect x="358" y="705" width="95" height="95" rx="10" fill="#ee7f93" class="ink"/>
+  <text x="405" y="767" class="tag" style="font-size:20px">email</text>
+
+  <!-- agent robot (built from the tags-on-chunks geometry, x1.2 at 520,895) -->
+  <g transform="translate(520,895) scale(1.2) translate(-196,-574)">
+    <rect x="166" y="520" width="20" height="40" class="ink" fill="#aeb8c3"/>
+    <rect x="206" y="520" width="20" height="40" class="ink" fill="#aeb8c3"/>
+    <ellipse cx="172" cy="564" rx="22" ry="10" class="ink" fill="#8d98a4"/>
+    <ellipse cx="220" cy="564" rx="22" ry="10" class="ink" fill="#8d98a4"/>
+    <!-- left arm, down toward the finished stack -->
+    <path d="M156,452 L130,505" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M156,452 L130,505" stroke="#c9d1da" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="128" cy="510" r="11" class="ink" fill="#aeb8c3"/>
+    <!-- body -->
+    <rect x="150" y="430" width="92" height="96" rx="16" class="ink" fill="#c9d1da"/>
+    <circle cx="196" cy="468" r="10" class="ink" fill="#3cc2d6" stroke-width="3"/>
+    <rect x="172" y="494" width="48" height="10" rx="5" fill="#9aa5b1"/>
+    <!-- right arm, raised with the next block -->
+    <path d="M236,452 L280,334" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M236,452 L280,334" stroke="#c9d1da" stroke-width="12" stroke-linecap="round"/>
+    <!-- antenna -->
+    <line x1="196" y1="350" x2="196" y2="326" stroke="#23262b" stroke-width="4"/>
+    <circle cx="196" cy="320" r="9" class="ink" fill="#e05a47" stroke-width="3"/>
+    <!-- head -->
+    <rect x="144" y="350" width="104" height="80" rx="20" class="ink" fill="#c9d1da"/>
+    <circle cx="174" cy="384" r="14" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="218" cy="384" r="14" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="177" cy="386" r="6" fill="#23262b"/>
+    <circle cx="221" cy="386" r="6" fill="#23262b"/>
+    <ellipse cx="160" cy="408" rx="8" ry="5" fill="#f4a3b4"/>
+    <ellipse cx="232" cy="408" rx="8" ry="5" fill="#f4a3b4"/>
+    <path d="M184,410 Q196,420 208,410" fill="none" stroke="#23262b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- the block in the agent's raised hand -->
+  <rect x="628" y="540" width="95" height="95" rx="10" fill="#55bcc8" class="ink"/>
+  <text x="675" y="602" class="tag" style="font-size:19px">calendar</text>
+
+  <!-- 'Agent' label -->
+  <rect x="455" y="430" width="130" height="54" rx="14" fill="#f7f8fa" class="ink"/>
+  <text x="520" y="466" class="tag" style="font-size:24px">Agent</text>
+  <path class="ink" fill="none" stroke-width="4" d="M520,488 L520,556 M512,544 L520,558 L528,544"/>
+
+  <!-- tester robot -->
+  <g>
+    <rect x="945" y="850" width="25" height="48" class="ink" fill="#aeb8c3"/>
+    <rect x="1030" y="850" width="25" height="48" class="ink" fill="#aeb8c3"/>
+    <ellipse cx="957" cy="902" rx="27" ry="12" class="ink" fill="#8d98a4"/>
+    <ellipse cx="1037" cy="902" rx="27" ry="12" class="ink" fill="#8d98a4"/>
+    <!-- left arm, relaxed -->
+    <path d="M935,730 L905,800" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M935,730 L905,800" stroke="#c9d1da" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="900" cy="808" r="14" class="ink" fill="#aeb8c3"/>
+    <!-- body -->
+    <rect x="920" y="700" width="140" height="155" rx="22" class="ink" fill="#c9d1da"/>
+    <circle cx="990" cy="752" r="13" class="ink" fill="#3cc2d6" stroke-width="3"/>
+    <rect x="960" y="796" width="60" height="12" rx="6" fill="#9aa5b1"/>
+    <!-- right arm, raised to present the checklist -->
+    <path d="M1065,725 L1112,588" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M1065,725 L1112,588" stroke="#c9d1da" stroke-width="12" stroke-linecap="round"/>
+    <!-- antenna, green -->
+    <line x1="1000" y1="585" x2="1000" y2="549" stroke="#23262b" stroke-width="4"/>
+    <circle cx="1000" cy="538" r="11" class="ink" fill="#3f9a3a" stroke-width="3"/>
+    <!-- head -->
+    <rect x="935" y="585" width="130" height="104" rx="24" class="ink" fill="#c9d1da"/>
+    <circle cx="972" cy="632" r="17" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="1028" cy="632" r="17" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="975" cy="634" r="7" fill="#23262b"/>
+    <circle cx="1031" cy="634" r="7" fill="#23262b"/>
+    <ellipse cx="952" cy="668" rx="10" ry="6" fill="#f4a3b4"/>
+    <ellipse cx="1048" cy="668" rx="10" ry="6" fill="#f4a3b4"/>
+    <path d="M978,672 Q1000,686 1022,672" fill="none" stroke="#23262b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- clipboard checklist -->
+  <g transform="translate(1178,478) rotate(7)">
+    <rect x="-92" y="-122" width="184" height="244" rx="14" fill="#ffffff" class="ink"/>
+    <rect x="-26" y="-138" width="52" height="32" rx="6" fill="#c98b4f" class="ink" stroke-width="4"/>
+    <!-- row 1: Given -->
+    <rect x="-62" y="-69" width="32" height="32" rx="5" fill="#ffffff" class="ink" stroke-width="3"/>
+    <text x="-18" y="-45" class="tag" style="font-size:22px; text-anchor:start">Given</text>
+    <path d="M46,-58 L54,-46 L72,-74" fill="none" stroke="#1f7a45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- row 2: When -->
+    <rect x="-62" y="-3" width="32" height="32" rx="5" fill="#ffffff" class="ink" stroke-width="3"/>
+    <text x="-18" y="21" class="tag" style="font-size:22px; text-anchor:start">When</text>
+    <path d="M46,8 L54,20 L72,-8" fill="none" stroke="#1f7a45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- row 3: Then -->
+    <rect x="-62" y="63" width="32" height="32" rx="5" fill="#ffffff" class="ink" stroke-width="3"/>
+    <text x="-18" y="87" class="tag" style="font-size:22px; text-anchor:start">Then</text>
+    <path d="M46,74 L54,86 L72,58" fill="none" stroke="#1f7a45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- the tester's hand gripping the clipboard -->
+  <circle cx="1118" cy="578" r="15" class="ink" fill="#aeb8c3"/>
+
+  <!-- 'Test' label -->
+  <rect x="953" y="430" width="94" height="54" rx="14" fill="#f7f8fa" class="ink"/>
+  <text x="1000" y="466" class="tag" style="font-size:24px">Test</text>
+  <path class="ink" fill="none" stroke-width="4" d="M1000,488 L1000,514 M992,502 L1000,516 L1008,502"/>
+
+  <!-- cassette tape replaying the agent's actions -->
+  <g>
+    <rect x="525" y="915" width="150" height="88" rx="12" fill="#eef2f6" class="ink"/>
+    <rect x="537" y="923" width="126" height="30" rx="6" fill="#ee7f93" class="ink" stroke-width="3"/>
+    <text x="600" y="945" class="tag" style="font-size:18px">replay</text>
+    <circle cx="565" cy="975" r="15" fill="#ffffff" class="ink" stroke-width="3"/>
+    <circle cx="650" cy="975" r="15" fill="#ffffff" class="ink" stroke-width="3"/>
+    <circle cx="565" cy="975" r="5" fill="#9aa5b1"/>
+    <circle cx="650" cy="975" r="5" fill="#9aa5b1"/>
+  </g>
+
+  <!-- sparkles near the checklist -->
+  <path class="ink" fill="#ffd84a" stroke-width="3" transform="translate(1075,548) scale(0.9)" d="M0,-12 L4,-3 L13,0 L4,3 L0,12 L-4,3 L-13,0 L-4,-3 Z"/>
+  <path class="ink" fill="#ffd84a" stroke-width="3" transform="translate(1290,336)" d="M0,-14 L5,-4 L15,0 L5,4 L0,14 L-5,4 L-15,0 L-5,-4 Z"/>
+
+  <!-- flowers -->
+  <g class="ink" stroke-width="3">
+    <line x1="200" y1="940" x2="200" y2="972"/><circle cx="200" cy="935" r="8" fill="#ffd84a"/>
+    <line x1="310" y1="905" x2="310" y2="937"/><circle cx="310" cy="900" r="8" fill="#ffffff"/>
+    <line x1="930" y1="965" x2="930" y2="997"/><circle cx="930" cy="960" r="8" fill="#ee7f93"/>
+    <line x1="1130" y1="935" x2="1130" y2="967"/><circle cx="1130" cy="930" r="8" fill="#ffd84a"/>
+    <line x1="1255" y1="905" x2="1255" y2="937"/><circle cx="1255" cy="900" r="8" fill="#ffffff"/>
+    <line x1="1360" y1="955" x2="1360" y2="987"/><circle cx="1360" cy="950" r="8" fill="#ee7f93"/>
+    <line x1="1480" y1="940" x2="1480" y2="972"/><circle cx="1480" cy="935" r="8" fill="#ffffff"/>
+  </g>
+</svg>

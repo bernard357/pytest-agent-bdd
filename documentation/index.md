@@ -8,8 +8,8 @@ hero:
   text: Test your AI agents like you test your software
   tagline: Describe agent behavior in Gherkin, run it in pytest, assert on outputs, tool calls and traces, and validate the judges you rely on.
   image:
-    src: /demo.gif
-    alt: A scenario passes, the agent changes, the same scenario fails with diagnostics.
+    src: /illustrations/hero-square.png
+    alt: A robot stacks tool blocks labeled search, email and calendar in front of a red-roofed blue house, while another robot checks off a Given / When / Then checklist.
     width: 380
   actions:
     - theme: brand
