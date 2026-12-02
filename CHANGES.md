@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The documentation header serves its external links as icons: the `PyPI` and `GitHub` text entries of the VitePress nav are removed in favour of `socialLinks` for `pypi` and `github`, each `ariaLabel` shown on hover and keyboard focus as a small tooltip under the icon, and the PyPI glyph inlined at build from VitePress' bundled simple-icons (#42).
 - Documentation refactor for the release of the VitePress site (#40): the pages of `guides/` and `use-cases/` move up one level with a consistent taxonomy (`*-workbook.md` for Q&A and framework introductions, `*-guide.md` for user guides, `test-*-guide.md` for use cases, `pytest-agent-bdd-design.md` for the architecture). One workbook per supported framework now covers its introduction, instrumentation and integration steps; `index.md` becomes a VitePress `layout: home` hero page (front-matter hero, feature cards, a `Get started` code-group and a `Pick your path` list), the animated demo GIF moves to `documentation/public/demo.gif` as the README's hero visual, and the published site is linked from the README. `demo.tape` moves to `fixtures/tapes/`, the sidebar moves to `.vitepress/sidebar.json`, `.vitepress/redirects.json` keeps old URLs working, `scripts/docs_structure_check.py` enforces the taxonomy through `make lint` (exempting `layout: home` landing pages), and the deployment workflow is renamed to `deploy-documentation.yml`.
 
 ### Added

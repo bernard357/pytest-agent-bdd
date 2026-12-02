@@ -190,6 +190,44 @@
   color: var(--vp-c-brand-1);
 }
 
+/* Social links in the top right are icons only. VitePress renders the link
+   name as aria-label (no title attribute), so the hover label reads it back
+   as a small tooltip under the icon. */
+.VPSocialLink {
+  position: relative;
+}
+
+.VPSocialLink::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-2px);
+  z-index: 11;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+  box-shadow: var(--vp-shadow-2);
+  color: var(--vp-c-text-2);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.VPSocialLink:hover::after,
+.VPSocialLink:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* Two-part footer: tagline left, privacy link right. */
 .site-footer {
   max-width: var(--content-max);

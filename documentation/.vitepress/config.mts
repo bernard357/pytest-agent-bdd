@@ -26,13 +26,6 @@ export default withMermaid(
       },
     },
     themeConfig: {
-      nav: [
-        { text: 'PyPI', link: 'https://pypi.org/project/pytest-agent-bdd/' },
-        {
-          text: 'GitHub',
-          link: 'https://github.com/bernard357/pytest-agent-bdd',
-        },
-      ],
       editLink: {
         pattern:
           'https://github.com/bernard357/pytest-agent-bdd/edit/main/documentation/:path',
@@ -42,10 +35,18 @@ export default withMermaid(
       search: {
         provider: 'local',
       },
+      // Icons only in the top right; ariaLabel doubles as the hover tooltip
+      // (see custom.css). Both names resolve to the bundled simple-icons set.
       socialLinks: [
+        {
+          icon: 'pypi',
+          link: 'https://pypi.org/project/pytest-agent-bdd/',
+          ariaLabel: 'PyPI',
+        },
         {
           icon: 'github',
           link: 'https://github.com/bernard357/pytest-agent-bdd',
+          ariaLabel: 'GitHub',
         },
       ],
     },
