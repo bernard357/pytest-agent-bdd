@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("strands")
+pytest.importorskip("strands.types")
 
 from strands_puppet.brain import ScriptedModel, build_model  # noqa: E402
 

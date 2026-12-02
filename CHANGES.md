@@ -20,7 +20,11 @@
 - The documentation is progressive: the contracting guide shows an example before the steps, and lists each step as a vertical block (step, meaning, assertion). The built-in steps of Getting started and of the README open with a complete scenario and are grouped by purpose.
 - Wide tables became vertical layouts (use cases index, record and replay options, problem statement, architecture), and the puppet comparison is one table per framework.
 - Every page of the guides and use cases opens with a short paragraph that recalls the core concepts and links to the Gherkin workbook and Getting started.
+- The CI workflow is renamed from `CI` to `continuous-integration`, file and display name alike.
+
 ### Fixed
+
+- Strands tests skip again when the `strands` extra is not installed: `puppets/strands/` on `sys.path` passed for the `strands` package in a bare `pytest` run, so the modules now skip on `strands.types`, as LangGraph already did on `langgraph.graph`.
 ### Removed
 
 ## v261130

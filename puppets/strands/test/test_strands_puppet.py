@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("strands")
+pytest.importorskip("strands.types")
 
 from puppet_world import load_world  # noqa: E402
 from strands_puppet import build_agent  # noqa: E402

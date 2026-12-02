@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-pytest.importorskip("strands")
+pytest.importorskip("strands.types")
 
 from strands import Agent, tool  # noqa: E402
 from strands_stub import StubModel, text_turn, tool_turn  # noqa: E402
