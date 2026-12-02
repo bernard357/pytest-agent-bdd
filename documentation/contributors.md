@@ -20,7 +20,7 @@ Most valuable: someone who maintains a real agent application and can test the p
 
 - [x] README with a working example
 - [x] CONTRIBUTING.md
-- [x] Roadmap with scoped milestones
+- [x] Internal feasibility roadmap, outside this repository
 - [x] Automated tests and lint in CI
 - [x] Documented adapter interface
 - [ ] Issue labels: `good first issue`, `help wanted`, `integration`, `documentation`
@@ -61,18 +61,21 @@ integration, a docs area, a subsystem). One maintainer per integration.
 2. *Writing Gherkin acceptance tests for AI agents with pytest.*
 3. *How to validate an LLM-as-a-judge before trusting its verdicts.*
 
-## First 30 days
+## Order of work to test
 
-| Days | Action | Outcome |
+No dates and no promise here. The project is at feasibility stage; the sequence below is a
+hypothesis we are checking in the steering project.
+
+| Step | Action | Signal to look for |
 |---|---|---|
-| 1–5 | README, roadmap, CONTRIBUTING, issues | Repository ready |
-| 6–10 | First technical demonstration | Initial visibility |
-| 11–15 | Contact 10–15 relevant developers individually | Technical feedback |
-| 16–20 | Small beta with early adopters | Real-world issues |
-| 21–25 | Invite users to implement adapters | First external PRs |
-| 26–30 | Publish progress, credit contributors | Retention |
+| 1 | README, CONTRIBUTING, issues | Repository ready |
+| 2 | First technical demonstration | Initial visibility |
+| 3 | Contact 10–15 relevant developers individually | Technical feedback |
+| 4 | Small beta with early adopters | Real-world issues |
+| 5 | Invite users to implement adapters | First external PRs |
+| 6 | Publish progress, credit contributors | Retention |
 
-Targets: 10–15 contacted, 5–10 beta testers, 2–3 external contributors, 3–5 external PRs,
+Signals to watch: 10–15 contacted, 5–10 beta testers, 2–3 external contributors, 3–5 external PRs,
 1–2 integration contributors, at least 1 repeat contributor.
 
 ## Outreach message (draft)

@@ -18,8 +18,7 @@ Feature: Customer support agent handles refunds
 
 ![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/documentation/assets/demo.gif)
 
-> Status: pre-alpha. The API is being designed in the open — see
-> [documentation/roadmap.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/roadmap.md).
+> Status: pre-alpha. The API is being designed in the open.
 
 ## The problem
 
@@ -418,7 +417,6 @@ shared `AdapterContract` suite, described in
 
 - [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/problem-statement.md)
 - [Architecture and design decisions](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/architecture.md)
-- [Roadmap, sizing and adoption plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/roadmap.md)
 - [Contributor recruitment plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/contributors.md)
 - [Related literature](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/literature.md)
 - [Origin: the design conversation](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/conversation/)

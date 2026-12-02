@@ -39,5 +39,5 @@ $ pip install pytest-agent-bdd
 
 
 ::: info Status
-Pre-alpha. The API is being designed in the open. See the [roadmap](roadmap.md).
+Pre-alpha. The API is being designed in the open.
 :::
