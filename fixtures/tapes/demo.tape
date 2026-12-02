@@ -26,6 +26,10 @@ Type "# 2. The agent changes: it now asks for confirmation again"
 Enter
 Type `sed -i '' 's/"confirmed") != "yes"/"confirmed") != "maybe"/' support_agent.py`
 Enter
+Sleep 2s
+
+Type ""
+Enter
 Sleep 1s
 
 Type "# 3. The same scenario fails, with diagnostics"
