@@ -5,6 +5,10 @@
 Write behavioral acceptance tests for AI agents using Gherkin and pytest. Test outputs, tool
 calls, execution traces and custom evaluation criteria — and validate the judges you rely on.
 
+[Documentation site](https://bernard357.github.io/pytest-agent-bdd/) ·
+[PyPI](https://pypi.org/project/pytest-agent-bdd/) ·
+[GitHub](https://github.com/bernard357/pytest-agent-bdd)
+
 ```gherkin
 Feature: Customer support agent handles refunds
 
@@ -42,7 +46,7 @@ adapter as the only boundary with your agent framework.
 > How can we establish that an AI agent behaves correctly, not just that it produces a
 > plausible answer?
 
-Full statement: [documentation/problem-statement.md](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/problem-statement.md).
+Full statement: [pytest-agent-bdd workbook](https://bernard357.github.io/pytest-agent-bdd/pytest-agent-bdd-workbook).
 
 ## Installation
 
@@ -345,7 +349,7 @@ In replay mode, a missing cassette, run or verdict fails the scenario with the p
 - Pull requests: `pytest --agent-replay`, with no API key.
 - On demand or on a schedule: `pytest --agent-record=all` with the key, then review the changed cassettes in a pull request.
 
-See the [recording guide](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/guides/record-replay.md) for the details.
+See the [recording guide](https://bernard357.github.io/pytest-agent-bdd/record-replay-guide) for the details.
 
 ## Running subsets
 
@@ -391,7 +395,7 @@ messages and paired by `tool_call_id`; a tool result with the outcome `failed` o
 For Pi, set `agent_integration = pi` and return a `PiAgent` (working folder, model, tools,
 skills, extensions) from `agent_under_test`. The adapter runs `pi --mode json` once per scenario
 and reads the tool calls, the final text and the usage from the event stream. Pi has no sandbox,
-so run it in a throwaway folder; see the [adapter guide](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/guides/adapters.md#pi).
+so run it in a throwaway folder; see the [adapter guide](https://bernard357.github.io/pytest-agent-bdd/adapters-guide#pi).
 
 Third-party packages can register adapters under the `pytest_agent_bdd.integrations`
 entry-point group. Writing an adapter: implement `run(input) -> AgentExecution`, and report
@@ -411,13 +415,16 @@ shared `AdapterContract` suite, described in
 
 ## Documentation
 
-- [Documentation site](https://bernard357.github.io/pytest-agent-bdd/): getting started, adapter, judge and judge validation guides, API reference
-- [Gherkin workbook](https://bernard357.github.io/pytest-agent-bdd/gherkin-workbook): Gherkin 101, and how pytest-bdd and this plugin bind scenarios to code
-- [Use cases](https://bernard357.github.io/pytest-agent-bdd/use-cases/): tested scenarios for tool order, pass rates, budgets, offline replay, judges and each framework
+The [documentation site](https://bernard357.github.io/pytest-agent-bdd/) is the entry point: a
+hero page with a progressive path through the workbooks, guides, use cases and API reference.
 
-- [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/problem-statement.md)
-- [Architecture and design decisions](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/architecture.md)
-- [Related literature](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/literature.md)
+- [Getting started](https://bernard357.github.io/pytest-agent-bdd/getting-started-guide): a first passing test in under 10 minutes
+- [Gherkin workbook](https://bernard357.github.io/pytest-agent-bdd/gherkin-workbook): how pytest-bdd and this plugin bind scenarios to code
+- [Writing a behavioral contract](https://bernard357.github.io/pytest-agent-bdd/contracting-guide): the agent steps, one capability at a time
+- [Framework workbooks](https://bernard357.github.io/pytest-agent-bdd/langgraph-workbook): LangGraph, Pydantic AI, OpenAI Agents SDK, Strands Agents and Pi
+- [Use cases](https://bernard357.github.io/pytest-agent-bdd/use-cases-workbook): tested scenarios for tool order, pass rates, budgets, offline replay and judges
+- [Adapter, judge and judge validation guides](https://bernard357.github.io/pytest-agent-bdd/adapters-guide), [recording and replaying](https://bernard357.github.io/pytest-agent-bdd/record-replay-guide), [Python API](https://bernard357.github.io/pytest-agent-bdd/reference)
+- [Why this project exists](https://bernard357.github.io/pytest-agent-bdd/pytest-agent-bdd-workbook) and [architecture and design decisions](https://bernard357.github.io/pytest-agent-bdd/pytest-agent-bdd-design)
 
 ## Contributing
 

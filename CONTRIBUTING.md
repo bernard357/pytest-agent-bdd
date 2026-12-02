@@ -81,7 +81,7 @@ make build-documentation   # same generation, then a production build
 
 Each integration has a maintainer who makes implementation decisions within the adapter
 contract. Major design decisions are discussed openly in issues; see
-[documentation/architecture.md](documentation/architecture.md).
+[documentation/pytest-agent-bdd-design.md](documentation/pytest-agent-bdd-design.md).
 
 ## Releasing
 

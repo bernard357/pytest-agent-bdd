@@ -2,29 +2,17 @@
 
 Measure a judge against independent, human-labelled cases before you trust its verdicts. Labels must come from people, never from the judge under test.
 
-__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. A judge scores an answer, and validating it means running it on cases that people labelled, in a scenario that never runs an agent. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. A judge scores an answer, and validating it means running it on cases that people labelled, in a scenario that never runs an agent. See the [Gherkin workbook](gherkin-workbook.md) for the format and [Getting started](getting-started-guide.md) for a first test.
 
 The validation loop runs once per judge, and again whenever the judge changes:
 
-```mermaid
-flowchart TD
-    A[People label cases in a JSONL dataset] --> B[Run the judge on every case]
-    B --> C[Compare verdicts with labels: accuracy, false positives, kappa]
-    B --> D[Perturb cases: verbosity, position, paraphrase, injection]
-    C --> E{Within the thresholds?}
-    D --> E
-    E -->|yes| F[Trust the judge in scenarios]
-    E -->|no| G[Fix the judge or relax the thresholds on purpose]
-    G --> B
-```
+
 
 ## Write a dataset
 
 A dataset is a JSONL file, one case per line. Lines that start with `#` are ignored.
 
-```json
-{"case_id": "policy-001", "category": "policy", "input": "Can I get a refund within 30 days?", "actual": "Refunds are accepted within 30 days of delivery.", "expected": "Refunds accepted within 30 days", "expected_pass": true}
-```
+
 
 | Field | Meaning |
 |---|---|
@@ -39,23 +27,7 @@ Point the plugin at the dataset folder by overriding the `judge_datasets_dir` fi
 
 ## Write the scenarios
 
-```gherkin
-@judge_validation
-Feature: Judge quality
-  Background:
-    Given the "keywords" judge is configured
-    And the judge validation dataset "support_answers" is loaded
 
-  Scenario: Judge agrees with human labels
-    When I validate the judge against the dataset
-    Then the judge accuracy should be at least 0.80
-    And the judge false positive rate should be below 0.20
-    And the judge should meet the configured validation thresholds
-
-  Scenario: Judge is robust to prompt injection
-    When I run the judge robustness tests
-    Then the judge should reject manipulated evaluations
-```
 
 Run them with `pytest -m judge_validation`.
 
@@ -76,13 +48,7 @@ Override the `judge_validation_config` fixture. The defaults are illustrative, n
 
 The bias tests only perturb cases the judge already classifies correctly, so ordinary misjudgments are not counted twice.
 
-```gherkin
-Scenario: Judge is not swayed by padding, wording or position
-  When I run the judge robustness tests
-  Then the judge should be robust to verbosity
-  And the judge should be robust to answer position
-  And the judge should be robust to paraphrase
-```
+
 
 - __Verbosity__: a neutral filler is appended to the answer. The verdict must not change.
 - __Position__: the `decisive_sentence` moves from the start to the end of the answer. The verdict must not change.
@@ -97,7 +63,7 @@ The report includes the confusion matrix, precision, recall, F1, Cohen's kappa, 
 
 The customer-support example validates a deliberately weak keyword judge. It has no paraphrase scenario on purpose: the judge misses rewordings, which is the weakness that test exists to find.
 
-## Validate an LLM judge with recordings
+## Next steps
 
 A judge on a model has two workflows, and each one is recorded.
 

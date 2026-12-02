@@ -1,7 +1,7 @@
 help:
 	@echo "Common commands:"
 	@echo "$$ make setup     - Create the venv with uv and install the dev and docs extras"
-	@echo "$$ make lint      - Run Ruff lint and format checks, as CI does"
+	@echo "$$ make lint      - Run Ruff lint, format and documentation structure checks, as CI does"
 	@echo "$$ make format    - Format Python code with Ruff"
 	@echo "$$ make test      - Run the pytest suite"
 	@echo "$$ make test-wip  - Run only the tests marked wip"
@@ -18,8 +18,8 @@ help:
 
 # combine lines of each target
 .ONESHELL:
-.PHONY: help setup lint format test test-wip test-puppets record-puppets build version build-documentation \
-	serve-documentation generate-reference clean rebase push
+.PHONY: help setup lint lint-documentation format test test-wip test-puppets record-puppets build version \
+	build-documentation serve-documentation generate-reference clean rebase push
 
 setup:
 	@command -v uv >/dev/null || { echo "ERROR: uv not found - see https://docs.astral.sh/uv/"; exit 1; }
@@ -27,11 +27,15 @@ setup:
 	uv venv --clear
 	uv pip install --python .venv/bin/python -e ".[dev,docs]"
 
-lint:
+lint: lint-documentation
 	@echo "Running Ruff linter..."
 	.venv/bin/ruff check --extend-exclude tmp .
 	@echo "Running Ruff format check..."
 	.venv/bin/ruff format --check --extend-exclude tmp .
+
+lint-documentation:
+	@echo "Checking the documentation structure..."
+	.venv/bin/python scripts/docs_structure_check.py
 
 format:
 	.venv/bin/ruff format --extend-exclude tmp .

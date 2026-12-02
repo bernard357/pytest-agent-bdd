@@ -1,0 +1,23 @@
+{
+  "guides/adapters": "adapters-guide",
+  "guides/judges": "judges-guide",
+  "guides/judge-validation": "judge-validation-guide",
+  "guides/record-replay": "record-replay-guide",
+  "guides/spec-kit": "spec-kit-guide",
+  "use-cases": "use-cases-workbook",
+  "use-cases/index": "use-cases-workbook",
+  "use-cases/tool-using-agent": "test-tool-calls-guide",
+  "use-cases/non-deterministic-agents": "test-non-deterministic-agents-guide",
+  "use-cases/budget-and-safety": "test-budget-and-safety-guide",
+  "use-cases/offline-ci": "test-offline-ci-guide",
+  "use-cases/trusting-a-judge": "test-judge-trust-guide",
+  "use-cases/langgraph-agent": "langgraph-workbook",
+  "use-cases/coding-agent-pi": "pi-workbook",
+  "use-cases/openai-agents": "openai-agents-workbook",
+  "use-cases/strands": "strands-workbook",
+  "use-cases/pydantic-ai": "pydantic-ai-workbook",
+  "getting-started": "getting-started-guide",
+  "problem-statement": "pytest-agent-bdd-workbook",
+  "architecture": "pytest-agent-bdd-design",
+  "literature": "pytest-agent-bdd-workbook#related-literature-and-tools"
+}

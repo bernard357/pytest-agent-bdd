@@ -1,0 +1,163 @@
+"""Check the structure of the documentation source against the page taxonomy.
+
+A page is a ``*.md`` file of ``documentation/`` whose name does not start with
+an underscore. ``reference.md`` is generated and excluded. The checker fails
+when a page is missing from ``.vitepress/sidebar.json``, when its H1 differs
+from its sidebar label, when a step heading of a guide/procedure uses a dash,
+when the last section of a reading page is not ``Next steps``, when a stub
+"Moved to" section is left in place of a redirect, or when its body exceeds
+its word budget.
+
+Budgets: 600 words for ``index.md``, 1,200 for ``*-tutorial.md`` and 2,500 for
+other pages, unless the front matter sets ``budget:``. Words are counted on the
+body, with fenced code left out. Genres are read from the name: ``-workbook``
+is a Q&A page, ``-guide`` a user guide, ``-procedure`` a structured procedure,
+``-design`` a design document and ``-reference`` a reference.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+DEFAULT_ROOT = Path("documentation")
+FENCE = re.compile(r"^```.*?^```", re.DOTALL | re.MULTILINE)
+DASHED_STEP = re.compile(r"^Step \d+\s*[\u2014\u2013-]")
+STUB_BODY = re.compile(r"^Moved to\b[^\n]*\]\([^)\n]*\)[^\n]*$")
+STEP_GENRES = ("-guide", "-procedure")
+READING_GENRES = (*STEP_GENRES, "-workbook", "-design", "-tutorial")
+BUDGET_INDEX = 600
+BUDGET_TUTORIAL = 1200
+BUDGET_DEFAULT = 2500
+
+
+def split_front_matter(text: str) -> tuple[dict[str, str], str]:
+    """Return the simple front matter mapping and the body of a Markdown file."""
+    if not text.startswith("---\n"):
+        return {}, text
+    end = text.find("\n---", 4)
+    if end == -1:
+        return {}, text
+    meta = {}
+    for line in text[4:end].splitlines():
+        if ":" in line:
+            key, _, value = line.partition(":")
+            meta[key.strip()] = value.strip()
+    return meta, text[end + 4 :].lstrip("\n")
+
+
+def headings(body: str, level: int) -> list[str]:
+    """Return the headings of one level, ignoring fenced code and anchors."""
+    prefix = "#" * level + " "
+    texts = [
+        line[len(prefix) :].strip()
+        for line in FENCE.sub("", body).splitlines()
+        if line.startswith(prefix)
+    ]
+    return [re.sub(r"\s*\{#[^}]*\}$", "", text) for text in texts]
+
+
+def count_words(body: str) -> int:
+    """Count words of a body, leaving out fenced code."""
+    return len(FENCE.sub("", body).split())
+
+
+def stub_sections(body: str) -> list[str]:
+    """Return the H2 titles whose body is only a 'Moved to' link."""
+    found = []
+    for chunk in re.split(r"^## ", FENCE.sub("", body), flags=re.MULTILINE)[1:]:
+        title, _, rest = chunk.partition("\n")
+        if STUB_BODY.match(rest.strip()):
+            found.append(title.strip())
+    return found
+
+
+def sidebar_entries(root: Path) -> dict[str, str]:
+    """Return the label of each page linked from the sidebar, by stem."""
+    sidebar = json.loads((root / ".vitepress" / "sidebar.json").read_text(encoding="utf-8"))
+    entries = {}
+    for group in sidebar:
+        for item in group["items"]:
+            link = item["link"].strip("/")
+            if not link:
+                continue
+            label = re.sub(r"<[^>]+>", "", item["text"]).strip()
+            entries[link] = label
+    return entries
+
+
+def check(root: Path = DEFAULT_ROOT) -> list[str]:
+    """Return the violations found in the documentation source."""
+    problems: list[str] = []
+    labels = sidebar_entries(root)
+    for path in sorted(root.glob("[!_]*.md")):
+        if path.name == "reference.md":
+            continue
+        name, stem = path.name, path.stem
+        meta, body = split_front_matter(path.read_text(encoding="utf-8"))
+        label = labels.get(stem)
+        if label is None and stem != "index":  # Home is linked as "/" in the sidebar.
+            problems.append(f"{name}: missing from .vitepress/sidebar.json")
+        h1s = headings(body, 1)
+        if not h1s:
+            problems.append(f"{name}: no H1")
+        elif label is not None and h1s[0] != label and meta.get("sidebar_label") != label:
+            problems.append(f"{name}: H1 '{h1s[0]}' differs from sidebar label '{label}'")
+        h2s = headings(body, 2)
+        if stem.endswith(STEP_GENRES):
+            for text in h2s:
+                if DASHED_STEP.match(text):
+                    problems.append(
+                        f"{name}: step heading '{text}' should read 'Step N: <verb> <object>'"
+                    )
+        if stem.endswith((*READING_GENRES, "-reference")) and h2s:
+            expected = "See also" if stem.endswith("-reference") else "Next steps"
+            if h2s[-1] != expected:
+                problems.append(f"{name}: last section is '{h2s[-1]}', expected '{expected}'")
+        for title in stub_sections(body):
+            problems.append(f"{name}: stub section '{title}' belongs in redirects.json")
+        budget = meta.get("budget")
+        budget = (
+            int(budget)
+            if budget
+            else (
+                BUDGET_INDEX
+                if stem == "index"
+                else BUDGET_TUTORIAL
+                if stem.endswith("-tutorial")
+                else BUDGET_DEFAULT
+            )
+        )
+        words = count_words(body)
+        if words > budget:
+            problems.append(f"{name}: {words} words exceeds budget of {budget}")
+    for stem in labels:
+        if (
+            stem
+            and stem != ""
+            and not any(p.stem == stem for p in root.glob("[!_]*.md"))
+            and stem != "reference"
+        ):
+            problems.append(f"sidebar.json: '{stem}' has no page in documentation/")
+    return problems
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    args = parser.parse_args()
+    problems = check(args.root)
+    for problem in problems:
+        print(problem)
+    if problems:
+        print(f"{len(problems)} documentation structure problem(s)", file=sys.stderr)
+        return 1
+    print("Documentation structure OK")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

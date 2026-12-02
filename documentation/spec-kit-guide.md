@@ -1,8 +1,11 @@
+---
+sidebar_label: From a Spec Kit spec
+---
 # From intent to executable scenarios
 
 A brownfield project already carries its intent in documentation pages and GitHub issues. The skills in `skills/` bridge that prose to an executable suite: `spec-kit-from-backlog` drafts a Spec Kit spec from the backlog, `gherkin-from-spec-kit` turns an accepted spec into feature files, and pytest-agent-bdd runs the behaviour of an agent against those scenarios. Spec Kit writes intent into `specs/NNN-<short-name>/spec.md`: prioritized user stories, numbered acceptance scenarios, `FR-xxx` requirements — its gates check documents, not behaviour.
 
-__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. Spec Kit is GitHub's toolkit for specification-driven development: its commands produce Markdown artefacts (`spec.md`, `plan.md`, `tasks.md`) but no executable tests — its gates check documents. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. Spec Kit is GitHub's toolkit for specification-driven development: its commands produce Markdown artefacts (`spec.md`, `plan.md`, `tasks.md`) but no executable tests — its gates check documents. See the [Gherkin workbook](gherkin-workbook.md) for the format and [Getting started](getting-started-guide.md) for a first test.
 
 ## The skills
 
@@ -19,11 +22,7 @@ The skills are [Agent Skills](https://agentskills.io/specification): `SKILL.md` 
 
 Copy the skill folders into a directory your agent discovers. OpenCode reads `.claude/skills` and `.agents/skills`; Claude Code reads `.claude/skills`; Copilot reads `.github/skills`:
 
-```shell
-$ mkdir -p .agents/skills
-$ cp -r <path-to>/pytest-agent-bdd/skills/gherkin-* \
-      <path-to>/pytest-agent-bdd/skills/spec-kit-from-backlog .agents/skills/
-```
+
 
 The same loop ships as a Spec Kit extension from `extension/`: from the root of a clone of
 this repository, `specify extension add --dev ./extension` (or `specify extension add gherkin
@@ -33,17 +32,7 @@ lists both install routes.
 
 ## The loop: import, draft, scaffold, run
 
-```mermaid
-flowchart LR
-    B[docs + GitHub issues] --> I[spec-kit-from-backlog]
-    I --> S[specs/NNN/spec.md]
-    I --> P[import-report.md]
-    S --> D[gherkin-from-spec-kit]
-    D --> F[features/*.feature]
-    F --> G[gherkin-scaffold-steps]
-    G --> R[missing-step report and stubs]
-    R --> T[pytest with pytest-agent-bdd]
-```
+
 
 1. If the intent already exists as prose, invoke `/spec-kit-from-backlog` first. Point it at an explicit list of documents and issues, accept or clarify the drafted specs, and keep the `import-report.md` as the audit of what was ingested and skipped. Otherwise write a spec from scratch with `/speckit.specify`.
 2. Run `/speckit.clarify` until the spec is settled, and commit the `specs/NNN-<short-name>/` folder.
@@ -57,20 +46,11 @@ The loop reopens on every clarify pass: redraft after the spec changes, and diff
 
 From an acceptance scenario of the template form:
 
-```markdown
-1. **Given** an authenticated administrator, **When** they suspend an account inactive for more than 90 days, **Then** the account status becomes "suspended" [FR-006]
-```
+
 
 the draft skill produces a scenario tagged for traceability, preferring the wording of steps that already exist in the project:
 
-```gherkin
-# Source: specs/002-account-admin/spec.md
-@FR-006
-Scenario: Suspend an inactive account
-  Given an authenticated administrator
-  When they suspend an account inactive for more than 90 days
-  Then the account status becomes "suspended"
-```
+
 
 A worked example, from a real spec to a passing suite, is in `fixtures/spec-kit/crm/`: a
 Spec Kit-shaped `spec.md` of the customer-support example agent, its expected drafts in
@@ -107,7 +87,7 @@ The `gherkin-workflows` router stays on this side too — it only makes sense wh
 family is installed. The extension's command files are generated from the skills by
 `scripts/build_extension.py`; edit the `SKILL.md`, never the `extension/` output.
 
-## Limits
+## Next steps
 
 - The draft is a first version to review, not a generated test suite to trust blindly: the skill quotes the spec, never completes it.
 - `plan.md` and `tasks.md` are read for context only; behaviour comes from `spec.md` alone, the one artefact Spec Kit makes mandatory.

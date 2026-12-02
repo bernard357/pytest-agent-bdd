@@ -1,0 +1,54 @@
+[
+  {
+    "text": "Start here",
+    "items": [
+      { "text": "Home", "link": "/" },
+      { "text": "Getting started", "link": "/getting-started-guide" },
+      { "text": "Gherkin workbook", "link": "/gherkin-workbook" },
+      { "text": "pytest-agent-bdd workbook", "link": "/pytest-agent-bdd-workbook" }
+    ]
+  },
+  {
+    "text": "Guides",
+    "items": [
+      { "text": "Writing a behavioral contract", "link": "/contracting-guide" },
+      { "text": "Writing an adapter", "link": "/adapters-guide" },
+      { "text": "Writing a judge", "link": "/judges-guide" },
+      { "text": "Validating a judge", "link": "/judge-validation-guide" },
+      { "text": "Recording and replaying runs", "link": "/record-replay-guide" },
+      { "text": "From a Spec Kit spec", "link": "/spec-kit-guide" },
+      { "text": "The puppet agent", "link": "/puppet-workbook" }
+    ]
+  },
+  {
+    "text": "Framework workbooks",
+    "items": [
+      { "text": "LangGraph", "link": "/langgraph-workbook" },
+      { "text": "Pydantic AI", "link": "/pydantic-ai-workbook" },
+      { "text": "OpenAI Agents SDK", "link": "/openai-agents-workbook" },
+      { "text": "Strands Agents", "link": "/strands-workbook" },
+      { "text": "Pi", "link": "/pi-workbook" }
+    ]
+  },
+  {
+    "text": "Use cases",
+    "items": [
+      { "text": "Overview", "link": "/use-cases-workbook" },
+      { "text": "Tool-using agent", "link": "/test-tool-calls-guide" },
+      { "text": "Non-deterministic agents", "link": "/test-non-deterministic-agents-guide" },
+      { "text": "Budget and safety", "link": "/test-budget-and-safety-guide" },
+      { "text": "Offline CI", "link": "/test-offline-ci-guide" },
+      { "text": "Trusting a judge", "link": "/test-judge-trust-guide" }
+    ]
+  },
+  {
+    "text": "Reference",
+    "items": [{ "text": "Python API", "link": "/reference" }]
+  },
+  {
+    "text": "Design",
+    "items": [
+      { "text": "Architecture and design decisions", "link": "/pytest-agent-bdd-design" }
+    ]
+  }
+]

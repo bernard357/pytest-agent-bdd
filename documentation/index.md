@@ -1,10 +1,12 @@
+---
+description: Behavioral acceptance testing for AI agents with Gherkin and pytest. Test outputs, tool calls, execution traces and custom judges.
+---
+
 # pytest-agent-bdd
 
 __Test your AI agents like you test your software.__
 
-Write behavioral acceptance tests for AI agents using Gherkin and pytest. Test outputs, tool calls, execution traces and custom evaluation criteria, and validate the judges you rely on.
-
-__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. An adapter connects your agent framework to those steps, and a judge scores an answer that a keyword cannot check. New to Gherkin? Start with the [Gherkin workbook](gherkin-workbook.md), then run [Getting started](getting-started.md).
+Write behavioral acceptance tests for AI agents using Gherkin and pytest. Assert on outputs, tool calls, execution order and custom evaluation criteria, and validate the judges you rely on.
 
 ![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/documentation/assets/demo.gif)
 
@@ -24,19 +26,27 @@ When an assertion fails, the error shows the expectation, the agent output, the 
 $ pip install pytest-agent-bdd
 ```
 
-## Where to go next
+## Your path through the documentation
 
-- [Getting started](getting-started.md): a first passing test in under 10 minutes, no API key.
-- [Gherkin workbook](gherkin-workbook.md): Gherkin 101, and how pytest-bdd and this plugin bind scenarios to code.
-- [Writing an adapter](guides/adapters.md): connect an agent framework.
-- [Writing a judge](guides/judges.md): plug in your own evaluation logic.
-- [Validating a judge](guides/judge-validation.md): measure a judge before you trust it.
-- [Recording and replaying runs](guides/record-replay.md): run scenarios offline in CI from recorded executions.
-- [Use cases](use-cases/index.md): scenarios that answer common questions about testing agents.
-- [Reference](reference.md): the Python API, generated from docstrings.
-- [Problem statement](problem-statement.md): why this project exists.
+1. [Getting started](getting-started-guide.md): a first passing test in under 10 minutes, no API key.
+2. [Gherkin workbook](gherkin-workbook.md): Gherkin 101, and how pytest-bdd and this plugin bind scenarios to code.
+3. [Writing a behavioral contract](contracting-guide.md): teach the agent steps one capability at a time.
+4. [The puppet agent](puppet-workbook.md): a complete contract that runs against every supported framework.
+5. [Use cases](use-cases-workbook.md): scenarios that answer common questions about testing agents.
+6. [Python API](reference.md): the reference generated from docstrings.
 
+### Pick your framework
 
+Each workbook introduces the framework, explains how we instrument it and shows how to add pytest-agent-bdd to your project:
+
+[LangGraph](langgraph-workbook.md) · [Pydantic AI](pydantic-ai-workbook.md) · [OpenAI Agents SDK](openai-agents-workbook.md) · [Strands Agents](strands-workbook.md) · [Pi](pi-workbook.md)
+
+### Go deeper
+
+- [Writing an adapter](adapters-guide.md) and [Writing a judge](judges-guide.md)
+- [Validating a judge](judge-validation-guide.md) and [Recording and replaying runs](record-replay-guide.md)
+- [From a Spec Kit spec](spec-kit-guide.md)
+- [Why this project exists](pytest-agent-bdd-workbook.md) and [Architecture and design](pytest-agent-bdd-design.md)
 
 ::: info Status
 Pre-alpha. The API is being designed in the open.

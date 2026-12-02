@@ -1,22 +1,17 @@
+---
+sidebar_label: Recording and replaying runs
+---
 # Recording and replaying agent runs and judge verdicts
 
 Scenarios against a real LLM-backed agent cost money, need an API key and give different answers from one run to the next. Record them once, then replay them in continuous integration: the same Gherkin scenarios run offline, for free, with the same result every time.
 
-__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. The adapter runs your agent and returns an `AgentExecution`. A judge scores answers. Recording saves those results to files, and replay reads them back. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
+__What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. The adapter runs your agent and returns an `AgentExecution`. A judge scores answers. Recording saves those results to files, and replay reads them back. See the [Gherkin workbook](gherkin-workbook.md) for the format and [Getting started](getting-started-guide.md) for a first test.
 
 Recording happens at two boundaries. Each `AgentExecution` returned by the adapter is saved to a cassette file. Each verdict of a judge called through the built-in steps is saved in the same cassette, next to the answer it judged. In replay mode the sessions return what was saved and never call the agent or the judge.
 
 The two modes fit together in a loop:
 
-```mermaid
-flowchart LR
-    A[pytest --agent-record] --> B[Agent and judge run live]
-    B --> C[Cassette files saved]
-    C --> D[Commit the cassettes]
-    D --> E[pytest --agent-replay in CI]
-    E --> F[Same result, offline, no cost]
-    F -.->|agent, model or judge changed| A
-```
+
 
 ## Options
 
@@ -78,10 +73,7 @@ The ini option `agent_cassette_dir` sets the cassette folder. The default is `ca
 
 One JSON file per test:
 
-```text
-cassettes/<feature>/<scenario>.json
-cassettes/<feature>/<scenario>-<parameters>.json
-```
+
 
 The feature and scenario names are the Gherkin names, in lowercase with dashes. The rows of a `Scenario Outline`, and the cases of a parametrized plain test, are separate tests, so each has its own file: the name ends with the slug of the pytest parameter id, for example `a-business-rule-stops-the-order-out-of-stock-out-of-stock.json`. A test without parameters keeps the name without a suffix. Two parameter ids that differ only by punctuation give the same file name, so keep the ids distinct.
 
@@ -89,10 +81,7 @@ The file holds a `metadata` block, an ordered list of `executions`, each keyed b
 
 ## Record, then replay
 
-```shell
-$ pytest --agent-record
-$ pytest --agent-replay
-```
+
 
 Commit the cassettes with the tests. A cassette is a plain JSON file, so a change to the agent shows up in the diff of the next `--agent-record=all`.
 
@@ -108,12 +97,7 @@ Every call to a judge made through the built-in steps is recorded: `the response
 
 A domain step that calls a judge goes through the same path with the `recorded_judge` fixture:
 
-```python
-@then("the answer is polite")
-def then_polite(agent_execution, recorded_judge):
-    judge = recorded_judge("politeness")
-    ...
-```
+
 
 `recorded_judge(name)` returns an object with the `evaluate` method of any judge. Calls that a judge or an agent makes outside the built-in steps and this helper are not recorded.
 
@@ -121,11 +105,7 @@ def then_polite(agent_execution, recorded_judge):
 
 A cassette starts with a `metadata` block: the recording date as `recorded_at`, and whatever the `recording_metadata` fixture returns. The fixture is an empty dict by default. Override it in `conftest.py` to say which models produced the recording:
 
-```python
-@pytest.fixture
-def recording_metadata():
-    return {"agent_model": "eu.anthropic.claude-sonnet-4", "judge_model": "amazon.nova-pro"}
-```
+
 
 The block is written when a recording is saved, and it is quoted in the failure message of a replay, so a stale recording is visible. The plugin does not compare it with the current configuration.
 
@@ -135,7 +115,7 @@ The format is version 2. A version 1 cassette, which has no `judgments` and no `
 
 In replay mode, a missing cassette or an input with no recording fails the scenario. The same holds for a verdict that is not recorded. The message names the cassette file, says how it was recorded and gives the command that records it. The agent and the judge are never called silently. After you change a scenario input, record again with `--agent-record`, or with `--agent-record=all` to refresh every recording.
 
-## Recommended CI setup
+## Next steps
 
 - Pull requests: run `pytest --agent-replay`. No API key, no cost, no flakiness.
 - On demand or on a schedule: run `pytest --agent-record=all` with the API key in a separate job, and open a pull request with the changed cassettes.

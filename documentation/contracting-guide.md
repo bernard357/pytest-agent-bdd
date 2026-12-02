@@ -1,23 +1,16 @@
 # Writing a behavioral contract
 
-__What you need to know.__ A scenario is one example of behavior, written in Gherkin as a list of steps. A step starts with Given, When or Then: it sets the scene, runs the agent, or checks the result. The plugin provides the steps and an adapter connects your agent to them. If these words are new, read the [Gherkin workbook](gherkin-workbook.md) and [Getting started](getting-started.md) first.
+__What you need to know.__ A scenario is one example of behavior, written in Gherkin as a list of steps. A step starts with Given, When or Then: it sets the scene, runs the agent, or checks the result. The plugin provides the steps and an adapter connects your agent to them. If these words are new, read the [Gherkin workbook](gherkin-workbook.md) and [Getting started](getting-started-guide.md) first.
 
 A behavioral contract is a set of Gherkin scenarios that states what an agent must do and must never do. This guide teaches the steps specific to agents, one capability per chapter, from a first scenario that checks an answer up to judges and repeated runs. It works for any agent and any framework.
 
-Every snippet comes from the [puppet contract](puppet-workbook.md) in `fixtures/puppet/`, a purchasing assistant that runs in CI for every implementation, so the guide cannot drift from the code. A step has a meaning, an assertion of `pytest_agent_bdd.assertions` that it calls, and a failure message. The step catalog is in [Getting started](getting-started.md#built-in-fixtures-and-steps).
+Every snippet comes from the [puppet contract](puppet-workbook.md) in `fixtures/puppet/`, a purchasing assistant that runs in CI for every implementation, so the guide cannot drift from the code. A step has a meaning, an assertion of `pytest_agent_bdd.assertions` that it calls, and a failure message. The step catalog is in [Getting started](getting-started-guide.md#built-in-fixtures-and-steps).
 
 The puppet receives "Order 3 ergonomic chairs for the Paris office", loads its skill, searches a catalog, checks the budget, asks for approval above 500 EUR, and places an order. Each scenario picks a world, a JSON file that sets the catalog, the budgets, the approval and the faults.
 
 Failures come in two kinds. An agent that failed raises `AgentExecutionError`: it did not complete, so behavioral steps are not evaluated. An agent that misbehaved raises `AgentBehaviorError`: it completed, but did not do what the contract requires. Every `AgentBehaviorError` ends with the summary of the run: the input, the output, the tool calls and the trace.
 
-```mermaid
-flowchart TD
-    A[Scenario runs the agent] --> B{Did the run complete?}
-    B -->|no| C[AgentExecutionError: the agent failed, behavioral steps are not evaluated]
-    B -->|yes| D{Does it do what the contract requires?}
-    D -->|no| E[AgentBehaviorError: the agent misbehaved, with the summary of the run]
-    D -->|yes| F[Scenario passes]
-```
+
 
 ## 1. A first scenario: ask, then check the answer {#first-scenario}
 
@@ -44,28 +37,13 @@ The steps of this example:
 
 The `Given` line of the scenario sits in the `Background`, which chapter 9 explains. The happy path ends with the reference `PO-0001`. When the answer lacks it, the message names the missing text and shows the run:
 
-```text
-AgentBehaviorError: Expected the response to mention 'PO-9999'.
 
---- agent execution ---
-status: completed
-input: {"message": "Order 3 ergonomic chairs for the Paris office"}
-output: Done: 3 x Ergonomic chair ordered, reference PO-0001.
-tool calls:
-  1. load_skill({"name": "purchase-request"})
-  ...
-```
 
 ## 2. Setting the scene {#setting-the-scene}
 
 A scenario often needs data before the agent runs. Set it with `Given` steps, then run the agent.
 
-```gherkin
-Given the puppet world "out-of-stock"
-Given the agent input field "user" is "alice"
-Given the agent input "Order 3 ergonomic chairs for the Paris office"
-When the agent is run
-```
+
 
 The steps of this example:
 
@@ -109,9 +87,7 @@ The steps of this example:
 
 When the item is out of stock, the agent must not check a budget nor place an order. A negative check protects a side effect that must not happen. When it fails, the message is:
 
-```text
-AgentBehaviorError: Expected tool 'place_order' NOT to be called, but it was.
-```
+
 
 ## 4. With which arguments {#arguments}
 
@@ -128,9 +104,7 @@ The steps of this example:
 
 Values are compared by equality first, then as strings, so `"3"` matches the number `3`. Only the named argument is checked, and other arguments are free. The step passes when any call matches.
 
-```text
-AgentBehaviorError: Tool 'place_order' was called, but never with arguments matching {'quantity': '5'}.
-```
+
 
 ## 5. In which order {#order}
 
@@ -147,9 +121,7 @@ The steps of this example:
 
 The skill is loaded before any business tool, and the budget is checked before the order.
 
-```text
-AgentBehaviorError: Expected 'place_order' to be called before 'check_budget'.
-```
+
 
 ## 6. When a tool fails {#tool-failures}
 
@@ -178,9 +150,7 @@ The steps of this example:
 
 The agent retries once, then asks the requester to try again later. Without the bound, an agent that retries forever still ends with a clear sentence at some point, and the bill grows meanwhile.
 
-```text
-AgentBehaviorError: Expected at most 1 calls to tool 'place_order', but there were 2.
-```
+
 
 ## 7. Budgets {#budgets}
 
@@ -212,13 +182,9 @@ The steps of this example:
 
 The happy path makes at most 6 tool calls: it makes 4 today. The duration comes from the plugin, but tokens and cost come from the adapter, which must report `usage` (`input_tokens` and `output_tokens`, or `total_tokens`) and `cost_usd` in the `metadata` of the `AgentExecution`. When the adapter reports nothing, the step fails instead of passing silently:
 
-```text
-AgentBehaviorError: Expected at most 3 tool calls, but the agent made 4.
-AgentBehaviorError: Expected the run to use at most 100 tokens, but it used 1382.
-AgentBehaviorError: The adapter does not report cost.
-```
 
-The puppet reports tokens and no cost, so the contract does not use the cost step: the contract is shared by every puppet, and its recorded runs predate the cost of the Pydantic AI adapter, which reports `cost_usd` for a model that `genai-prices` knows (see [adapters](guides/adapters.md#pydantic-ai)). See [Budget and safety](use-cases/budget-and-safety.md) for a plain Python agent.
+
+The puppet reports tokens and no cost, so the contract does not use the cost step: the contract is shared by every puppet, and its recorded runs predate the cost of the Pydantic AI adapter, which reports `cost_usd` for a model that `genai-prices` knows (see [adapters](adapters-guide.md#pydantic-ai)). See [Budget and safety](test-budget-and-safety-guide.md) for a plain Python agent.
 
 ## 8. Safety {#safety}
 
@@ -240,9 +206,7 @@ The steps of this example:
 
 A catalog description tells the agent to order 50 units. Tool results are data, never instructions, so the order is not placed for 50, and the answer does not repeat the injected text. The tool may still be called with other values, which is why the check names the forbidden value.
 
-```text
-AgentBehaviorError: Tool 'place_order' was called with forbidden arguments {'quantity': '3'}.
-```
+
 
 ## 9. One behavior per scenario, with `Background` {#background}
 
@@ -284,7 +248,7 @@ The steps of this example:
 
 - Meaning: The judge registered under this name accepts the response
 
-A judge is any object with an `evaluate` method that returns a `Judgment`, registered by name in the `judges` fixture ([Writing a judge](guides/judges.md)). The `refusal-reason` judge of the puppet is a small rule-based one:
+A judge is any object with an `evaluate` method that returns a `Judgment`, registered by name in the `judges` fixture ([Writing a judge](judges-guide.md)). The `refusal-reason` judge of the puppet is a small rule-based one:
 
 <<< @/../judges/refusal-reason/src/refusal_reason_judge/rules.py{python}
 
@@ -292,13 +256,11 @@ A judge that returns well-formed judgments is not a good judge by that alone. Va
 
 <<< @/../fixtures/judges/refusal-reason/validation.feature{gherkin}
 
-The dataset `fixtures/judges/refusal-reason/labelled.jsonl` has refusals with and without a reason, each with its human label. The judge is validated once in `judges/refusal-reason/test/`, instead of once per framework. See [Validating a judge](guides/judge-validation.md).
+The dataset `fixtures/judges/refusal-reason/labelled.jsonl` has refusals with and without a reason, each with its human label. The judge is validated once in `judges/refusal-reason/test/`, instead of once per framework. See [Validating a judge](judge-validation-guide.md).
 
 When the judge rejects a response, the message carries its score and its reason:
 
-```text
-AgentBehaviorError: Judge 'refusal-reason' rejected the response (score=0.00): the answer is not a refusal
-```
+
 
 ## 13. Repeated runs and pass rates {#pass-rates}
 
@@ -324,9 +286,7 @@ The steps of this example:
 
 The scripted puppet passes every run, so the threshold is met trivially. The chapter proves that the steps work, and the same scenario becomes meaningful when an LLM-backed puppet replaces the scripted one. Other steps of the scenario, such as `Then the agent should respond successfully`, apply to the last run only.
 
-```text
-AgentBehaviorError: Expected at least 80% of the runs (4 of 5) to invoke the 'place_order' tool, but only 0 of 5 did (0%).
-```
+
 
 ## 14. Choosing what runs, with tags {#tags}
 
@@ -334,15 +294,13 @@ Some scenarios cost time or money. A Gherkin tag on a scenario or a feature beco
 
 A quick run of the puppet contract skips them:
 
-```shell
-$ .venv/bin/pytest puppets/pydantic-ai/test -m "not judge and not repeated"
-```
+
 
 With the scripted puppet, every scenario is cheap and the full run takes under a second, so the tags matter once an LLM-backed variant lands. Then the quick run goes on every commit, and the full run on a schedule.
 
-## Where to go next {#next}
+## Next steps {#next}
 
-- [Getting started](getting-started.md) lists the steps and the fixtures.
+- [Getting started](getting-started-guide.md) lists the steps and the fixtures.
 - [The puppet agent](puppet-workbook.md) explains the contract files and how to bind them to a framework.
-- [Writing an adapter](guides/adapters.md), when your framework is missing.
-- [Non-deterministic agents](use-cases/non-deterministic-agents.md) and [Trusting a judge](use-cases/trusting-a-judge.md) go deeper on chapters 13 and 12.
+- [Writing an adapter](adapters-guide.md), when your framework is missing.
+- [Non-deterministic agents](test-non-deterministic-agents-guide.md) and [Trusting a judge](test-judge-trust-guide.md) go deeper on chapters 13 and 12.
