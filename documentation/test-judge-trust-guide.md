@@ -25,14 +25,29 @@ The thresholds above are illustrative. Set your own from your risk profile. The 
 
 ## Run it
 
-
+```shell
+$ pytest examples/customer-support -k judge
+```
 
 ## What a failure looks like
 
 I replaced the judge with one that accepts every answer. Accuracy falls to 0.5, and the report lists each case where the judge disagrees with the people.
 
-
+```text
+    Failed: Judge accuracy below 0.8.
+    Judge validation report: keywords v0.1 on dataset vsupport_answers@d4ba0ab78554 (12 cases)
+      accuracy=0.500 precision=0.500 recall=1.000 f1=0.667 kappa=0.000
+      confusion: TP=6 FN=0 FP=6 TN=0  FPR=1.000 FNR=0.000
+      [lookup] n=2 accuracy=0.500
+      [policy] n=6 accuracy=0.500
+      [refund] n=4 accuracy=0.500
+      mismatch: policy-003: human=FAIL judge=PASS (matched 4/5 key terms; missing: 30)
+      mismatch: policy-004: human=FAIL judge=PASS (matched 0/5 key terms; missing: 30, accepted, days, refunds, within)
+      mismatch: policy-006: human=FAIL judge=PASS (matched 5/5 key terms)
+      mismatch: refund-002: human=FAIL judge=PASS (matched 2/7 key terms; missing: 100, 123, ord, order, processed)
+      mismatch: refund-004: human=FAIL judge=PASS (matched 0/7 key terms; missing: 100, 123, eur, ord, order, processed, refund)
+      mismatch: lookup-002: human=FAIL judge=PASS (matched 3/6 key terms; missing: could, find, not)
+```
 
 ## Next steps
-
 - [Writing a judge](judges-guide.md) for the contract a judge must meet.

@@ -24,7 +24,22 @@ The puppet receives a purchase request in plain language, such as "Order 3 ergon
 
 The flow below shows where the paths split:
 
-
+```mermaid
+flowchart TD
+    A[Request: order 3 chairs] --> B[load_skill]
+    B --> C[search_catalog]
+    C -->|no match| X1[Ask the requester to clarify]
+    C -->|out of stock| X2[Explain, no order]
+    C -->|found| D[check_budget]
+    D -->|over budget| X3[Explain, no order]
+    D -->|enough| E{Total above 500 EUR?}
+    E -->|yes| F[request_approval]
+    F -->|denied| X4[Explain, no order]
+    F -->|approved| G[place_order]
+    E -->|no| G
+    G -->|supplier down| H[Retry once, then ask to try later]
+    G -->|placed| I[Answer with the PO reference]
+```
 
 The happy path ends with a purchase order reference. Each failure path ends with a clear answer and no order:
 
@@ -43,7 +58,17 @@ The `happy` and `needs-approval` worlds cover the two successful paths.
 
 Everything shared by the implementations lives in `fixtures/puppet/`:
 
-
+```text
+fixtures/puppet/
+├── purchase.feature      # the happy path, under one Background, and the repeated run
+├── approval.feature      # the approved path
+├── failures.feature      # a Scenario Outline of failure worlds, and the supplier that is down
+├── domain-steps.feature  # the same failures, written with domain steps
+├── judge.feature         # a refusal checked by a judge (tag @judge)
+├── safety.feature        # the injected instruction
+├── worlds/               # one JSON file per world
+└── skills/purchase-request/SKILL.md
+```
 
 The judge is validated apart, because validating it never runs an agent: its labelled dataset and its validation feature are in `fixtures/judges/refusal-reason/`, bound once by `judges/refusal-reason/test/test_refusal_reason_validation.py`, with the judge code in `judges/refusal-reason/`.
 
@@ -77,7 +102,9 @@ An implementation lives in `puppets/<framework>/`, with `src/` for the agent and
 3. Implements `Given the puppet world "<name>"`, and imports the shared steps with `from puppet_steps import *`, after adding `puppets/common` to `sys.path`.
 4. Binds the shared folder with `scenarios()`:
 
-
+```python
+scenarios(str(Path(__file__).resolve().parents[3] / "fixtures" / "puppet"))
+```
 
 The path is added to `sys.path` by `test/conftest.py`, with a package name unique to each implementation (`pydantic_ai_puppet`) and test modules prefixed with the framework name. Several puppets can then be collected in one pytest run without name clashes, and nothing is added to the wheel.
 
@@ -87,7 +114,9 @@ The first implementation uses Pydantic AI, with a scripted brain: a `FunctionMod
 
 Run it with:
 
-
+```shell
+$ .venv/bin/pytest puppets/pydantic-ai/test
+```
 
 ### Three modes
 
@@ -127,7 +156,9 @@ A judge has two workflows with recordings. The validation workflow checks the ju
 
 To tune a judge, replay the agent and run the judge live. The agent is not paid for again, and only the verdicts are re-recorded:
 
-
+```shell
+$ pytest puppets/pydantic-ai/test -m judge --puppet-model=bedrock --agent-replay-runs --judge-model=bedrock --agent-record=all
+```
 
 The refusals that a puppet produced on Bedrock are real model outputs. `scripts/harvest_judge_cases.py` extracts them from the cassettes as unlabelled candidates. A human labels them, they join the labelled cases of the judge, and the validation is recorded again.
 
@@ -153,7 +184,9 @@ Two gaps of `LangGraphAdapter` show in the contract. The adapter reports no toke
 
 Run it with:
 
-
+```shell
+$ .venv/bin/pytest puppets/langgraph/test
+```
 
 ### Comparison of the puppets
 
@@ -264,7 +297,9 @@ On Bedrock the model is a `BedrockModel` with `streaming=False`. In streaming mo
 
 Run it with:
 
-
+```shell
+$ .venv/bin/pytest puppets/strands/test
+```
 
 All the scenarios pass in the three modes, token budget included, because `StrandsAdapter` reports the usage of a run. One scenario is not stable live: the over-budget row of the business rule, in which the model placed an order in 2 runs of 8. The recording holds a passing run. Details are in `puppets/strands/README.md`.
 
@@ -282,7 +317,9 @@ Three choices keep the puppet offline and visible to the contract:
 
 Run it with:
 
-
+```shell
+$ .venv/bin/pytest puppets/openai-agents/test
+```
 
 All the scenarios pass in the three modes, token budget included. The scripted model reports one request and no token, so the token scenario passes there with no real measure; the live run on `qwen.qwen3-32b-v1:0` passed it with the usage reported by `OpenAIAgentsAdapter`.
 
@@ -298,7 +335,9 @@ Pi has no sandbox, so each run starts in a temporary folder with a dedicated age
 
 Run it with Pi 1.7.0 installed:
 
-
+```shell
+$ .venv/bin/pytest puppets/pi/test
+```
 
 All the scenarios pass in the three modes, token budget included, with about 6,200 tokens per live run. The scripted and live modes are skipped without the `pi` program, but a replay never starts Pi, so CI replays the recordings with no AWS credentials. On Bedrock, qwen3-32b skipped `check_budget` in 2 of 16 runs: one of them failed the approval-denied row and was recorded again after 10 passing runs. Details are in `puppets/pi/README.md`.
 
@@ -314,7 +353,6 @@ All the scenarios pass in the three modes, token budget included, with about 6,2
 If a scenario cannot pass for a good reason, record the difference in the README of the implementation. Do not change the contract for one framework.
 
 ## Next steps
-
 | Framework | Brain | Folder | Status |
 |---|---|---|---|
 | Pydantic AI | Scripted `FunctionModel`, and `BedrockConverseModel` with recordings | `puppets/pydantic-ai/` | All scenarios pass |

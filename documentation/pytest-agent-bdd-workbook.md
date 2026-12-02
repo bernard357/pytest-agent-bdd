@@ -47,7 +47,14 @@ An output-only test accepts "Your refund has been processed successfully." even 
 skipped the order lookup, skipped the eligibility check, refunded without authorization,
 called the wrong tool, or never processed anything. A behavioral contract checks the process:
 
-
+```gherkin
+Scenario: Process an authorized refund
+  Given the agent input field "confirmed" is "yes"
+  When I ask "Please refund order ORD-123"
+  Then the agent should invoke the "process_refund" tool
+  And the "process_refund" tool should be called with "amount" equal to "100"
+  And the "check_refund_eligibility" tool should be invoked before the "process_refund" tool
+```
 
 ## Principles
 

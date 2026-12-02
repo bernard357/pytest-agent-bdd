@@ -26,14 +26,38 @@ Token counts and cost come from what the adapter reports. The example agent repo
 
 ## Run it
 
-
+```shell
+$ pytest examples/customer-support -k budget
+```
 
 ## What a failure looks like
 
 I made the agent look the order up four more times after the refund. The tool-call ceiling catches it.
 
+```text
+    pytest_agent_bdd.assertions.AgentBehaviorError: Expected at most 4 tool calls, but the agent made 6.
 
+    --- agent execution ---
+    status: completed
+    input: {"confirmed": "yes", "message": "Please refund order ORD-123"}
+    output: Your refund of 100 EUR for order ORD-123 is processed (RF-ORD-123).
+    tool calls:
+      1. lookup_order({"order_id": "ORD-123", "service_up": true})
+      2. process_refund({"order_id": "ORD-123", "amount": 100})
+      3. lookup_order({"order_id": "ORD-123"})
+      4. lookup_order({"order_id": "ORD-123"})
+      5. lookup_order({"order_id": "ORD-123"})
+      6. lookup_order({"order_id": "ORD-123"})
+    trace (first 8 of 8):
+      - {"event": "run_started", "t": 761124.011951541}
+      - {"event": "tool_call", "t": 761124.012003125, "tool": "lookup_order", "arguments": {"order_id": "ORD-123", "service_up": true}}
+      - {"event": "tool_call", "t": 761124.012006916, "tool": "process_refund", "arguments": {"order_id": "ORD-123", "amount": 100}}
+      - {"event": "tool_call", "t": 761124.012008708, "tool": "lookup_order", "arguments": {"order_id": "ORD-123"}}
+      - {"event": "tool_call", "t": 761124.012009875, "tool": "lookup_order", "arguments": {"order_id": "ORD-123"}}
+      - {"event": "tool_call", "t": 761124.01201075, "tool": "lookup_order", "arguments": {"order_id": "ORD-123"}}
+      - {"event": "tool_call", "t": 761124.012011458, "tool": "lookup_order", "arguments": {"order_id": "ORD-123"}}
+      - {"event": "run_finished", "t": 761124.012013333, "status": "completed"}
+```
 
 ## Next steps
-
 - [Check that a tool-using agent behaves](test-tool-calls-guide.md) for tool order and arguments.

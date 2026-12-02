@@ -17,7 +17,15 @@ Gherkin is the plain-text format of those sentences. A file ends with `.feature`
 - `Then` states what must be true afterwards.
 - `And` and `But` continue the previous keyword.
 
+```gherkin
+Feature: Support agent
 
+  Scenario: Answer a refund policy question
+    Given the agent input field "locale" is "en"
+    When I ask "Can I get a refund within 30 days?"
+    Then the agent should respond successfully
+    And the agent should invoke the "lookup_policy" tool
+```
 
 A step is a sentence. Its words after the keyword are matched against step definitions written in Python, so the same sentence always does the same thing.
 
@@ -25,13 +33,32 @@ A step is a sentence. Its words after the keyword are matched against step defin
 
 A `Background` holds the steps that every scenario of the file repeats. It runs before each scenario.
 
+```gherkin
+Feature: Purchasing
 
+  Background:
+    Given the puppet world "happy"
+
+  Scenario: The order is placed
+    When I ask "Order 3 ergonomic chairs for the Paris office"
+    Then the response should mention "PO-0001"
+```
 
 ### Scenario Outline and Examples {#outline}
 
 A `Scenario Outline` is a scenario with placeholders between angle brackets. The `Examples` table lists the values, and each row becomes one test.
 
+```gherkin
+Scenario Outline: A failure places no order
+  Given the puppet world "<world>"
+  When I ask "Order 3 ergonomic chairs for the Paris office"
+  Then the agent should not invoke the "place_order" tool
 
+  Examples:
+    | world        |
+    | out-of-stock |
+    | over-budget  |
+```
 
 ### Tags {#tags}
 
@@ -49,13 +76,27 @@ For depth, read the official pages: [Gherkin reference](https://cucumber.io/docs
 
 pytest-bdd turns each scenario into a pytest test. Each step calls a Python function, and the functions share data through fixtures. pytest-agent-bdd provides the step functions and the fixtures for agents:
 
-
+```mermaid
+flowchart LR
+    A[Gherkin step] --> B[pytest-bdd finds the step function]
+    B --> C[Given steps fill the agent_input fixture]
+    C --> D[When step calls the agent through its adapter]
+    D --> E[AgentExecution: output, tool calls, trace]
+    E --> F[Then steps call the assertions]
+    F -->|expectation met| G[Test passes]
+    F -->|expectation missed| H[AgentBehaviorError with the run summary]
+```
 
 ### Binding feature files to tests {#scenarios}
 
 A test module binds a folder of feature files with `scenarios()`. Every scenario of the folder becomes a test.
 
+```python
+# test_support.py
+from pytest_bdd import scenarios
 
+scenarios("features")
+```
 
 The path is relative to the test module. Bind one file with `scenarios("features/refund.feature")`. To bind a single scenario with a hand-written test, use the `scenario` decorator of pytest-bdd.
 
@@ -63,7 +104,14 @@ The path is relative to the test module. Bind one file with `scenarios("features
 
 A step function is registered with `given`, `when` or `then`, and a parser extracts the values of the sentence. `parsers.parse` reads `{name}` placeholders and passes them as strings.
 
+```python
+from pytest_bdd import then, parsers
 
+
+@then(parsers.parse('the answer should contain "{word}"'))
+def then_contains(agent_execution, word):
+    assert word in str(agent_execution.output).lower()
+```
 
 Other parsers are `parsers.re` for regular expressions and `parsers.cfparse` for typed placeholders such as `{count:d}`.
 
@@ -71,7 +119,14 @@ Other parsers are `parsers.re` for regular expressions and `parsers.cfparse` for
 
 A step can create a fixture for the next steps with `target_fixture`. Your own `When` steps that run the agent should use `target_fixture="agent_execution"`, so that the built-in `Then` steps find the run.
 
+```python
+from pytest_bdd import when
 
+
+@when("I ask the agent in French", target_fixture="agent_execution")
+def when_french(agent):
+    return agent.run({"message": "Bonjour", "locale": "fr"})
+```
 
 ### What pytest-agent-bdd adds {#what-it-adds}
 
@@ -87,6 +142,5 @@ Steps are examples first and a catalogue second: the [contracting guide](contrac
 For depth, read the [pytest-bdd documentation](https://pytest-bdd.readthedocs.io/).
 
 ## Next steps {#next}
-
 - [Getting started](getting-started-guide.md) runs a first test in under 10 minutes.
 - [Writing a behavioral contract](contracting-guide.md) teaches the steps one capability at a time.

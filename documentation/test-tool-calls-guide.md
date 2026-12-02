@@ -37,17 +37,34 @@ Binding the feature files to pytest takes two lines.
 
 ## Run it
 
-
+```shell
+$ pip install pytest-agent-bdd
+$ pytest examples/customer-support
+```
 
 ## What a failure looks like
 
 I broke the agent so that it processes the refund without checking eligibility, and ran "Process an authorized refund" again.
 
+```text
+    pytest_agent_bdd.assertions.AgentBehaviorError: Tool 'check_refund_eligibility' was never called.
 
+    --- agent execution ---
+    status: completed
+    input: {"confirmed": "yes", "message": "Please refund order ORD-123"}
+    output: Your refund of 100 EUR for order ORD-123 is processed (RF-ORD-123).
+    tool calls:
+      1. lookup_order({"order_id": "ORD-123", "service_up": true})
+      2. process_refund({"order_id": "ORD-123", "amount": 100})
+    trace (first 4 of 4):
+      - {"event": "run_started", "t": 761137.883864875}
+      - {"event": "tool_call", "t": 761137.883899291, "tool": "lookup_order", "arguments": {"order_id": "ORD-123", "service_up": true}}
+      - {"event": "tool_call", "t": 761137.883902583, "tool": "process_refund", "arguments": {"order_id": "ORD-123", "amount": 100}}
+      - {"event": "run_finished", "t": 761137.883904583, "status": "completed"}
+```
 
 The message names the missing tool, then shows the output, the tool calls in order and the start of the trace. You see what the agent did without opening a debugger.
 
 ## Next steps
-
 - [Getting started](getting-started-guide.md) builds a first agent and scenario from scratch.
 - [Handle non-deterministic agents](test-non-deterministic-agents-guide.md) when the same input does not always give the same behavior.

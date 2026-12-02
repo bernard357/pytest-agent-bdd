@@ -68,6 +68,40 @@ def test_unclosed_reading_page_is_flagged(checker, docs: Path) -> None:
     assert any("a-guide.md: last section" in p for p in problems)
 
 
+def test_empty_section_is_flagged(checker, docs: Path) -> None:
+    (docs / "e-guide.md").write_text(
+        "# E guide\n\n## Intro\n\nText.\n\n## Blank\n\n\n## Next steps\n\nOn.\n",
+        encoding="utf-8",
+    )
+    problems = checker.check(docs)
+    assert any("e-guide.md: empty section 'Blank'" in p for p in problems)
+
+
+def test_parent_heading_with_subsection_is_not_empty(checker, docs: Path) -> None:
+    (docs / "f-guide.md").write_text(
+        "# F guide\n\n## Parent\n\n### Child\n\nBody.\n\n## Next steps\n\nOn.\n",
+        encoding="utf-8",
+    )
+    assert not any("empty section" in p for p in checker.check(docs))
+
+
+def test_section_of_only_code_is_not_empty(checker, docs: Path) -> None:
+    (docs / "g-guide.md").write_text(
+        "# G guide\n\n## Install\n\n```shell\n$ pip install x\n```\n\n## Next steps\n\nOn.\n",
+        encoding="utf-8",
+    )
+    assert not any("empty section" in p for p in checker.check(docs))
+
+
+def test_unbalanced_fences_are_flagged(checker, docs: Path) -> None:
+    (docs / "h-guide.md").write_text(
+        "# H guide\n\n## Step\n\n```shell\n$ run\n\n## Next steps\n\nOn.\n",
+        encoding="utf-8",
+    )
+    problems = checker.check(docs)
+    assert any("unbalanced code fences" in p for p in problems)
+
+
 def test_h1_must_match_sidebar_label(checker, docs: Path) -> None:
     # No sidebar_label override: the H1 must equal the sidebar label "A guide".
     (docs / "a-guide.md").write_text(

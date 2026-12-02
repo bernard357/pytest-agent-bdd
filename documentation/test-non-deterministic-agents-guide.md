@@ -23,7 +23,22 @@ Run the same request several times, then state a pass rate.
 
 - Meaning: a share of runs that called the tool
 
-
+```mermaid
+flowchart LR
+    A[I ask the same request 5 times] --> B[Run 1]
+    A --> C[Run 2]
+    A --> D[Run 3]
+    A --> E[Run 4]
+    A --> F[Run 5]
+    B --> G[Count the runs that pass the check]
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    G --> H{Pass rate at least the threshold?}
+    H -->|yes| I[Scenario passes]
+    H -->|no| J[AgentBehaviorError with every run listed]
+```
 
 A run where the agent itself failed counts as not passing. Choose the threshold from the risk of the behavior: a safety check deserves 100%, a style preference less.
 
@@ -31,7 +46,9 @@ In Python, `assert_pass_rate` does the same with any predicate on an execution. 
 
 ## Run it
 
-
+```shell
+$ pytest examples/customer-support -k reliably
+```
 
 The example agent has no model, so every run is identical. The threshold matters once you plug in a real one.
 
@@ -39,10 +56,23 @@ The example agent has no model, so every run is identical. The threshold matters
 
 I removed the eligibility check from the agent. All five runs fail the second Then step.
 
+```text
+    pytest_agent_bdd.assertions.AgentBehaviorError: Expected at least 80% of the runs (4 of 5) to invoke the 'check_refund_eligibility' tool, but only 0 of 5 did (0%).
 
+    --- run 1/5: FAIL ---
+    status: completed
+    input: {"message": "Please refund order ORD-123"}
+    output: Order ORD-123 is eligible for a refund of 100 EUR. Please confirm that you want to proceed.
+    tool calls:
+      1. lookup_order({"order_id": "ORD-123", "service_up": true})
+    trace (first 3 of 3):
+      - {"event": "run_started", "t": 761123.088225541}
+      - {"event": "tool_call", "t": 761123.088261041, "tool": "lookup_order", "arguments": {"order_id": "ORD-123", "service_up": true}}
+      - {"event": "run_finished", "t": 761123.088263791, "status": "completed"}
+--- runs 2/5 to 5/5: FAIL, identical to run 1 (omitted here) ---
+```
 
 The report starts with the rate that was expected and the rate that was observed. Every run is listed with its own tool calls, so you can tell a flaky agent (some runs fail) from a broken one (all runs fail).
 
 ## Next steps
-
 - [Run offline in continuous integration](test-offline-ci-guide.md): replay recorded runs instead of calling the model on each pull request.

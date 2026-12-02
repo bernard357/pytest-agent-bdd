@@ -2,7 +2,23 @@
 
 __What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. An adapter connects your agent framework to those steps, and a judge scores an answer that a keyword cannot check. The page below describes how the plugin is built: read the [Gherkin workbook](gherkin-workbook.md) and [Getting started](getting-started-guide.md) first if these words are new.
 
-
+```mermaid
+flowchart TD
+    F["Gherkin feature files<br/>behavioral contract: WHAT must be true"]
+    S["pytest-bdd steps and fixtures<br/>pytest_agent_bdd.steps, pytest_agent_bdd.plugin"]
+    C["assertions, judges, validation<br/>HOW it is checked"]
+    A["AgentAdapter.run(input)<br/>the only framework boundary"]
+    E["AgentExecution<br/>output, tool_calls, trace, state, status, error"]
+    CA[CallableAdapter]
+    LG[LangGraphAdapter]
+    FW["OpenAI Agents, Strands, Pydantic AI, Pi adapters"]
+    TP["third-party adapters (entry points)"]
+    F --> S --> C --> A --> E
+    E --> CA
+    E --> LG
+    E --> FW
+    E --> TP
+```
 
 ## Module map
 
@@ -126,7 +142,6 @@ __Pi__
 - Pairing key: `toolCallId`
 
 ## Next steps
-
 - Async agents: `arun()` on the adapter protocol, or a sync wrapper?
 - Multi-turn conversations: a `Conversation` fixture, or repeated `When I ask` steps feeding
   state forward?

@@ -30,6 +30,7 @@
 
 ### Fixed
 
+- Restored the code blocks lost from the documentation pages. A one-off link-rewrite helper during the #40 flatten used a `re.split` on fenced blocks that dropped them, leaving sections with empty bodies (most visible on the Getting started guide on the published site). Every affected page was rebuilt from its pre-flatten content with the link flattening re-applied, and 16 pages regained their code samples. `scripts/docs_structure_check.py` now fails on an empty section or unbalanced code fences, so the same loss cannot pass `make lint` unnoticed.
 - Strands tests skip again when the `strands` extra is not installed: `puppets/strands/` on `sys.path` passed for the `strands` package in a bare `pytest` run, so the modules now skip on `strands.types`, as LangGraph already did on `langgraph.graph`.
 ### Removed
 

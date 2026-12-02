@@ -5,7 +5,9 @@ an underscore. ``reference.md`` is generated and excluded. The checker fails
 when a page is missing from ``.vitepress/sidebar.json``, when its H1 differs
 from its sidebar label, when a step heading of a guide/procedure uses a dash,
 when the last section of a reading page is not ``Next steps``, when a stub
-"Moved to" section is left in place of a redirect, or when its body exceeds
+"Moved to" section is left in place of a redirect, when a section is empty (a
+heading with no content before the next same-or-higher heading), when code
+fences are unbalanced (an odd number of ``` markers), or when its body exceeds
 its word budget.
 
 A page whose front matter sets ``layout: home`` is a landing page: it is exempt
@@ -79,6 +81,38 @@ def stub_sections(body: str) -> list[str]:
     return found
 
 
+def empty_sections(body: str) -> list[str]:
+    """Return the H2/H3 titles whose section has no content of its own.
+
+    A heading counts as empty when the next non-blank line is another heading of
+    the same or higher level, or the end of the page. A heading that introduces
+    deeper subsections (a parent) is not empty. Fenced code is masked so a
+    section made only of a code block reads as non-empty.
+    """
+    lines = FENCE.sub("``CODE``", body).splitlines()
+    found = []
+    for i, line in enumerate(lines):
+        match = re.match(r"^(#{2,3}) (.*)$", line)
+        if not match:
+            continue
+        level = len(match.group(1))
+        j = i + 1
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        if j >= len(lines):
+            found.append(match.group(2).strip())
+            continue
+        nxt = re.match(r"^(#+) ", lines[j])
+        if nxt and len(nxt.group(1)) <= level:
+            found.append(match.group(2).strip())
+    return found
+
+
+def unbalanced_fences(body: str) -> bool:
+    """Return True when the page has an odd number of fence markers."""
+    return len(re.findall(r"^```", body, re.MULTILINE)) % 2 != 0
+
+
 def sidebar_entries(root: Path) -> dict[str, str]:
     """Return the label of each page linked from the sidebar, by stem."""
     sidebar = json.loads((root / ".vitepress" / "sidebar.json").read_text(encoding="utf-8"))
@@ -125,6 +159,10 @@ def check(root: Path = DEFAULT_ROOT) -> list[str]:
                 problems.append(f"{name}: last section is '{h2s[-1]}', expected '{expected}'")
         for title in stub_sections(body):
             problems.append(f"{name}: stub section '{title}' belongs in redirects.json")
+        for title in empty_sections(body):
+            problems.append(f"{name}: empty section '{title}'")
+        if unbalanced_fences(body):
+            problems.append(f"{name}: unbalanced code fences (odd number of ``` markers)")
         budget = meta.get("budget")
         budget = (
             int(budget)

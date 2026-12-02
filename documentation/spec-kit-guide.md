@@ -22,7 +22,11 @@ The skills are [Agent Skills](https://agentskills.io/specification): `SKILL.md` 
 
 Copy the skill folders into a directory your agent discovers. OpenCode reads `.claude/skills` and `.agents/skills`; Claude Code reads `.claude/skills`; Copilot reads `.github/skills`:
 
-
+```shell
+$ mkdir -p .agents/skills
+$ cp -r <path-to>/pytest-agent-bdd/skills/gherkin-* \
+      <path-to>/pytest-agent-bdd/skills/spec-kit-from-backlog .agents/skills/
+```
 
 The same loop ships as a Spec Kit extension from `extension/`: from the root of a clone of
 this repository, `specify extension add --dev ./extension` (or `specify extension add gherkin
@@ -32,7 +36,17 @@ lists both install routes.
 
 ## The loop: import, draft, scaffold, run
 
-
+```mermaid
+flowchart LR
+    B[docs + GitHub issues] --> I[spec-kit-from-backlog]
+    I --> S[specs/NNN/spec.md]
+    I --> P[import-report.md]
+    S --> D[gherkin-from-spec-kit]
+    D --> F[features/*.feature]
+    F --> G[gherkin-scaffold-steps]
+    G --> R[missing-step report and stubs]
+    R --> T[pytest with pytest-agent-bdd]
+```
 
 1. If the intent already exists as prose, invoke `/spec-kit-from-backlog` first. Point it at an explicit list of documents and issues, accept or clarify the drafted specs, and keep the `import-report.md` as the audit of what was ingested and skipped. Otherwise write a spec from scratch with `/speckit.specify`.
 2. Run `/speckit.clarify` until the spec is settled, and commit the `specs/NNN-<short-name>/` folder.
@@ -46,11 +60,20 @@ The loop reopens on every clarify pass: redraft after the spec changes, and diff
 
 From an acceptance scenario of the template form:
 
-
+```markdown
+1. **Given** an authenticated administrator, **When** they suspend an account inactive for more than 90 days, **Then** the account status becomes "suspended" [FR-006]
+```
 
 the draft skill produces a scenario tagged for traceability, preferring the wording of steps that already exist in the project:
 
-
+```gherkin
+# Source: specs/002-account-admin/spec.md
+@FR-006
+Scenario: Suspend an inactive account
+  Given an authenticated administrator
+  When they suspend an account inactive for more than 90 days
+  Then the account status becomes "suspended"
+```
 
 A worked example, from a real spec to a passing suite, is in `fixtures/spec-kit/crm/`: a
 Spec Kit-shaped `spec.md` of the customer-support example agent, its expected drafts in
@@ -88,7 +111,6 @@ family is installed. The extension's command files are generated from the skills
 `scripts/build_extension.py`; edit the `SKILL.md`, never the `extension/` output.
 
 ## Next steps
-
 - The draft is a first version to review, not a generated test suite to trust blindly: the skill quotes the spec, never completes it.
 - `plan.md` and `tasks.md` are read for context only; behaviour comes from `spec.md` alone, the one artefact Spec Kit makes mandatory.
 - Success criteria (`SC-xxx`) describe product outcomes, not agent behaviour, and are not drafted.

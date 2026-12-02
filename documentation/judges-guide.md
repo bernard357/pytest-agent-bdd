@@ -6,24 +6,53 @@ __What you need to know.__ A scenario is a short test written in Gherkin, made o
 
 ## The contract
 
-
+```python
+class Judge(Protocol):
+    def evaluate(
+        self, *, input: str, actual: str, expected: str, context: dict | None = None
+    ) -> Judgment: ...
+```
 
 A `Judgment` carries `passed`, a `score`, a `reason`, an optional `confidence` and free-form `metadata`.
 
+```python
+from pytest_agent_bdd import Judgment
 
+
+class KeywordJudge:
+    version = "0.1"
+
+    def evaluate(self, *, input, actual, expected, context=None) -> Judgment:
+        keywords = set(expected.lower().split())
+        found = {word for word in keywords if word in actual.lower()}
+        score = len(found) / len(keywords) if keywords else 0.0
+        return Judgment(
+            passed=score == 1.0,
+            score=score,
+            reason=f"matched {len(found)}/{len(keywords)} key terms",
+        )
+```
 
 ## Register judges by name
 
 Override the `judges` fixture in `conftest.py`:
 
+```python
+import pytest
 
+
+@pytest.fixture
+def judges():
+    return {"keywords": KeywordJudge()}
+```
 
 ## Use a judge in a scenario
 
-
+```gherkin
+Then the response should pass evaluation by "keywords" against "Refunds accepted within 30 days"
+```
 
 ## Next steps
-
 Every judgment is checked against the judge contract before it is used:
 
 - The result is a `Judgment`.
