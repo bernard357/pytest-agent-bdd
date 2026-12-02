@@ -417,9 +417,7 @@ shared `AdapterContract` suite, described in
 
 - [Problem statement](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/problem-statement.md)
 - [Architecture and design decisions](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/architecture.md)
-- [Contributor recruitment plan](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/contributors.md)
 - [Related literature](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/literature.md)
-- [Origin: the design conversation](https://github.com/bernard357/pytest-agent-bdd/blob/main/documentation/conversation/)
 
 ## Contributing
 

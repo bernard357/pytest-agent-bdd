@@ -15,7 +15,6 @@ export default withMermaid(
     lang: 'en-US',
     cleanUrls: true,
     lastUpdated: true,
-    srcExclude: ['conversation/**', 'contributors.md'],
     // Pre-bundle Mermaid's CommonJS dependencies so the Vite dev server
     // resolves their ESM interop; without this the dev page can render blank.
     vite: {

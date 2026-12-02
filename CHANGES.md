@@ -101,10 +101,9 @@ First CalVer release: five framework adapters checked by a shared contract suite
 - Documentation brought in line with the code: absolute links in `README.md` (with
   `tests/test_readme_links.py` to keep them so), a single "Recording and replaying runs"
   sidebar entry, module map and decisions D17 to D19 in `documentation/architecture.md`, finished
-  releases no longer "Scaffolded" in the capability roadmap, and the layout in `AGENTS.md`.
+  releases no longer marked "Scaffolded", and the layout in `AGENTS.md`.
 - Version derived from `vYYMMDD` git tags with `hatch-vcs`; the changelog is now
-  `CHANGES.md` with a `## Pending` section; the capability roadmap listed milestones
-  instead of numbered releases.
+  `CHANGES.md` with a `## Pending` section; releases are listed by number rather than by milestone.
 - `--agent-record` takes an optional value: alone it means `new`, and `all` records everything that runs live again. The value `none` is dropped: leave the option out. `--agent-replay` with `--agent-record` is a usage error.
 - One cassette per parametrized test: the file name ends with the slug of the pytest parameter id, so the rows of a `Scenario Outline` no longer overwrite each other. Cassettes of tests without parameters keep their name.
 
@@ -119,18 +118,11 @@ First CalVer release: five framework adapters checked by a shared contract suite
   every framework extra to have an entry in `BUILTIN_INTEGRATIONS`. `AGENTS.md` now states the
   standard-library dataclass rule that the code follows.
 
-### Metrics
-
-- test coverage: 69% (368 tests)
-- python: 5331 lines (86 files)
-- markdown: 2299 lines (34 files)
-
 ## v0.1.0.dev1
 
 First release on PyPI.
 
-- Project created from the design conversation of 26 November 2026
-  (documentation/conversation/2026-11-26-gherkin-evaluation-contracts.md).
+- Project created from the design conversation of 26 November 2026.
 - Normalized `AgentExecution` / `ToolCall` model and `AgentAdapter` protocol.
 - `CallableAdapter` and `ToolRecorder` for custom Python agents.
 - pytest plugin: core fixtures, `agent_integration` and `judge_datasets_dir` ini options,
