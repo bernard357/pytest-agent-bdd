@@ -1,4 +1,4 @@
-# Renders documentation/assets/demo.gif. Run from the repository root: vhs documentation/demo.tape
+# Renders documentation/assets/demo.gif. Run from the repository root: vhs fixtures/tapes/demo.tape
 # Needs: brew install vhs, and a virtual environment in .venv with the package installed.
 Output documentation/assets/demo.gif
 

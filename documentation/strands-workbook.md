@@ -36,11 +36,11 @@ def agent_under_test():
 
 The tools below come from the adapter's own tests, which run offline with a scripted stub model.
 
-<<< @/../tests/test_strands.py#tools{{python}}
+<<< @/../tests/test_strands.py#tools{python}
 
 No `.feature` file of the repository covers this framework: its adapter is tested with plain pytest. The scenario below is copied from the [LangGraph example](langgraph-workbook.md); it is checked, but it is not imported from a tested file.
 
-<<< @/../examples/langgraph/features/langgraph_agent.feature{{gherkin}}
+<<< @/../examples/langgraph/features/langgraph_agent.feature{gherkin}
 
 ## Try it
 

@@ -36,15 +36,15 @@ def agent_under_test():
 
 The example below runs offline with a fake chat model, so no API key is needed.
 
-<<< @/../examples/langgraph/conftest.py{{python}}
+<<< @/../examples/langgraph/conftest.py{python}
 
-<<< @/../examples/langgraph/test_langgraph_agent.py{{python}}
+<<< @/../examples/langgraph/test_langgraph_agent.py{python}
 
 The graph is chosen by a Given step, so each scenario can run its own graph.
 
 ## The scenario
 
-<<< @/../examples/langgraph/features/langgraph_agent.feature{{gherkin}}
+<<< @/../examples/langgraph/features/langgraph_agent.feature{gherkin}
 
 ## Try it
 
