@@ -20,7 +20,7 @@ Feature: Customer support agent handles refunds
     And the "check_refund_eligibility" tool should be invoked before the "process_refund" tool
 ```
 
-![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://raw.githubusercontent.com/bernard357/pytest-agent-bdd/main/documentation/assets/demo.gif)
+![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://bernard357.github.io/pytest-agent-bdd/demo.gif)
 
 > Status: pre-alpha. The API is being designed in the open.
 

@@ -1,6 +1,6 @@
-# Renders documentation/assets/demo.gif. Run from the repository root: vhs fixtures/tapes/demo.tape
+# Renders documentation/public/demo.gif. Run from the repository root: vhs fixtures/tapes/demo.tape
 # Needs: brew install vhs, and a virtual environment in .venv with the package installed.
-Output documentation/assets/demo.gif
+Output documentation/public/demo.gif
 
 Set Shell "zsh"
 Set FontSize 20
