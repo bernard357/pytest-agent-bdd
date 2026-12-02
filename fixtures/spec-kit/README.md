@@ -1,17 +1,23 @@
 # Spec Kit fixtures
 
-Test data for the Gherkin extraction skills (`skills/gherkin-from-spec-kit` and
-`skills/gherkin-scaffold-steps`), kept so the mapping can be replayed and iterated over
-time.
+Test data for the source→spec→feature skills (`skills/spec-kit-from-backlog`,
+`skills/gherkin-from-spec-kit` and `skills/gherkin-scaffold-steps`), kept so the mapping can
+be replayed and iterated over time.
 
 | Folder | Content |
 | --- | --- |
+| `backlog/` | Two GitHub issue bodies and one documentation page, with the spec and `import-report.md` the importer must draft from them; replayed by `tests/test_spec_kit_from_backlog.py` |
 | `crm/spec.md` | A spec written in authentic Spec Kit shape: 3 prioritized user stories, 8 `FR-xxx` requirements, numbered Given/When/Then acceptance scenarios, edge cases, one `[NEEDS CLARIFICATION]` marker |
 | `crm/expected/` | The drafted feature files — one per user story — with the `# Source:` header, `@FR-xxx` tags and the untouched `# TODO` |
 | `crm/demo/` | A runnable micro-project: binds `expected/` to the customer-support example agent and runs it offline |
 | `reference/spec-template.md` | The verbatim upstream Spec Kit spec template, copied from `github/spec-kit` (main branch, Dec-2026) |
 
 ## Replaying the draft
+
+The importer contract is pinned by `tests/test_spec_kit_from_backlog.py`: it checks the
+drafted spec in `backlog/expected/` against the anchors recorded in the extraction skill's
+reference, and checks that the import report accounts for every source. Run it with
+`make test`.
 
 The demo mirrors the issue's demonstration: drafted scenarios, the real example agent, no
 API key. Run it from the repository root:

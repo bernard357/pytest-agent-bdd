@@ -1,6 +1,6 @@
-# From a Spec Kit spec to executable scenarios
+# From intent to executable scenarios
 
-Spec Kit writes the intent of a feature into `specs/NNN-<short-name>/spec.md`: prioritized user stories, numbered acceptance scenarios, `FR-xxx` requirements. pytest-agent-bdd runs the behaviour of an agent against Gherkin scenarios. The two compose: the skills in `skills/` turn the first into the second, so a spec you already wrote becomes an acceptance suite that breaks the build.
+A brownfield project already carries its intent in documentation pages and GitHub issues. The skills in `skills/` bridge that prose to an executable suite: `spec-kit-from-backlog` drafts a Spec Kit spec from the backlog, `gherkin-from-spec-kit` turns an accepted spec into feature files, and pytest-agent-bdd runs the behaviour of an agent against those scenarios. Spec Kit writes intent into `specs/NNN-<short-name>/spec.md`: prioritized user stories, numbered acceptance scenarios, `FR-xxx` requirements — its gates check documents, not behaviour.
 
 __What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. Spec Kit is GitHub's toolkit for specification-driven development: its commands produce Markdown artefacts (`spec.md`, `plan.md`, `tasks.md`) but no executable tests — its gates check documents. See the [Gherkin workbook](../gherkin-workbook.md) for the format and [Getting started](../getting-started.md) for a first test.
 
@@ -8,11 +8,12 @@ __What you need to know.__ A scenario is a short test written in Gherkin, made o
 
 | Skill | Kind | What it does |
 | --- | --- | --- |
-| `gherkin-workflows` | router | Entry point for any feature-file work the agent does; routes to the companions below |
+| `gherkin-workflows` | router | Entry point for feature-file and source→spec work the agent does; routes to the companions below |
+| `spec-kit-from-backlog` | companion | Sweeps documentation pages and GitHub issues, drafts one `specs/NNN-<short-name>/spec.md` per inferred feature and an `import-report.md` |
 | `gherkin-from-spec-kit` | companion | Reads `spec.md` and drafts one `.feature` file per user story into `features/`, tagged with `@FR-xxx` |
 | `gherkin-scaffold-steps` | companion | Matches drafted steps against step definitions, reports the missing ones and scaffolds pytest-bdd stubs |
 
-The skills are [Agent Skills](https://agentskills.io/specification): `SKILL.md` files an agent reads when invoked. The companions are written to be invoked by a person (`/gherkin-from-spec-kit`), because a human gate is the point of the extraction — the same doctrine Spec Kit applies to its own checklists.
+The skills are [Agent Skills](https://agentskills.io/specification): `SKILL.md` files an agent reads when invoked. The companions are written to be invoked by a person (`/spec-kit-from-backlog`, `/gherkin-from-spec-kit`), because a human gate is the point of the extraction — the same doctrine Spec Kit applies to its own checklists. The importer drafts specs for review: it never runs `plan` or `tasks`, never touches code, and quotes sources instead of inventing requirements.
 
 ## Install the skills into a Spec Kit project
 
@@ -20,7 +21,8 @@ Copy the skill folders into a directory your agent discovers. OpenCode reads `.c
 
 ```shell
 $ mkdir -p .agents/skills
-$ cp -r <path-to>/pytest-agent-bdd/skills/gherkin-* .agents/skills/
+$ cp -r <path-to>/pytest-agent-bdd/skills/gherkin-* \
+      <path-to>/pytest-agent-bdd/skills/spec-kit-from-backlog .agents/skills/
 ```
 
 The same loop ships as a Spec Kit extension from `extension/`: from the root of a clone of
@@ -29,21 +31,25 @@ this repository, `specify extension add --dev ./extension` (or `specify extensio
 `speckit.gherkin.scaffold`, rendered into each integration's native form. The folder README
 lists both install routes.
 
-## The loop: draft, scaffold, run
+## The loop: import, draft, scaffold, run
 
 ```mermaid
 flowchart LR
-    S[specs/NNN/spec.md] --> D[gherkin-from-spec-kit]
+    B[docs + GitHub issues] --> I[spec-kit-from-backlog]
+    I --> S[specs/NNN/spec.md]
+    I --> P[import-report.md]
+    S --> D[gherkin-from-spec-kit]
     D --> F[features/*.feature]
     F --> G[gherkin-scaffold-steps]
     G --> R[missing-step report and stubs]
     R --> T[pytest with pytest-agent-bdd]
 ```
 
-1. Run `/speckit.specify` (and `/speckit.clarify` until the spec is settled), and commit the `specs/NNN-<short-name>/` folder.
-2. Invoke `gherkin-from-spec-kit`: it drafts one feature file per user story, with a `# Source:` header and `@FR-xxx` tags. Ambiguous areas — those carrying `[NEEDS CLARIFICATION]` — come back as `# TODO` comments, never as invented steps.
-3. Invoke `gherkin-scaffold-steps`: it reports steps with no definition and scaffolds failing stubs, so nothing passes silently.
-4. Fill the stubs with the built-in steps' assertions (`assert_tool_called`, ordering, budgets), bind the world, and run `pytest`.
+1. If the intent already exists as prose, invoke `/spec-kit-from-backlog` first. Point it at an explicit list of documents and issues, accept or clarify the drafted specs, and keep the `import-report.md` as the audit of what was ingested and skipped. Otherwise write a spec from scratch with `/speckit.specify`.
+2. Run `/speckit.clarify` until the spec is settled, and commit the `specs/NNN-<short-name>/` folder.
+3. Invoke `gherkin-from-spec-kit`: it drafts one feature file per user story, with a `# Source:` header and `@FR-xxx` tags. Ambiguous areas — those carrying `[NEEDS CLARIFICATION]` — come back as `# TODO` comments, never as invented steps.
+4. Invoke `gherkin-scaffold-steps`: it reports steps with no definition and scaffolds failing stubs, so nothing passes silently.
+5. Fill the stubs with the built-in steps' assertions (`assert_tool_called`, ordering, budgets), bind the world, and run `pytest`.
 
 The loop reopens on every clarify pass: redraft after the spec changes, and diff — the drafted files are yours to curate.
 
@@ -71,6 +77,16 @@ Spec Kit-shaped `spec.md` of the customer-support example agent, its expected dr
 `expected/`, and a runnable offline binding in `demo/`
 (`pytest fixtures/spec-kit/crm/demo -q`). The verbatim upstream template lives in
 `fixtures/spec-kit/reference/`, so the mapping can be re-checked against Spec Kit releases.
+`fixtures/spec-kit/backlog/` is the upstream half: two issues and a documentation page
+with the spec and import report the importer must draft from them.
+
+The importer drafts one spec per inferred feature, not per source: several issues that
+describe one feature merge into one spec naming every origin. It writes `FR-xxx` ids
+in the `### Functional Requirements` list and on the scenarios they cover, and it
+leaves `[NEEDS CLARIFICATION]` markers wherever a source is vague. Its
+`specs/import-report.md` lists every source ingested and every source skipped with the
+reason, so a reviewer can audit the sweep. The drafted spec uses the same anchors as a
+spec written by `/speckit.specify`, so `gherkin-from-spec-kit` needs no change.
 
 ## Traceability and markers
 
@@ -85,8 +101,10 @@ Spec Kit-shaped `spec.md` of the customer-support example agent, its expected dr
 The Spec Kit extension in `extension/` packages **only** the two companions, as commands
 `speckit.gherkin.draft` and `speckit.gherkin.scaffold`. The selection rule: a skill belongs
 in the extension only if its input is a Spec Kit artefact or the immediate output of a skill
-that reads one. The `gherkin-workflows` router stays on this side — it only makes sense where
-the whole family is installed. Its command files are generated from the skills by
+that reads one. `spec-kit-from-backlog` stays on this side: its input is prose and GitHub
+issues, not a Spec Kit artefact, and its output is consumed by the existing `draft` command.
+The `gherkin-workflows` router stays on this side too — it only makes sense where the whole
+family is installed. The extension's command files are generated from the skills by
 `scripts/build_extension.py`; edit the `SKILL.md`, never the `extension/` output.
 
 ## Limits

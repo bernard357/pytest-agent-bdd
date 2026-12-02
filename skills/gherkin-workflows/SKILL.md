@@ -1,10 +1,12 @@
 ---
 name: gherkin-workflows
-description: Entry point for all Gherkin work on feature files — drafting scenarios from a
+description: Entry point for all Gherkin work on feature files and for drafting Spec Kit
+  specs from existing prose — importing a backlog into specs, drafting scenarios from a
   specification, binding steps, scaffolding step definitions, reviewing scenarios. Use
   whenever a task touches .feature files or turns prose intent into executable scenarios.
-  Triggers: gherkin, feature file, scenario, draft scenarios, spec to feature, acceptance
-  criteria, step definitions, scaffold steps.
+  Triggers: gherkin, feature file, scenario, draft scenarios, spec to feature, importer,
+  backlog to spec, docs and issues to spec, acceptance criteria, step definitions,
+  scaffold steps.
 ---
 
 # Gherkin workflows
@@ -17,12 +19,15 @@ specification notations are out of scope.
 
 | Task at hand | Companion | Invocation |
 | --- | --- | --- |
+| Draft `specs/NNN-<short-name>/spec.md` from documentation and GitHub issues | `spec-kit-from-backlog` | user-invoked — the drafted specs are for review |
 | Draft `.feature` files from a Spec Kit `spec.md` | `gherkin-from-spec-kit` | user-invoked — a human gate is the point |
 | Match drafted steps against definitions, report and stub the missing ones | `gherkin-scaffold-steps` | user-invoked |
 
 ## Reserved for future companions
 
-Not implemented yet — if the task matches, say so instead of improvising:
+Not implemented yet — if the task matches, say so instead of improvising. Source→spec
+import is no longer on this list: it is implemented by the `spec-kit-from-backlog` companion
+above, and its output feeds `gherkin-from-spec-kit`.
 
 - Scenario review: ambiguity, duplication and testability of drafted scenarios
 - Step coverage: which requirements no scenario tags, which steps no scenario uses
