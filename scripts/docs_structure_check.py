@@ -8,6 +8,10 @@ when the last section of a reading page is not ``Next steps``, when a stub
 "Moved to" section is left in place of a redirect, or when its body exceeds
 its word budget.
 
+A page whose front matter sets ``layout: home`` is a landing page: it is exempt
+from the H1 and closing-section rules, because its title and call to action come
+from the ``hero`` block instead of Markdown headings.
+
 Budgets: 600 words for ``index.md``, 1,200 for ``*-tutorial.md`` and 2,500 for
 other pages, unless the front matter sets ``budget:``. Words are counted on the
 body, with fenced code left out. Genres are read from the name: ``-workbook``
@@ -102,18 +106,20 @@ def check(root: Path = DEFAULT_ROOT) -> list[str]:
         if label is None and stem != "index":  # Home is linked as "/" in the sidebar.
             problems.append(f"{name}: missing from .vitepress/sidebar.json")
         h1s = headings(body, 1)
-        if not h1s:
-            problems.append(f"{name}: no H1")
-        elif label is not None and h1s[0] != label and meta.get("sidebar_label") != label:
-            problems.append(f"{name}: H1 '{h1s[0]}' differs from sidebar label '{label}'")
         h2s = headings(body, 2)
+        home = meta.get("layout") == "home"  # Landing page: title from front matter.
+        if not home:
+            if not h1s:
+                problems.append(f"{name}: no H1")
+            elif label is not None and h1s[0] != label and meta.get("sidebar_label") != label:
+                problems.append(f"{name}: H1 '{h1s[0]}' differs from sidebar label '{label}'")
         if stem.endswith(STEP_GENRES):
             for text in h2s:
                 if DASHED_STEP.match(text):
                     problems.append(
                         f"{name}: step heading '{text}' should read 'Step N: <verb> <object>'"
                     )
-        if stem.endswith((*READING_GENRES, "-reference")) and h2s:
+        if not home and stem.endswith((*READING_GENRES, "-reference")) and h2s:
             expected = "See also" if stem.endswith("-reference") else "Next steps"
             if h2s[-1] != expected:
                 problems.append(f"{name}: last section is '{h2s[-1]}', expected '{expected}'")
