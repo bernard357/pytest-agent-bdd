@@ -3,14 +3,14 @@
 Output documentation/assets/demo.gif
 
 Set Shell "zsh"
-Set FontSize 14
+Set FontSize 20
 Set Width 1200
-Set Height 800
-Set Padding 20
+Set Height 560
+Set Padding 30
 Set TypingSpeed 40ms
 
 Hide
-Type "setopt interactive_comments && export PATH=$PWD/.venv/bin:$PATH && cd examples/customer-support && clear"
+Type "setopt interactive_comments && export PATH=$PWD/.venv/bin:$PATH && PROMPT='> ' && cd examples/customer-support && clear"
 Enter
 Show
 
