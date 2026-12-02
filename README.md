@@ -2,12 +2,17 @@
 
 **Test your AI agents like you test your software.**
 
+[![Python](https://img.shields.io/pypi/pyversions/pytest-agent-bdd)](https://pypi.org/project/pytest-agent-bdd/)
+[![PyPI](https://img.shields.io/pypi/v/pytest-agent-bdd)](https://pypi.org/project/pytest-agent-bdd/)
+[![Tests](https://github.com/bernard357/pytest-agent-bdd/actions/workflows/continuous-integration.yml/badge.svg)](https://github.com/bernard357/pytest-agent-bdd/actions/workflows/continuous-integration.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/bernard357/pytest-agent-bdd/blob/main/LICENSE)
+
+🌐 __[Browse the documentation site](https://bernard357.github.io/pytest-agent-bdd/)__ — a searchable guide to every use case, harness, and deployment.
+
 Write behavioral acceptance tests for AI agents using Gherkin and pytest. Test outputs, tool
 calls, execution traces and custom evaluation criteria — and validate the judges you rely on.
 
-[Documentation site](https://bernard357.github.io/pytest-agent-bdd/) ·
-[PyPI](https://pypi.org/project/pytest-agent-bdd/) ·
-[GitHub](https://github.com/bernard357/pytest-agent-bdd)
+An example agentic feature file:
 
 ```gherkin
 Feature: Customer support agent handles refunds
@@ -20,11 +25,13 @@ Feature: Customer support agent handles refunds
     And the "check_refund_eligibility" tool should be invoked before the "process_refund" tool
 ```
 
+And related non-regression test of the behavior:
+
 ![A scenario passes, the agent changes, the same scenario fails with diagnostics](https://bernard357.github.io/pytest-agent-bdd/demo.gif)
 
 > Status: pre-alpha. The API is being designed in the open.
 
-## The problem
+## Towards industrial test of agent's behavior
 
 Testing agentic AI systems is fundamentally different from testing conventional software.
 
