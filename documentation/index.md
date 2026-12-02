@@ -58,6 +58,11 @@ def agent():
     return CallableAdapter(my_agent)  # any agent(input, tools)
 ```
 
+```shell [Run]
+$ pytest -k authorized
+1 passed in 0.01s
+```
+
 :::
 
 When an assertion fails, the error shows the expectation, the agent output, the tool calls in order and a trace excerpt. There is no need to inspect Python objects.
