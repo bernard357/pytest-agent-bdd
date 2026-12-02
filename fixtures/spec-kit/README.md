@@ -1,0 +1,41 @@
+# Spec Kit fixtures
+
+Test data for the Gherkin extraction skills (`skills/gherkin-from-spec-kit` and
+`skills/gherkin-scaffold-steps`), kept so the mapping can be replayed and iterated over
+time.
+
+| Folder | Content |
+| --- | --- |
+| `crm/spec.md` | A spec written in authentic Spec Kit shape: 3 prioritized user stories, 8 `FR-xxx` requirements, numbered Given/When/Then acceptance scenarios, edge cases, one `[NEEDS CLARIFICATION]` marker |
+| `crm/expected/` | The drafted feature files — one per user story — with the `# Source:` header, `@FR-xxx` tags and the untouched `# TODO` |
+| `crm/demo/` | A runnable micro-project: binds `expected/` to the customer-support example agent and runs it offline |
+| `reference/spec-template.md` | The verbatim upstream Spec Kit spec template, copied from `github/spec-kit` (main branch, Dec-2026) |
+
+## Replaying the draft
+
+The demo mirrors the issue's demonstration: drafted scenarios, the real example agent, no
+API key. Run it from the repository root:
+
+```shell
+$ pytest fixtures/spec-kit/crm/demo -q
+```
+
+Seven scenarios pass; `pytest -m "FR-004" fixtures/spec-kit/crm/demo` selects exactly one,
+which shows the tag-based traceability working end to end.
+
+## Updating the reference
+
+The upstream template churns with Spec Kit releases. To refresh the reference and check
+the skill's anchors for drift:
+
+```shell
+$ curl -s -o fixtures/spec-kit/reference/spec-template.md \
+    https://raw.githubusercontent.com/github/spec-kit/main/templates/spec-template.md
+$ git diff fixtures/spec-kit/reference/
+```
+
+If the diff moves the anchors recorded in
+`skills/gherkin-from-spec-kit/references/spec-kit-template.md`, update that reference and,
+when shapes changed, the skill. Note: the `lean` preset replaces the five core commands
+only, never `spec-template.md`, so free-form specs come from lean's looser prompt, not
+from a different template.

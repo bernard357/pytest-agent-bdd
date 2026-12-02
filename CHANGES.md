@@ -4,6 +4,7 @@
 
 ### Added
 
+- Gherkin extraction skills in `skills/`, positioning the project downstream of GitHub Spec Kit: the `gherkin-workflows` router, `gherkin-from-spec-kit` drafting one feature file per user story from a `spec.md` (a `# Source:` header, `@FR-xxx` tags, `[NEEDS CLARIFICATION]` areas left as `# TODO` comments, never guessed), and `gherkin-scaffold-steps` reporting unbound steps, scaffolding failing stubs and registering the tags under `--strict-markers`. The mapping is recorded in `skills/gherkin-from-spec-kit/references/spec-kit-template.md`, pinned by `fixtures/spec-kit/crm/` and `tests/test_gherkin_from_spec_kit.py`, and guided by `documentation/guides/spec-kit.md` (#35).
 - A Strands puppet in `puppets/strands/`, on the same contract as the other puppets: a custom `strands.models.Model` that follows the skill without credentials, five `@tool` functions, a fresh `strands.Agent` per run, and a `BedrockModel` (`qwen.qwen3-32b-v1:0`, without streaming) for the live mode. Its recordings in `puppets/strands/test/cassettes/` are replayed in CI, `make test-puppets` and `make record-puppets` run it, and the puppet workbook compares its verdicts with the other puppets.
 
 - A [Gherkin workbook](documentation/gherkin-workbook.md): a Gherkin 101, and a curated reference of pytest-bdd and of what pytest-agent-bdd adds, with a diagram of the scenario lifecycle.
@@ -93,9 +94,9 @@ First CalVer release: five framework adapters checked by a shared contract suite
 - Documentation brought in line with the code: absolute links in `README.md` (with
   `tests/test_readme_links.py` to keep them so), a single "Recording and replaying runs"
   sidebar entry, module map and decisions D17 to D19 in `documentation/architecture.md`, finished
-  releases no longer "Scaffolded" in `documentation/roadmap.md`, and the layout in `AGENTS.md`.
+  releases no longer "Scaffolded" in the capability roadmap, and the layout in `AGENTS.md`.
 - Version derived from `vYYMMDD` git tags with `hatch-vcs`; the changelog is now
-  `CHANGES.md` with a `## Pending` section; the roadmap lists capability milestones
+  `CHANGES.md` with a `## Pending` section; the capability roadmap listed milestones
   instead of numbered releases.
 - `--agent-record` takes an optional value: alone it means `new`, and `all` records everything that runs live again. The value `none` is dropped: leave the option out. `--agent-replay` with `--agent-record` is a usage error.
 - One cassette per parametrized test: the file name ends with the slug of the pytest parameter id, so the rows of a `Scenario Outline` no longer overwrite each other. Cassettes of tests without parameters keep their name.

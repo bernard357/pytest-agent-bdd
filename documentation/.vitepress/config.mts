@@ -53,6 +53,7 @@ export default withMermaid(
             { text: 'Writing a judge', link: '/guides/judges' },
             { text: 'Validating a judge', link: '/guides/judge-validation' },
             { text: 'Recording and replaying runs', link: '/guides/record-replay' },
+            { text: 'From a Spec Kit spec', link: '/guides/spec-kit' },
             { text: 'The puppet agent', link: '/puppet-workbook' },
           ],
         },
@@ -81,7 +82,6 @@ export default withMermaid(
           items: [
             { text: 'Problem statement', link: '/problem-statement' },
             { text: 'Architecture', link: '/architecture' },
-            { text: 'Roadmap', link: '/roadmap' },
             { text: 'Literature', link: '/literature' },
           ],
         },

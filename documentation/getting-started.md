@@ -232,3 +232,9 @@ Run subsets with markers:
 $ pytest -m agent_bdd
 $ pytest -m judge_validation
 ```
+
+### From a Spec Kit specification
+
+Already writing specifications with GitHub Spec Kit? The guide
+[From a Spec Kit spec to executable scenarios](guides/spec-kit.md) turns `spec.md`
+acceptance scenarios into drafted feature files, tagged `@FR-xxx` for traceability.
