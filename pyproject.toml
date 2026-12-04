@@ -39,7 +39,7 @@ openai-agents = ["openai-agents>=0.1"]
 strands = ["strands-agents>=1.0"]
 pydantic-ai = ["pydantic-ai-slim>=2.0"]
 docs = ["griffe>=1.0"]
-dev = ["ruff>=0.6", "mypy>=1.10", "hatch>=1.12", "hatch-vcs>=0.4", "twine>=5.0"]
+dev = ["ruff>=0.6", "mypy>=1.10", "hatch>=1.12", "hatch-vcs>=0.4", "twine>=5.0", "pyyaml>=6.0"]
 
 [project.entry-points.pytest11]
 agent_bdd = "pytest_agent_bdd.plugin"

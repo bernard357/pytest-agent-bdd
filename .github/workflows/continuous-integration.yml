@@ -20,6 +20,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: ruff check . && ruff format --check .
+      - name: Check the skills front matter
+        run: python scripts/skills_frontmatter_check.py
       - run: pytest
       - name: No wip mark left behind
         run: |

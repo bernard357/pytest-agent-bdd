@@ -11,7 +11,7 @@ Drive common tasks through `make`; do not call the underlying tools directly. Ru
 | Target | Action |
 | --- | --- |
 | `make setup` | Create `.venv` with `uv` and install the package with the `dev` and `docs` extras |
-| `make lint` | Ruff check and Ruff format check on the whole repository, as CI does |
+| `make lint` | Ruff check and Ruff format check, the documentation structure and the skills front matter, as CI does |
 | `make format` | Format Python code with Ruff |
 | `make test` | Run the pytest suite |
 | `make test-wip` | Run only the tests marked `wip` (the TDD loop) |
@@ -58,7 +58,7 @@ pytest-agent-bdd/
 ├── extension/              # Spec Kit extension package, generated from skills/ by scripts/build_extension.py
 ├── .specify/               # Spec Kit process layer: constitution, templates, scripts, extension registry (CLI-managed)
 ├── .opencode/commands/     # /speckit.* commands rendered for OpenCode, core plus the gherkin extension (CLI-managed)
-├── scripts/                # generate_reference.py (API reference from docstrings)
+├── scripts/                # repository helpers: reference generator, docs and skills checkers, extension builder
 ├── Makefile                # the single toolbox
 ├── pyproject.toml          # metadata, deps, entry points (hatchling and hatch-vcs, tag-driven)
 └── CHANGES.md              # pending and released changes, one section per tag
@@ -81,6 +81,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 - **Test data lives in `fixtures/`** — data that is recorded, replayed, shared by several tests or longer than a few lines goes to `fixtures/<topic>/`; templated or short data stays inline, and example data stays in its example. See `fixtures/README.md`.
 - **Framework integrations are lazy extras** — core imports no agent framework; integrations load via `pytest_agent_bdd.integrations.load_adapter()`.
 - **Judges must be validated** — a judge that returns well-formed judgments is not necessarily reliable; validate against human-labelled JSONL before trusting verdicts.
+- **Skill front matter is folded** — write `description: >` and indent the text; a plain scalar whose indented continuation carries `: ` (as in `Triggers: gherkin`) does not parse, and loaders then drop the skill without saying so. `make lint-skills` enforces it, with `name` equal to the folder and a description of at most 1024 characters.
 
 ## Git workflow
 

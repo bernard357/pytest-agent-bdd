@@ -30,6 +30,8 @@
 
 ### Fixed
 
+- The four skills under `skills/` load again. Each `description` was a plain multi-line YAML scalar whose indented continuation carried `Triggers: ` — a colon and a space, which reads as a nested mapping, so the front matter did not parse and the Gherkin and Spec Kit skills were invisible to the agent that routes on them (a loader reports `Nested mappings are not allowed in compact mappings`, PyYAML reports the offending colon). Every description is now a folded block scalar (`description: >`), text unchanged. `scripts/skills_frontmatter_check.py`, reached from `make lint` and CI, parses the front matter of every skill and fails on an unparsable block, a `name` that differs from the folder, or a missing, non-string, empty or over-long description; `pyyaml` joins the `dev` extra and `tests/test_skills_frontmatter_check.py` pins the checker, including the regression (#43).
+
 - Restored the code blocks lost from the documentation pages. A one-off link-rewrite helper during the #40 flatten used a `re.split` on fenced blocks that dropped them, leaving sections with empty bodies (most visible on the Getting started guide on the published site). Every affected page was rebuilt from its pre-flatten content with the link flattening re-applied, and 16 pages regained their code samples. `scripts/docs_structure_check.py` now fails on an empty section or unbalanced code fences, so the same loss cannot pass `make lint` unnoticed.
 - Strands tests skip again when the `strands` extra is not installed: `puppets/strands/` on `sys.path` passed for the `strands` package in a bare `pytest` run, so the modules now skip on `strands.types`, as LangGraph already did on `langgraph.graph`.
 ### Removed

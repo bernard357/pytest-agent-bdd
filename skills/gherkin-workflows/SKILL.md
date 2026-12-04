@@ -1,6 +1,7 @@
 ---
 name: gherkin-workflows
-description: Entry point for all Gherkin work on feature files and for drafting Spec Kit
+description: >
+  Entry point for all Gherkin work on feature files and for drafting Spec Kit
   specs from existing prose — importing a backlog into specs, drafting scenarios from a
   specification, binding steps, scaffolding step definitions, reviewing scenarios. Use
   whenever a task touches .feature files or turns prose intent into executable scenarios.

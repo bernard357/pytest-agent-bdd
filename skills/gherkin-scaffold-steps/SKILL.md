@@ -1,6 +1,7 @@
 ---
 name: gherkin-scaffold-steps
-description: Bind drafted Gherkin scenarios to pytest-bdd step definitions — match every step
+description: >
+  Bind drafted Gherkin scenarios to pytest-bdd step definitions — match every step
   against existing definitions, report the undefined ones, scaffold failing stubs, and
   register @FR-xxx tags when the project runs --strict-markers. Use after gherkin-from-spec-kit,
   or on any feature file whose steps may not be bound yet. Triggers: scaffold steps, missing

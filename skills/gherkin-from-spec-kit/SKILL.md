@@ -1,6 +1,7 @@
 ---
 name: gherkin-from-spec-kit
-description: Draft Gherkin feature files from a GitHub Spec Kit specification (spec.md with
+description: >
+  Draft Gherkin feature files from a GitHub Spec Kit specification (spec.md with
   prioritized user stories, numbered Given/When/Then acceptance scenarios, FR-xxx requirements
   and [NEEDS CLARIFICATION] markers). Use when asked to turn a Spec Kit spec into executable
   scenarios, redraft after /speckit.clarify, or extract acceptance tests from specs/NNN-*/.

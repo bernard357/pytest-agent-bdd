@@ -1,6 +1,7 @@
 ---
 name: spec-kit-from-backlog
-description: Draft Spec Kit specs from existing documentation pages and GitHub issues. Use
+description: >
+  Draft Spec Kit specs from existing documentation pages and GitHub issues. Use
   when a brownfield repository already carries its intent in prose and someone wants one
   specs/NNN-<short-name>/spec.md per inferred feature, with an import report of what was
   ingested and skipped. Triggers: backlog to spec, docs and issues to spec, importer,
