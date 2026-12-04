@@ -4,6 +4,7 @@ help:
 	@echo "$$ make lint      - Run Ruff lint, format, documentation and skills front matter checks, as CI does"
 	@echo "$$ make format    - Format Python code with Ruff"
 	@echo "$$ make test      - Run the pytest suite"
+	@echo "$$ make coverage  - Run the pytest suite and report the coverage of src/"
 	@echo "$$ make test-wip  - Run only the tests marked wip"
 	@echo "$$ make test-puppets   - Run the puppets scripted, then replayed from their cassettes"
 	@echo "$$ make record-puppets - Run the puppets on Amazon Bedrock and record their cassettes"
@@ -18,7 +19,7 @@ help:
 
 # combine lines of each target
 .ONESHELL:
-.PHONY: help setup lint lint-documentation lint-skills format test test-wip test-puppets record-puppets build version \
+.PHONY: help setup lint lint-documentation lint-skills format test coverage test-wip test-puppets record-puppets build version \
 	build-documentation serve-documentation generate-reference clean rebase push
 
 setup:
@@ -46,6 +47,10 @@ format:
 
 test:
 	.venv/bin/pytest
+
+coverage:
+	.venv/bin/pytest --cov=src/pytest_agent_bdd --cov-report=term
+
 test-wip:
 	.venv/bin/pytest -m wip; status=$$?; \
 	if [ $$status -eq 5 ]; then echo "No test is marked wip"; exit 0; fi; exit $$status

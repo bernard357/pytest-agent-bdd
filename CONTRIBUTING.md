@@ -8,6 +8,7 @@ realistic examples, and feedback from people testing real agents.
 ```bash
 make setup      # creates .venv with uv and installs the dev and docs extras
 make test       # unit tests + the customer-support example
+make coverage   # the same suite, with a coverage report of src/
 make test-wip   # only the tests marked wip
 make lint       # ruff check and ruff format --check
 make format     # apply ruff formatting

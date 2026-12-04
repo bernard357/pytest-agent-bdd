@@ -2,10 +2,17 @@
 
 ## Pending
 
-### Changed
+### Added
 
-- The documentation header serves its external links as icons: the `PyPI` and `GitHub` text entries of the VitePress nav are removed in favour of `socialLinks` for `pypi` and `github`, each `ariaLabel` shown on hover and keyboard focus as a small tooltip under the icon, and the PyPI glyph inlined at build from VitePress' bundled simple-icons (#42).
-- Documentation refactor for the release of the VitePress site (#40): the pages of `guides/` and `use-cases/` move up one level with a consistent taxonomy (`*-workbook.md` for Q&A and framework introductions, `*-guide.md` for user guides, `test-*-guide.md` for use cases, `pytest-agent-bdd-design.md` for the architecture). One workbook per supported framework now covers its introduction, instrumentation and integration steps; `index.md` becomes a VitePress `layout: home` hero page (front-matter hero, feature cards, a `Get started` code-group and a `Pick your path` list), the animated demo GIF moves to `documentation/public/demo.gif` as the README's hero visual, and the published site is linked from the README. `demo.tape` moves to `fixtures/tapes/`, the sidebar moves to `.vitepress/sidebar.json`, `.vitepress/redirects.json` keeps old URLs working, `scripts/docs_structure_check.py` enforces the taxonomy through `make lint` (exempting `layout: home` landing pages), and the deployment workflow is renamed to `deploy-documentation.yml`.
+- `pytest-cov` joins the `dev` extra and `make coverage` runs the suite with a coverage report of `src/pytest_agent_bdd`, so a fresh `make setup` provides the metrics the release process records under `### Metrics` in `CHANGES.md`.
+
+### Changed
+### Fixed
+### Removed
+
+## v261204
+
+A documentation-first release: the VitePress site is rebuilt around a hero landing page, a consistent workbook/guide taxonomy and new brand artwork. Meanwhile the purchasing puppet grows to five frameworks with OpenAI Agents, Strands and Pi, and the project positions itself downstream of GitHub Spec Kit with Gherkin extraction skills and its own Spec Kit extension.
 
 ### Added
 
@@ -14,16 +21,17 @@
 - Spec Kit process layer adopted in this repository: `specify init --here --force --integration opencode` with events and the ignore file, the own extension installed `--dev` from `extension/`, and the constitution v1.0.0 captured from `AGENTS.md` in `.specify/memory/constitution.md`; `/speckit.*` commands run here, with `specs/` kept ephemeral while `fixtures/` stays the executable truth, and `.specify/` excluded from Ruff so CLI-vendored scripts stay untouched (#38).
 - A Spec Kit extension in `extension/`, packaging the Gherkin companions of #35 as the commands `speckit.gherkin.draft` and `speckit.gherkin.scaffold`: `extension.yml` (id `gherkin`, requires `speckit_version >=1.0.0` and the core commands, an optional `after_plan` hook) and command files generated from `skills/` by `scripts/build_extension.py`, with the mapping reference shipped as a skill resource; `tests/test_extension_fresh.py` fails when the committed package drifts from the skills, and both install routes (`--dev` and a ZIP over `--from`) render identically (#36).
 - Gherkin extraction skills in `skills/`, positioning the project downstream of GitHub Spec Kit: the `gherkin-workflows` router, `gherkin-from-spec-kit` drafting one feature file per user story from a `spec.md` (a `# Source:` header, `@FR-xxx` tags, `[NEEDS CLARIFICATION]` areas left as `# TODO` comments, never guessed), and `gherkin-scaffold-steps` reporting unbound steps, scaffolding failing stubs and registering the tags under `--strict-markers`. The mapping is recorded in `skills/gherkin-from-spec-kit/references/spec-kit-template.md`, pinned by `fixtures/spec-kit/crm/` and `tests/test_gherkin_from_spec_kit.py`, and guided by `documentation/spec-kit-guide.md` (#35).
-- A Strands puppet in `puppets/strands/`, on the same contract as the other puppets: a custom `strands.models.Model` that follows the skill without credentials, five `@tool` functions, a fresh `strands.Agent` per run, and a `BedrockModel` (`qwen.qwen3-32b-v1:0`, without streaming) for the live mode. Its recordings in `puppets/strands/test/cassettes/` are replayed in CI, `make test-puppets` and `make record-puppets` run it, and the puppet workbook compares its verdicts with the other puppets.
-
-- A [Gherkin workbook](documentation/gherkin-workbook.md): a Gherkin 101, and a curated reference of pytest-bdd and of what pytest-agent-bdd adds, with a diagram of the scenario lifecycle.
-- Mermaid diagrams of the two failure kinds, the purchasing flow, record then replay, the judge validation loop and repeated runs.
+- A Strands puppet in `puppets/strands/`, on the same contract as the other puppets: a custom `strands.models.Model` that follows the skill without credentials, five `@tool` functions, a fresh `strands.Agent` per run, and a `BedrockModel` (`qwen.qwen3-32b-v1:0`, without streaming) for the live mode. Its recordings in `puppets/strands/test/cassettes/` are replayed in CI, `make test-puppets` and `make record-puppets` run it, and the puppet workbook compares its verdicts with the other puppets (#32).
+- A [Gherkin workbook](documentation/gherkin-workbook.md): a Gherkin 101, and a curated reference of pytest-bdd and of what pytest-agent-bdd adds, with a diagram of the scenario lifecycle (#34).
+- Mermaid diagrams of the two failure kinds, the purchasing flow, record then replay, the judge validation loop and repeated runs (#34).
 - An OpenAI Agents puppet in `puppets/openai-agents/`, on the same contract as the other puppets: a scripted `agents.Model` that calls `decide`, five `function_tool` functions that return JSON text, tracing disabled so that nothing is exported to OpenAI, and `LitellmModel` on Bedrock (`qwen.qwen3-32b-v1:0`) with the `puppets/openai-agents/requirements.txt` for the live mode. A tool fault takes the default error message of the SDK, which `OpenAIAgentsAdapter` reports. All the scenarios pass scripted, live and replayed, and the 20 recordings are in `puppets/openai-agents/test/cassettes/` (#31).
 - A Pi puppet in `puppets/pi/`, on the same contract as the other puppets: a Pi extension declares the five tools and runs `python -m pi_puppet.tools` for each call, a local OpenAI-compatible server serves `decide` as the scripted model, and the `amazon-bedrock` provider of Pi runs `qwen.qwen3-32b-v1:0` for the live mode. Each run is isolated in a temporary folder with a dedicated agent folder, `--no-builtin-tools`, `--no-context-files` and `--no-skills`. All the scenarios pass scripted, live and replayed; a replay never starts Pi, and the CI job of Pi runs the puppet scripted and replayed (#33).
 
 ### Changed
 
-- The documentation is progressive: the contracting guide shows an example before the steps, and lists each step as a vertical block (step, meaning, assertion). The built-in steps of Getting started and of the README open with a complete scenario and are grouped by purpose.
+- The documentation header serves its external links as icons: the `PyPI` and `GitHub` text entries of the VitePress nav are removed in favour of `socialLinks` for `pypi` and `github`, each `ariaLabel` shown on hover and keyboard focus as a small tooltip under the icon, and the PyPI glyph inlined at build from VitePress' bundled simple-icons (#42).
+- Documentation refactor for the release of the VitePress site (#40): the pages of `guides/` and `use-cases/` move up one level with a consistent taxonomy (`*-workbook.md` for Q&A and framework introductions, `*-guide.md` for user guides, `test-*-guide.md` for use cases, `pytest-agent-bdd-design.md` for the architecture). One workbook per supported framework now covers its introduction, instrumentation and integration steps; `index.md` becomes a VitePress `layout: home` hero page (front-matter hero, feature cards, a `Get started` code-group and a `Pick your path` list), the animated demo GIF moves to `documentation/public/demo.gif` as the README's hero visual, and the published site is linked from the README. `demo.tape` moves to `fixtures/tapes/`, the sidebar moves to `.vitepress/sidebar.json`, `.vitepress/redirects.json` keeps old URLs working, `scripts/docs_structure_check.py` enforces the taxonomy through `make lint` (exempting `layout: home` landing pages), and the deployment workflow is renamed to `deploy-documentation.yml`.
+- The documentation is progressive: the contracting guide shows an example before the steps, and lists each step as a vertical block (step, meaning, assertion). The built-in steps of Getting started and of the README open with a complete scenario and are grouped by purpose (#34).
 - Wide tables became vertical layouts (use cases index, record and replay options, problem statement, architecture), and the puppet comparison is one table per framework.
 - Every page of the guides and use cases opens with a short paragraph that recalls the core concepts and links to the Gherkin workbook and Getting started.
 - The CI workflow is renamed from `CI` to `continuous-integration`, file and display name alike.
@@ -31,10 +39,19 @@
 ### Fixed
 
 - The four skills under `skills/` load again. Each `description` was a plain multi-line YAML scalar whose indented continuation carried `Triggers: ` — a colon and a space, which reads as a nested mapping, so the front matter did not parse and the Gherkin and Spec Kit skills were invisible to the agent that routes on them (a loader reports `Nested mappings are not allowed in compact mappings`, PyYAML reports the offending colon). Every description is now a folded block scalar (`description: >`), text unchanged. `scripts/skills_frontmatter_check.py`, reached from `make lint` and CI, parses the front matter of every skill and fails on an unparsable block, a `name` that differs from the folder, or a missing, non-string, empty or over-long description; `pyyaml` joins the `dev` extra and `tests/test_skills_frontmatter_check.py` pins the checker, including the regression (#43).
-
 - Restored the code blocks lost from the documentation pages. A one-off link-rewrite helper during the #40 flatten used a `re.split` on fenced blocks that dropped them, leaving sections with empty bodies (most visible on the Getting started guide on the published site). Every affected page was rebuilt from its pre-flatten content with the link flattening re-applied, and 16 pages regained their code samples. `scripts/docs_structure_check.py` now fails on an empty section or unbalanced code fences, so the same loss cannot pass `make lint` unnoticed.
 - Strands tests skip again when the `strands` extra is not installed: `puppets/strands/` on `sys.path` passed for the `strands` package in a bare `pytest` run, so the modules now skip on `strands.types`, as LangGraph already did on `langgraph.graph`.
+
 ### Removed
+
+- Removed the public roadmap (`documentation/roadmap.md`); planning moves to the private steering repository, with the README and the site pointing at `CHANGES.md` instead (bernard357/pytest-agent-bdd-steering#2).
+- Removed the remaining planning docs: the contributors guide (`documentation/contributors.md`), the community-feedback issue template, and their navigation entries (bernard357/pytest-agent-bdd-steering#3).
+
+### Metrics
+
+- test coverage: 69% (541 tests)
+- python: 11353 lines (121 files)
+- markdown: 8581 lines (75 files)
 
 ## v261130
 

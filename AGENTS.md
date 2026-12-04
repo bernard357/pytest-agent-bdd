@@ -14,6 +14,7 @@ Drive common tasks through `make`; do not call the underlying tools directly. Ru
 | `make lint` | Ruff check and Ruff format check, the documentation structure and the skills front matter, as CI does |
 | `make format` | Format Python code with Ruff |
 | `make test` | Run the pytest suite |
+| `make coverage` | Run the pytest suite and report the coverage of `src/` |
 | `make test-wip` | Run only the tests marked `wip` (the TDD loop) |
 | `make test-puppets` | Run every puppet scripted, then replayed from its cassettes |
 | `make record-puppets` | Run every puppet on Amazon Bedrock with `--agent-record` (needs AWS credentials) |
@@ -94,6 +95,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 ```shell
 $ make setup      # create .venv and install the dev and docs extras
 $ make test       # core tests + customer-support example
+$ make coverage   # the same suite, with a coverage report of src/
 $ make test-wip   # only the tests marked wip
 $ make lint       # Ruff lint and format check
 $ make format     # apply Ruff formatting
