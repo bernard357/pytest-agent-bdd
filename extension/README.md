@@ -9,6 +9,7 @@ extension/
 ├── .extensionignore                    # keeps dev files out of the package
 ├── commands/draft.md                   # GENERATED from skills/gherkin-from-spec-kit/SKILL.md
 ├── commands/scaffold.md                # GENERATED from skills/gherkin-scaffold-steps/SKILL.md
+├── commands/verify.md                  # GENERATED from skills/gherkin-verify-coverage/SKILL.md
 └── references/spec-kit-template.md     # GENERATED copy of the skill's mapping reference
 ```
 
@@ -28,8 +29,8 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
 - `schema_version: "1.0"` is the current manifest schema.
 - Extension id must match `^[a-z0-9-]+$`; `gherkin` is valid. Version format: PEP 440,
   SemVer recommended; `1.0.0` used.
-- Command names must match `^speckit\.[a-z0-9-]+\.[a-z0-9-]+$` — `speckit.gherkin.draft`
-  and `speckit.gherkin.scaffold` comply. Command `file` paths are extension-root-relative.
+- Command names must match `^speckit\.[a-z0-9-]+\.[a-z0-9-]+$` — `speckit.gherkin.draft`,
+  `speckit.gherkin.scaffold` and `speckit.gherkin.verify` comply. Command `file` paths are extension-root-relative.
 - `requires.commands` lists the core commands whose artefacts this extension consumes:
   `speckit.specify` (produces `spec.md`) and `speckit.plan` (the hook anchor).
 - Per-command `resources` enables **copy mode**: listed files are copied into the generated
@@ -43,6 +44,25 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
   decision).
 - Rendering is per integration: Copilot gets skills at `.github/skills/speckit-gherkin-*/`,
   opencode gets commands at `.opencode/commands/`; one package covers every integration.
+
+## How this compares with spec-kit-bdd
+
+[spec-kit-bdd](https://github.com/RSginer/spec-kit-bdd) is another Spec Kit extension for
+Gherkin, with the commands `speckit.bdd.scenarios`, `speckit.bdd.scaffold` and
+`speckit.bdd.verify`. Pick it for a general application: it targets any stack (REST,
+GraphQL, CLI, library, UI) and scaffolds steps in Python, JavaScript, Ruby, Java or C#.
+Pick this one to test an AI agent with pytest:
+
+- Steps bind to the built-in steps of pytest-agent-bdd: tool calls, ordering, budgets,
+  pass rates, judge verdicts.
+- The draft never invents behaviour: one scenario per acceptance item, and an area marked
+  `[NEEDS CLARIFICATION]` stays a `# TODO`. spec-kit-bdd adds edge, error and data-driven
+  scenarios of its own.
+- Coverage is exact: scenarios carry the spec's own `@FR-xxx` ids, and `verify` runs a set
+  difference instead of matching requirements to scenarios by meaning.
+
+Both can be installed side by side, since their commands do not collide, but both write to
+`features/`: use one of them per spec.
 
 ## Install routes
 

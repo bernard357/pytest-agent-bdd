@@ -1,7 +1,8 @@
 # Spec Kit fixtures
 
 Test data for the source→spec→feature skills (`skills/spec-kit-from-backlog`,
-`skills/gherkin-from-spec-kit` and `skills/gherkin-scaffold-steps`), kept so the mapping can
+`skills/gherkin-from-spec-kit`, `skills/gherkin-scaffold-steps` and
+`skills/gherkin-verify-coverage`), kept so the mapping can
 be replayed and iterated over time.
 
 | Folder | Content |
@@ -10,6 +11,7 @@ be replayed and iterated over time.
 | `crm/spec.md` | A spec written in authentic Spec Kit shape: 3 prioritized user stories, 8 `FR-xxx` requirements, numbered Given/When/Then acceptance scenarios, edge cases, one `[NEEDS CLARIFICATION]` marker |
 | `crm/expected/` | The drafted feature files — one per user story — with the `# Source:` header, `@FR-xxx` tags and the untouched `# TODO` |
 | `crm/demo/` | A runnable micro-project: binds `expected/` to the customer-support example agent and runs it offline |
+| `coverage/` | A small spec and two feature files with one gap of each kind — uncovered, awaiting clarification, orphan tag — for `tests/test_spec_coverage.py` |
 | `reference/spec-template.md` | The verbatim upstream Spec Kit spec template, copied from `github/spec-kit` (main branch, Dec-2026) |
 
 ## Replaying the draft

@@ -81,6 +81,22 @@ COMMANDS: list[CommandSpec] = [
             ),
         ],
     ),
+    CommandSpec(
+        skill="gherkin-verify-coverage",
+        description="Report FR-xxx requirements no scenario tags, and tags with no requirement",
+        out="commands/verify.md",
+        preamble=(
+            "## User Input\n"
+            "\n"
+            "```text\n"
+            "$ARGUMENTS\n"
+            "```\n"
+            "\n"
+            "$ARGUMENTS is the `spec.md` file or the feature directory, then optionally the\n"
+            "feature files or folder to check. When empty, resolve the active feature directory\n"
+            "from `.specify/feature.json` and check `features/`."
+        ),
+    ),
 ]
 
 REFERENCE_SOURCE = Path("skills/gherkin-from-spec-kit/references/spec-kit-template.md")

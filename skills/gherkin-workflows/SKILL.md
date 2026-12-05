@@ -7,7 +7,7 @@ description: >
   whenever a task touches .feature files or turns prose intent into executable scenarios.
   Triggers: gherkin, feature file, scenario, draft scenarios, spec to feature, importer,
   backlog to spec, docs and issues to spec, acceptance criteria, step definitions,
-  scaffold steps.
+  scaffold steps, verify coverage, traceability.
 ---
 
 # Gherkin workflows
@@ -23,6 +23,7 @@ specification notations are out of scope.
 | Draft `specs/NNN-<short-name>/spec.md` from documentation and GitHub issues | `spec-kit-from-backlog` | user-invoked — the drafted specs are for review |
 | Draft `.feature` files from a Spec Kit `spec.md` | `gherkin-from-spec-kit` | user-invoked — a human gate is the point |
 | Match drafted steps against definitions, report and stub the missing ones | `gherkin-scaffold-steps` | user-invoked |
+| Check which `FR-xxx` requirements no scenario tags, and which tags point at nothing | `gherkin-verify-coverage` | user-invoked |
 
 ## Reserved for future companions
 
@@ -31,7 +32,8 @@ import is no longer on this list: it is implemented by the `spec-kit-from-backlo
 above, and its output feeds `gherkin-from-spec-kit`.
 
 - Scenario review: ambiguity, duplication and testability of drafted scenarios
-- Step coverage: which requirements no scenario tags, which steps no scenario uses
+- Step usage: which step definitions no scenario uses (requirement coverage is
+  implemented by `gherkin-verify-coverage` above)
 - Pass-rate tuning: choosing `n times` and thresholds for stochastic agents
 - Cassette flows: recording live runs and wiring replay into CI
 

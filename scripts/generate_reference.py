@@ -22,6 +22,7 @@ SECTIONS: list[tuple[str, list[str]]] = [
     ("Fixtures and plugin", ["plugin"]),
     ("Judges", ["judges"]),
     ("Judge validation", ["validation"]),
+    ("Spec Kit coverage", ["spec_coverage"]),
 ]
 
 

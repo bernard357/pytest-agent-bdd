@@ -15,6 +15,7 @@ __What you need to know.__ A scenario is a short test written in Gherkin, made o
 | `spec-kit-from-backlog` | companion | Sweeps documentation pages and GitHub issues, drafts one `specs/NNN-<short-name>/spec.md` per inferred feature and an `import-report.md` |
 | `gherkin-from-spec-kit` | companion | Reads `spec.md` and drafts one `.feature` file per user story into `features/`, tagged with `@FR-xxx` |
 | `gherkin-scaffold-steps` | companion | Matches drafted steps against step definitions, reports the missing ones and scaffolds pytest-bdd stubs |
+| `gherkin-verify-coverage` | companion | Reports the `FR-xxx` requirements of `spec.md` that no scenario tags, and the `@FR-xxx` tags that point at no requirement |
 
 The skills are [Agent Skills](https://agentskills.io/specification): `SKILL.md` files an agent reads when invoked. The companions are written to be invoked by a person (`/spec-kit-from-backlog`, `/gherkin-from-spec-kit`), because a human gate is the point of the extraction — the same doctrine Spec Kit applies to its own checklists. The importer drafts specs for review: it never runs `plan` or `tasks`, never touches code, and quotes sources instead of inventing requirements.
 
@@ -30,8 +31,8 @@ $ cp -r <path-to>/pytest-agent-bdd/skills/gherkin-* \
 
 The same loop ships as a Spec Kit extension from `extension/`: from the root of a clone of
 this repository, `specify extension add --dev ./extension` (or `specify extension add gherkin
---from <release-zip>` once packaged) registers the commands `speckit.gherkin.draft` and
-`speckit.gherkin.scaffold`, rendered into each integration's native form. The folder README
+--from <release-zip>` once packaged) registers the commands `speckit.gherkin.draft`,
+`speckit.gherkin.scaffold` and `speckit.gherkin.verify`, rendered into each integration's native form. The folder README
 lists both install routes.
 
 ## The loop: import, draft, scaffold, run
@@ -46,6 +47,8 @@ flowchart LR
     F --> G[gherkin-scaffold-steps]
     G --> R[missing-step report and stubs]
     R --> T[pytest with pytest-agent-bdd]
+    F --> V[gherkin-verify-coverage]
+    V --> C[uncovered and orphan ids]
 ```
 
 1. If the intent already exists as prose, invoke `/spec-kit-from-backlog` first. Point it at an explicit list of documents and issues, accept or clarify the drafted specs, and keep the `import-report.md` as the audit of what was ingested and skipped. Otherwise write a spec from scratch with `/speckit.specify`.
@@ -53,6 +56,7 @@ flowchart LR
 3. Invoke `gherkin-from-spec-kit`: it drafts one feature file per user story, with a `# Source:` header and `@FR-xxx` tags. Ambiguous areas — those carrying `[NEEDS CLARIFICATION]` — come back as `# TODO` comments, never as invented steps.
 4. Invoke `gherkin-scaffold-steps`: it reports steps with no definition and scaffolds failing stubs, so nothing passes silently.
 5. Fill the stubs with the built-in steps' assertions (`assert_tool_called`, ordering, budgets), bind the world, and run `pytest`.
+6. Invoke `gherkin-verify-coverage` whenever feature files or the spec change: it lists the requirements no scenario tags any more, and the tags left behind by a renumbered requirement.
 
 The loop reopens on every clarify pass: redraft after the spec changes, and diff — the drafted files are yours to curate.
 
@@ -97,18 +101,48 @@ spec written by `/speckit.specify`, so `gherkin-from-spec-kit` needs no change.
   marker; dashes work). If the project runs `--strict-markers`, register each drafted tag — in
   `[tool.pytest.ini_options]` or dynamically in `pytest_configure` — `gherkin-scaffold-steps`
   shows both.
+- Coverage is a set difference, not a judgement: `python -m pytest_agent_bdd.spec_coverage
+  specs/NNN-<short-name>/spec.md features/` compares the requirements the spec defines with
+  the tags of the feature files, and exits with 1 on a gap, so it can also run in CI. A tag
+  on a `Feature:`, `Rule:` or `Examples:` block covers every scenario below it, and a
+  requirement whose definition still carries `[NEEDS CLARIFICATION]` is reported apart, not
+  as a gap.
+
+  ```text
+  specs/003-order-status/spec.md — 4 requirements, 2 feature files
+  covered: 2
+    FR-001  order-status.feature: Look up a shipped order
+    FR-002  unknown-orders.feature: Report an order that does not exist
+  uncovered: 1
+    FR-003
+  awaiting clarification: 1
+    FR-004
+  orphan tags: 1
+    @FR-009  order-status.feature: Report an unknown order
+  ```
 - The `# Source: specs/NNN-<short-name>/spec.md` header survives the ephemeral spec folder: Spec Kit deletes or regenerates specs; the feature file stays as the durable, executable memory of the intent.
 
 ## The boundary of the Spec Kit extension
 
-The Spec Kit extension in `extension/` packages **only** the two companions, as commands
-`speckit.gherkin.draft` and `speckit.gherkin.scaffold`. The selection rule: a skill belongs
+The Spec Kit extension in `extension/` packages **only** the three companions that read Spec Kit
+artefacts, as commands `speckit.gherkin.draft`, `speckit.gherkin.scaffold` and
+`speckit.gherkin.verify`. The selection rule: a skill belongs
 in the extension only if its input is a Spec Kit artefact or the immediate output of a skill
 that reads one. `spec-kit-from-backlog` stays on this side: its input is prose and GitHub
 issues, not a Spec Kit artefact, and its output is consumed by the existing `draft` command.
 The `gherkin-workflows` router stays on this side too — it only makes sense where the whole
 family is installed. The extension's command files are generated from the skills by
 `scripts/build_extension.py`; edit the `SKILL.md`, never the `extension/` output.
+
+## How this compares with spec-kit-bdd
+
+[spec-kit-bdd](https://github.com/RSginer/spec-kit-bdd) is another Spec Kit extension that turns specs into Gherkin, with the commands `speckit.bdd.scenarios`, `speckit.bdd.scaffold` and `speckit.bdd.verify`. Both start from the acceptance scenarios of `spec.md` and scaffold failing steps before implementation; they differ in what they target.
+
+- __Target.__ spec-kit-bdd serves any application — REST, GraphQL, CLI, library or UI — and scaffolds steps in Python, JavaScript, Ruby, Java or C#, with no runtime of its own. The `gherkin` extension serves AI agents tested with pytest, and binds steps to the built-in steps of pytest-agent-bdd: tool calls, ordering, budgets, judges.
+- __Drafting.__ spec-kit-bdd adds edge, error and data-driven scenarios of its own. The `gherkin` extension drafts one scenario per acceptance item and leaves `[NEEDS CLARIFICATION]` areas as `# TODO` comments.
+- __Coverage.__ spec-kit-bdd numbers requirements itself and matches them to scenarios by meaning. The `gherkin` extension reuses the spec's own `FR-xxx` ids as tags, so its check is exact and repeatable.
+
+Pick spec-kit-bdd for a general application, and this extension for an agent. The two can be installed side by side, but both write to `features/`: use one of them per spec.
 
 ## Next steps
 - The draft is a first version to review, not a generated test suite to trust blindly: the skill quotes the spec, never completes it.

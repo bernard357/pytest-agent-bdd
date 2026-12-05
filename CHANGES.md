@@ -4,6 +4,7 @@
 
 ### Added
 
+- A requirement coverage check for Spec Kit specs: `pytest_agent_bdd.spec_coverage` compares the `FR-xxx` requirements a `spec.md` defines with the `@FR-xxx` tags of feature files, and reports uncovered requirements, requirements awaiting clarification and orphan tags; `python -m pytest_agent_bdd.spec_coverage <spec.md> <features>` exits with 1 on a gap. The new companion skill `skills/gherkin-verify-coverage/` runs it, the `gherkin-workflows` router routes to it, and the Spec Kit extension ships it as `speckit.gherkin.verify` (extension 1.1.0). The extension README and `documentation/spec-kit-guide.md` explain how the extension compares with [spec-kit-bdd](https://github.com/RSginer/spec-kit-bdd). Pinned by `fixtures/spec-kit/coverage/` and `tests/test_spec_coverage.py`.
 - `pytest-cov` joins the `dev` extra and `make coverage` runs the suite with a coverage report of `src/pytest_agent_bdd`, so a fresh `make setup` provides the metrics the release process records under `### Metrics` in `CHANGES.md`.
 
 ### Changed
