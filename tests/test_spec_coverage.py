@@ -89,3 +89,25 @@ def test_main_exits_non_zero_on_gaps(capsys: pytest.CaptureFixture[str]) -> None
 def test_main_rejects_a_missing_spec(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main([str(tmp_path / "spec.md"), str(tmp_path)]) == 2
     assert "spec.md" in capsys.readouterr().err
+
+
+def test_unparseable_feature_file_is_reported_not_raised(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    spec = tmp_path / "spec.md"
+    spec.write_text("- **FR-001**: The agent MUST answer\n", encoding="utf-8")
+    features = tmp_path / "features"
+    features.mkdir()
+    (features / "good.feature").write_text(
+        'Feature: A\n\n  @FR-001\n  Scenario: Answer\n    When I ask "x"\n', encoding="utf-8"
+    )
+    (features / "bad.feature").write_text(
+        'Feature: B\n\n  Scenario: Misplaced tag\n    @FR-001\n    When I ask "x"\n',
+        encoding="utf-8",
+    )
+    report = check_coverage(spec, features)
+    assert list(report.covered) == ["FR-001"]
+    assert list(report.unreadable) == ["bad.feature"]
+    assert not report.ok
+    assert main([str(spec), str(features)]) == 1
+    assert "unreadable files: 1\n  bad.feature  " in capsys.readouterr().out

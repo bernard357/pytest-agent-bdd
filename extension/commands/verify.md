@@ -46,8 +46,12 @@ tags make coverage a set difference, so never estimate it.
    - **orphan tags** — a scenario tags an id the spec does not define. Either the tag is a
      typo, or the requirement was renumbered or removed by a clarify pass. Ask which, and
      list the scenarios that carry it.
+   - **unreadable files** — a feature file does not parse as Gherkin, so its tags are not
+     counted and the requirements it covers may show as uncovered. Quote the line and the
+     reason, and point to the fix: a frequent one is a tag placed under its `Scenario:`
+     line instead of above it.
 5. End with one verdict line: `coverage: complete` when the check exits with 0, otherwise
-   `coverage: N uncovered, M orphan tags` and the next step for each.
+   `coverage: N uncovered, M orphan tags, K unreadable files` and the next step for each.
 
 ## Rules
 

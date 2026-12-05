@@ -5,8 +5,9 @@ the one hand, the `@FR-xxx` tags of feature files on the other. A tag on a `Feat
 a `Rule:` or an `Examples:` block covers every scenario below it.
 
 Run it from a project: `python -m pytest_agent_bdd.spec_coverage <spec.md> <features>`.
-It prints a report and exits with 0 when every requirement is covered and every tag
-points at a requirement, with 1 when there is a gap, and with 2 on a missing input.
+It prints a report and exits with 0 when every requirement is covered, every tag
+points at a requirement and every feature file parses, with 1 when there is a gap, and
+with 2 on a missing input. Reading feature files needs pytest-bdd 8 or later.
 """
 
 from __future__ import annotations
@@ -16,8 +17,6 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-
-from pytest_bdd.gherkin_parser import get_gherkin_document
 
 FR_ID = re.compile(r"\bFR-\d{3,}\b")
 DEFINITION = re.compile(r"^\s*[-*]\s+\*\*(FR-\d{3,})\*\*")
@@ -32,6 +31,8 @@ class CoverageReport:
     `<file>: <scenario>`. `uncovered` lists the requirements no scenario tags;
     `awaiting_clarification` lists those no scenario tags because their definition
     still carries `[NEEDS CLARIFICATION]`, so no scenario may be drafted for them yet.
+    `unreadable` maps each feature file that does not parse as Gherkin to the reason:
+    its tags are unknown, so the coverage it would bring is not counted.
     """
 
     spec: Path
@@ -41,11 +42,12 @@ class CoverageReport:
     uncovered: list[str] = field(default_factory=list)
     awaiting_clarification: list[str] = field(default_factory=list)
     orphans: dict[str, list[str]] = field(default_factory=dict)
+    unreadable: dict[str, str] = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
-        """True when no requirement is uncovered and no tag is orphaned."""
-        return not self.uncovered and not self.orphans
+        """True when no requirement is uncovered, no tag is orphaned, no file is unreadable."""
+        return not self.uncovered and not self.orphans and not self.unreadable
 
 
 def _sort_key(identifier: str) -> int:
@@ -80,7 +82,12 @@ def _fr_tags(tags: list) -> set[str]:
 
 
 def read_tags(path: Path, label: str) -> dict[str, list[str]]:
-    """Map each `FR-xxx` tag of a feature file to the scenarios it covers."""
+    """Map each `FR-xxx` tag of a feature file to the scenarios it covers.
+
+    Raises `pytest_bdd.exceptions.GherkinParseError` when the file is not valid Gherkin.
+    """
+    from pytest_bdd.gherkin_parser import get_gherkin_document
+
     document = get_gherkin_document(str(path))
     found: dict[str, list[str]] = {}
     if document.feature is None:
@@ -112,9 +119,18 @@ def check_coverage(spec: Path, features: Path) -> CoverageReport:
         root, files = features.parent, [features]
     else:
         root, files = features, sorted(features.rglob("*.feature"))
+    from pytest_bdd.exceptions import GherkinParseError
+
     tagged: dict[str, list[str]] = {}
+    unreadable: dict[str, str] = {}
     for path in files:
-        for tag, scenarios in read_tags(path, path.relative_to(root).as_posix()).items():
+        label = path.relative_to(root).as_posix()
+        try:
+            found = read_tags(path, label)
+        except GherkinParseError as error:
+            unreadable[label] = f"line {error.line}: {error.message}"
+            continue
+        for tag, scenarios in found.items():
             tagged.setdefault(tag, []).extend(scenarios)
 
     requirements = sorted(definitions, key=_sort_key)
@@ -127,6 +143,7 @@ def check_coverage(spec: Path, features: Path) -> CoverageReport:
         uncovered=[i for i in untagged if CLARIFICATION not in definitions[i]],
         awaiting_clarification=[i for i in untagged if CLARIFICATION in definitions[i]],
         orphans={i: tagged[i] for i in sorted(set(tagged) - set(definitions), key=_sort_key)},
+        unreadable=unreadable,
     )
 
 
@@ -146,6 +163,9 @@ def render_report(report: CoverageReport) -> str:
     lines.append(f"orphan tags: {len(report.orphans)}")
     for identifier, scenarios in report.orphans.items():
         lines += [f"  @{identifier}  {scenario}" for scenario in scenarios]
+    if report.unreadable:
+        lines.append(f"unreadable files: {len(report.unreadable)}")
+        lines += [f"  {label}  {reason}" for label, reason in report.unreadable.items()]
     return "\n".join(lines)
 
 
@@ -162,7 +182,11 @@ def main(argv: list[str] | None = None) -> int:
         if not path.exists():
             print(f"not found: {path}", file=sys.stderr)
             return 2
-    report = check_coverage(arguments.spec, arguments.features)
+    try:
+        report = check_coverage(arguments.spec, arguments.features)
+    except ImportError:
+        print("reading feature files needs pytest-bdd 8 or later", file=sys.stderr)
+        return 2
     print(render_report(report))
     return 0 if report.ok else 1
 

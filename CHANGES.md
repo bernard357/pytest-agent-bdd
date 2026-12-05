@@ -5,6 +5,9 @@
 ### Added
 ### Changed
 ### Fixed
+
+- `python -m pytest_agent_bdd.spec_coverage` no longer crashes on a feature file that is not valid Gherkin: the report lists it under `unreadable files` with the line and the reason, and the check exits with 1. Reading feature files needs pytest-bdd 8; under pytest-bdd 7 the check now exits with 2 and says so instead of failing on import (#47).
+
 ### Removed
 
 ## v261205
