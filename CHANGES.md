@@ -3,9 +3,18 @@
 ## Pending
 
 ### Added
+### Changed
+### Fixed
+### Removed
 
-- A requirement coverage check for Spec Kit specs: `pytest_agent_bdd.spec_coverage` compares the `FR-xxx` requirements a `spec.md` defines with the `@FR-xxx` tags of feature files, and reports uncovered requirements, requirements awaiting clarification and orphan tags; `python -m pytest_agent_bdd.spec_coverage <spec.md> <features>` exits with 1 on a gap. The new companion skill `skills/gherkin-verify-coverage/` runs it, the `gherkin-workflows` router routes to it, and the Spec Kit extension ships it as `speckit.gherkin.verify` (extension 1.1.0). The extension README and `documentation/spec-kit-guide.md` explain how the extension compares with [spec-kit-bdd](https://github.com/RSginer/spec-kit-bdd). Pinned by `fixtures/spec-kit/coverage/` and `tests/test_spec_coverage.py`.
-- `pytest-cov` joins the `dev` extra and `make coverage` runs the suite with a coverage report of `src/pytest_agent_bdd`, so a fresh `make setup` provides the metrics the release process records under `### Metrics` in `CHANGES.md`.
+## v261205
+
+The Spec Kit extension becomes a release of its own: renamed `agent-bdd`, versioned with the package CalVer, zipped on every tag and drafted for the Spec Kit community catalog. It gains a requirement coverage check from `@FR` tags, and `make coverage` joins the toolbox.
+
+### Added
+
+- A requirement coverage check for Spec Kit specs: `pytest_agent_bdd.spec_coverage` compares the `FR-xxx` requirements a `spec.md` defines with the `@FR-xxx` tags of feature files, and reports uncovered requirements, requirements awaiting clarification and orphan tags; `python -m pytest_agent_bdd.spec_coverage <spec.md> <features>` exits with 1 on a gap. The new companion skill `skills/gherkin-verify-coverage/` runs it, the `gherkin-workflows` router routes to it, and the Spec Kit extension ships it as `speckit.agent-bdd.verify`. The extension README and `documentation/spec-kit-guide.md` explain how the extension compares with [spec-kit-bdd](https://github.com/RSginer/spec-kit-bdd). Pinned by `fixtures/spec-kit/coverage/` and `tests/test_spec_coverage.py` (#47).
+- `pytest-cov` joins the `dev` extra and `make coverage` runs the suite with a coverage report of `src/pytest_agent_bdd`, so a fresh `make setup` provides the metrics the release process records under `### Metrics` in `CHANGES.md` (#44).
 - `make package-extension` zips `extension/` into `dist/agent-bdd-<YY.MM.DD>.zip`, the release archive for `specify extension add agent-bdd --from <url>`: `scripts/build_extension.py --package <dir> --version <calver>` puts the manifest at the root, stamped with the version of `hatch version`, applies `.extensionignore`, adds the repository `LICENSE` and fixes dates and compression so the sha256 can be rebuilt for the Spec Kit community catalog. `tests/test_extension_package.py` checks the layout and installs the ZIP with the `specify` CLI over localhost HTTP, expecting the same commands as a `--dev` install (#46).
 - `.github/workflows/deploy-release.yml` releases the Spec Kit extension on every `vYYMMDD` tag: the scoped release `agent-bdd-v<YY.MM.DD>`, not marked latest, carries the archive, its sha256 and a catalog submission drafted by `scripts/build_extension.py --submission` in the layout of the `extension_submission.yml` form of github/spec-kit, with a prefilled form linked in the job summary. A manual run with a tag files the submission with the `SPECKIT_SUBMISSION_TOKEN` secret. `tests/test_extension_submission.py` checks the draft against the form recorded in `fixtures/spec-kit/reference/` and the workflow against `deploy-pypi.yml` (#46).
 
@@ -15,8 +24,11 @@
 - The Spec Kit extension takes the CalVer of the package instead of its own SemVer, spelled `YY.MM.DD` because the Spec Kit catalog requires `X.Y.Z`: the release `v261210` ships the extension `26.12.10`. The committed `extension/extension.yml` carries the placeholder `0.dev0`, which `make package-extension` replaces in the archived copy, and the generated command headers no longer carry a version (#46).
 - Every section of the left panel of the documentation site can be folded: each group of `documentation/.vitepress/sidebar.json` sets `"collapsed": false`, so it starts open and shows its toggle, and `scripts/docs_structure_check.py` reports a group without a `collapsed` key so that `make lint` keeps new sections foldable (#45).
 
-### Fixed
-### Removed
+### Metrics
+
+- test coverage: 70% (595 tests)
+- python: 12466 lines (125 files)
+- markdown: 8857 lines (82 files)
 
 ## v261204
 
