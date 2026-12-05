@@ -21,6 +21,16 @@ extension/
 unversioned content change is never delivered to installed copies (`specify extension
 update` is version-driven).
 
+## Package
+
+`make package-extension` zips this folder into `dist/gherkin-<version>.zip`, the archive a
+release ships for `specify extension add gherkin --from <url>` (#46). The manifest sits at
+the root of the archive, `.extensionignore` keeps this README and caches out, and the
+repository `LICENSE` is added, as the community catalog requires. Entries carry a fixed
+date and no compression, so the same commit always gives the same sha256.
+`tests/test_extension_package.py` checks the layout and installs the ZIP with the real
+`specify` CLI over localhost HTTP, expecting the same commands as a `--dev` install.
+
 ## Manifest facts verified against the current toolkit
 
 Checked Dec-02 against the `github/spec-kit` extension development guide and the local
@@ -40,8 +50,11 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
   The draft hook is optional (a human gate is the point).
 - `.extensionignore` uses gitignore-style patterns; the file itself is always excluded.
 - Distribution: `specify extension add --dev <dir>` for development, ZIP archives via
-  `--from <url>` for release installs; community catalog submission is deferred (#36
-  decision).
+  `--from <url>` for release installs. The default catalog lists only `spec-kit-core`
+  extensions; the community catalog takes submissions but is discovery-only, so a listing
+  there makes `specify extension search` find the extension while installing still takes
+  `--from <url>` (#46). A plain `http://` URL is accepted for localhost only, `file://`
+  is refused.
 - Rendering is per integration: Copilot gets skills at `.github/skills/speckit-gherkin-*/`,
   opencode gets commands at `.opencode/commands/`; one package covers every integration.
 
@@ -72,6 +85,6 @@ From this repository, with a Spec Kit project as the target:
 # development, from the repository root of pytest-agent-bdd
 $ specify extension add --dev ./extension
 
-# release, once the folder ships as a ZIP asset
+# release, once a GitHub release carries the ZIP built by make package-extension
 $ specify extension add gherkin --from <release-zip-url>
 ```

@@ -8,12 +8,22 @@ repository's internals is rewritten so the package stays self-contained.
 
 Run from anywhere: `.venv/bin/python scripts/build_extension.py`.
 Freshness is enforced by `tests/test_extension_fresh.py`.
+
+With `--package <dir>`, the script instead zips the committed `extension/` folder into
+`<dir>/gherkin-<version>.zip` for a release (#46): the manifest at the root of the
+archive, `.extensionignore` applied, the repository `LICENSE` added and fixed timestamps,
+so the sha256 sent to the Spec Kit community catalog can be rebuilt from the tag.
+The package is checked by `tests/test_extension_package.py`.
 """
 
 from __future__ import annotations
 
+import argparse
+import fnmatch
+import hashlib
 import re
 import shutil
+import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -156,7 +166,86 @@ def build(dest: Path) -> None:
     shutil.copyfile(REPO_ROOT / REFERENCE_SOURCE, reference)
 
 
+# A fixed date and mode, and no compression, keep the archive byte-identical across builds.
+ZIP_DATE = (1980, 1, 1, 0, 0, 0)
+ZIP_MODE = 0o644 << 16
+
+
+def ignore_patterns(source: Path) -> list[str]:
+    ignore_file = source / ".extensionignore"
+    if not ignore_file.is_file():
+        return []
+    patterns = []
+    for line in ignore_file.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.startswith("!"):
+            raise SystemExit(f".extensionignore: negation is not supported here: {stripped}")
+        patterns.append(stripped)
+    return patterns
+
+
+def ignored(relative: str, patterns: list[str]) -> bool:
+    """Tell if a file path, relative to the package root, matches a gitignore pattern.
+
+    The subset of gitignore that `.extensionignore` needs: a trailing `/` matches
+    directories only, a pattern with another `/` is anchored at the package root, and any
+    other pattern matches a file or directory name at any depth. Negation is refused by
+    `ignore_patterns`, so the archive cannot silently differ from what `specify` installs.
+    """
+    parts = relative.split("/")
+    for pattern in patterns:
+        directory_only = pattern.endswith("/")
+        pattern = pattern.rstrip("/")
+        names = parts[:-1] if directory_only else parts
+        if "/" in pattern:
+            anchored = pattern.lstrip("/")
+            depth = anchored.count("/") + 1
+            prefixes = ["/".join(parts[:index]) for index in range(depth, len(parts) + 1)]
+            if directory_only:
+                prefixes = prefixes[:-1]
+            if any(fnmatch.fnmatchcase(prefix, anchored) for prefix in prefixes):
+                return True
+        elif any(fnmatch.fnmatchcase(name, pattern) for name in names):
+            return True
+    return False
+
+
+def package(dest: Path, source: Path | None = None) -> Path:
+    source = source or REPO_ROOT / "extension"
+    patterns = ignore_patterns(source) + [".extensionignore"]
+    files = sorted(
+        path.relative_to(source).as_posix() for path in source.rglob("*") if path.is_file()
+    )
+    entries = [(name, source / name) for name in files if not ignored(name, patterns)]
+    if "LICENSE" not in files:
+        entries.append(("LICENSE", REPO_ROOT / "LICENSE"))
+    dest.mkdir(parents=True, exist_ok=True)
+    archive = dest / f"gherkin-{extension_version()}.zip"
+    with zipfile.ZipFile(archive, "w") as zipped:
+        for name, path in sorted(entries):
+            info = zipfile.ZipInfo(name, date_time=ZIP_DATE)
+            info.external_attr = ZIP_MODE
+            info.compress_type = zipfile.ZIP_STORED  # deflate output varies with zlib
+            zipped.writestr(info, path.read_bytes())
+    return archive
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
+    parser.add_argument(
+        "--package",
+        metavar="DIR",
+        type=Path,
+        help="zip the committed extension/ folder into DIR instead of rebuilding it",
+    )
+    arguments = parser.parse_args()
+    if arguments.package is not None:
+        archive = package(arguments.package)
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        print(f"{archive} (sha256 {digest})")
+        return
     build(REPO_ROOT / "extension")
     print(f"extension/commands/ and extension/references/ rebuilt (v{extension_version()})")
 

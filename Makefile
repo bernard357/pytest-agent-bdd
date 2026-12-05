@@ -9,6 +9,7 @@ help:
 	@echo "$$ make test-puppets   - Run the puppets scripted, then replayed from their cassettes"
 	@echo "$$ make record-puppets - Run the puppets on Amazon Bedrock and record their cassettes"
 	@echo "$$ make build     - Build the wheel and sdist with uv"
+	@echo "$$ make package-extension - Zip the Spec Kit extension into dist/ for a release"
 	@echo "$$ make version   - Print the version computed from the git tags"
 	@echo "$$ make build-documentation - Generate the API reference and build the VitePress site"
 	@echo "$$ make serve-documentation - Generate the API reference and serve the site locally"
@@ -19,7 +20,7 @@ help:
 
 # combine lines of each target
 .ONESHELL:
-.PHONY: help setup lint lint-documentation lint-skills format test coverage test-wip test-puppets record-puppets build version \
+.PHONY: help setup lint lint-documentation lint-skills format test coverage test-wip test-puppets record-puppets build package-extension version \
 	build-documentation serve-documentation generate-reference clean rebase push
 
 setup:
@@ -74,6 +75,9 @@ record-puppets:
 	.venv/bin/pytest puppets/pi/test --puppet-model=bedrock --agent-record
 build:
 	uv build
+
+package-extension:
+	.venv/bin/python scripts/build_extension.py --package dist
 
 version:
 	.venv/bin/hatch version
