@@ -77,7 +77,7 @@ build:
 	uv build
 
 package-extension:
-	.venv/bin/python scripts/build_extension.py --package dist
+	.venv/bin/python scripts/build_extension.py --package dist --version "$$(.venv/bin/hatch version)"
 
 version:
 	.venv/bin/hatch version

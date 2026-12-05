@@ -1,10 +1,12 @@
 """The Spec Kit extension ships as a ZIP that installs like the `--dev` route (#46).
 
-`scripts/build_extension.py --package <dir>` writes `gherkin-<version>.zip` from
-`extension/`: the manifest at the root of the archive, `.extensionignore` applied, the
-repository `LICENSE` added, and fixed timestamps so the sha256 sent to the community
-catalog can be rebuilt. The last test installs the ZIP over localhost HTTP with the real
-`specify` CLI and compares the rendered commands with a `--dev` install.
+`scripts/build_extension.py --package <dir> --version <calver>` writes
+`gherkin-<calver>.zip` from `extension/`: the manifest at the root of the archive, stamped
+with the CalVer version of the package, `.extensionignore` applied, the repository
+`LICENSE` added, and fixed timestamps so the sha256 sent to the community catalog can be
+rebuilt. One version names the PyPI package, the archive and the catalog entry. The last
+test installs the ZIP over localhost HTTP with the real `specify` CLI and compares the
+rendered commands with a `--dev` install.
 """
 
 import functools
@@ -19,6 +21,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
+from packaging.version import Version
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = REPO_ROOT / "scripts" / "build_extension.py"
@@ -29,11 +32,12 @@ sys.modules["build_extension"] = build_extension  # so the script's @dataclass r
 _spec.loader.exec_module(build_extension)
 
 EXTENSION = REPO_ROOT / "extension"
+CALVER = "261210"
 
 
 @pytest.fixture
 def archive(tmp_path: Path) -> Path:
-    return build_extension.package(tmp_path / "dist")
+    return build_extension.package(tmp_path / "dist", CALVER)
 
 
 def names(path: Path) -> set[str]:
@@ -41,14 +45,45 @@ def names(path: Path) -> set[str]:
         return set(zipped.namelist())
 
 
-def test_archive_is_named_after_the_extension_version(archive: Path) -> None:
-    assert archive.name == f"gherkin-{build_extension.extension_version()}.zip"
+def test_archive_is_named_after_the_package_version(archive: Path) -> None:
+    assert archive.name == f"gherkin-{CALVER}.zip"
 
 
 def test_manifest_and_license_sit_at_the_root(archive: Path) -> None:
+    committed = (EXTENSION / "extension.yml").read_text(encoding="utf-8")
     with zipfile.ZipFile(archive) as zipped:
-        assert zipped.read("extension.yml") == (EXTENSION / "extension.yml").read_bytes()
+        shipped = zipped.read("extension.yml").decode("utf-8")
         assert zipped.read("LICENSE") == (REPO_ROOT / "LICENSE").read_bytes()
+    assert shipped == build_extension.stamp_version(committed, CALVER)
+    assert f'  version: "{CALVER}"\n' in shipped
+
+
+def test_committed_manifest_carries_the_development_placeholder() -> None:
+    committed = (EXTENSION / "extension.yml").read_text(encoding="utf-8")
+    assert '  version: "0.dev0"\n' in committed
+    assert Version("0.dev0") < Version("1.1.0") < Version(CALVER) < Version(f"{CALVER}.143000")
+
+
+@pytest.mark.parametrize("version", ["261210", "261210.143000", "261130.post1.dev33+g9a36169"])
+def test_stamping_accepts_package_versions(version: str) -> None:
+    committed = (EXTENSION / "extension.yml").read_text(encoding="utf-8")
+    stamped = build_extension.stamp_version(committed, version)
+    assert f'  version: "{version}"\n' in stamped
+    assert stamped.count("version:") == committed.count("version:")
+    assert 'speckit_version: ">=1.0.0"' in stamped
+
+
+@pytest.mark.parametrize("version", ["v261210", "latest", ""])
+def test_stamping_refuses_what_is_not_pep_440(version: str) -> None:
+    committed = (EXTENSION / "extension.yml").read_text(encoding="utf-8")
+    with pytest.raises(SystemExit):
+        build_extension.stamp_version(committed, version)
+
+
+def test_generated_headers_carry_no_version() -> None:
+    for spec in build_extension.COMMANDS:
+        header = (EXTENSION / spec.out).read_text(encoding="utf-8").split("-->", 1)[0]
+        assert "extension build. Do not edit" in header, spec.out
 
 
 def test_archive_carries_every_command_and_resource(archive: Path) -> None:
@@ -80,8 +115,8 @@ def test_ignore_patterns_follow_gitignore_rules() -> None:
 
 
 def test_two_builds_share_one_checksum(tmp_path: Path) -> None:
-    first = build_extension.package(tmp_path / "one")
-    second = build_extension.package(tmp_path / "two")
+    first = build_extension.package(tmp_path / "one", CALVER)
+    second = build_extension.package(tmp_path / "two", CALVER)
     digest = hashlib.sha256(first.read_bytes()).hexdigest()
     assert digest == hashlib.sha256(second.read_bytes()).hexdigest()
 
@@ -136,5 +171,5 @@ def test_zip_install_renders_like_the_dev_install(archive: Path, tmp_path: Path)
     ]
     assert zip_commands == rendered(from_dev)
     installed = from_zip / ".specify" / "extensions" / "gherkin"
-    assert (installed / "extension.yml").is_file()
+    assert f'  version: "{CALVER}"\n' in (installed / "extension.yml").read_text(encoding="utf-8")
     assert not (installed / ".specify-dev").exists()

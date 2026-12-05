@@ -17,15 +17,20 @@ extension/
 
 `scripts/build_extension.py` regenerates `commands/` and `references/` from the skills;
 `tests/test_extension_fresh.py` fails when the committed output is stale. After editing a
-`SKILL.md`, rerun the generator and bump `extension.version` in `extension.yml` — an
-unversioned content change is never delivered to installed copies (`specify extension
-update` is version-driven).
+`SKILL.md`, rerun the generator; there is no version to bump by hand.
+
+The extension has no version of its own: one CalVer version, from the git tag, names the
+PyPI package, the release archive and the community catalog entry (#46). The committed
+`extension.yml` carries the placeholder `0.dev0`, below every release, which is what a
+`--dev` install reports; the archive gets the version of `hatch version`. Since
+`specify extension update` is version-driven, every release reaches installed copies,
+even one that leaves the skills unchanged.
 
 ## Package
 
-`make package-extension` zips this folder into `dist/gherkin-<version>.zip`, the archive a
+`make package-extension` zips this folder into `dist/gherkin-<calver>.zip`, the archive a
 release ships for `specify extension add gherkin --from <url>` (#46). The manifest sits at
-the root of the archive, `.extensionignore` keeps this README and caches out, and the
+the root of the archive, stamped with the version of `make version`, `.extensionignore` keeps this README and caches out, and the
 repository `LICENSE` is added, as the community catalog requires. Entries carry a fixed
 date and no compression, so the same commit always gives the same sha256.
 `tests/test_extension_package.py` checks the layout and installs the ZIP with the real
@@ -38,7 +43,8 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
 
 - `schema_version: "1.0"` is the current manifest schema.
 - Extension id must match `^[a-z0-9-]+$`; `gherkin` is valid. Version format: PEP 440,
-  SemVer recommended; `1.0.0` used.
+  SemVer recommended but not enforced; the CalVer of the package is used (`261210`,
+  `261210.143000`), and it sorts above the former `1.1.0`.
 - Command names must match `^speckit\.[a-z0-9-]+\.[a-z0-9-]+$` — `speckit.gherkin.draft`,
   `speckit.gherkin.scaffold` and `speckit.gherkin.verify` comply. Command `file` paths are extension-root-relative.
 - `requires.commands` lists the core commands whose artefacts this extension consumes:

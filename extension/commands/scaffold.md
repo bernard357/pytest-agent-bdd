@@ -2,7 +2,7 @@
 description: "Report unbound Gherkin steps, scaffold failing stubs, register @FR tags"
 ---
 
-<!-- Generated from skills/gherkin-scaffold-steps/SKILL.md by the pytest-agent-bdd extension build (v1.1.0). Do not edit: regenerate. -->
+<!-- Generated from skills/gherkin-scaffold-steps/SKILL.md by the pytest-agent-bdd extension build. Do not edit: regenerate. -->
 
 ## User Input
 

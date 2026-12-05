@@ -2,7 +2,7 @@
 description: "Report FR-xxx requirements no scenario tags, and tags with no requirement"
 ---
 
-<!-- Generated from skills/gherkin-verify-coverage/SKILL.md by the pytest-agent-bdd extension build (v1.1.0). Do not edit: regenerate. -->
+<!-- Generated from skills/gherkin-verify-coverage/SKILL.md by the pytest-agent-bdd extension build. Do not edit: regenerate. -->
 
 ## User Input
 

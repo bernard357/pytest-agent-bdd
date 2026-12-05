@@ -9,10 +9,13 @@ repository's internals is rewritten so the package stays self-contained.
 Run from anywhere: `.venv/bin/python scripts/build_extension.py`.
 Freshness is enforced by `tests/test_extension_fresh.py`.
 
-With `--package <dir>`, the script instead zips the committed `extension/` folder into
-`<dir>/gherkin-<version>.zip` for a release (#46): the manifest at the root of the
-archive, `.extensionignore` applied, the repository `LICENSE` added and fixed timestamps,
-so the sha256 sent to the Spec Kit community catalog can be rebuilt from the tag.
+With `--package <dir> --version <calver>`, the script instead zips the committed
+`extension/` folder into `<dir>/gherkin-<calver>.zip` for a release (#46): the manifest at
+the root of the archive, stamped with the version of the package, `.extensionignore`
+applied, the repository `LICENSE` added and fixed timestamps, so the sha256 sent to the
+Spec Kit community catalog can be rebuilt from the tag. The committed manifest carries
+the placeholder `0.dev0`, below every release: one CalVer version, from the git tag,
+names the PyPI package, the archive and the catalog entry.
 The package is checked by `tests/test_extension_package.py`.
 """
 
@@ -26,6 +29,8 @@ import shutil
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from packaging.version import InvalidVersion, Version
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -115,12 +120,26 @@ REFERENCE_TARGET = Path("references/spec-kit-template.md")
 NEVER_SHIPS = ("fixtures/", "skills/gherkin-")
 
 
-def extension_version() -> str:
-    manifest = (REPO_ROOT / "extension" / "extension.yml").read_text(encoding="utf-8")
-    match = re.search(r'^\s*version:\s*"?([\w.\-+]+)"?\s*$', manifest, re.MULTILINE)
-    if match is None:
-        raise SystemExit("extension/extension.yml carries no version to stamp")
-    return match.group(1)
+# The version of the extension, two spaces deep under `extension:` in the manifest.
+MANIFEST_VERSION = re.compile(r'^(  version:[ \t]*)"[^"\n]*"[ \t]*$', re.MULTILINE)
+
+
+def stamp_version(manifest: str, version: str) -> str:
+    """Put the package version in a manifest, refusing what `specify` would not parse.
+
+    The version must already be in normalized PEP 440 form, so `v261210` is refused
+    rather than silently shipped as `261210` under a name that says otherwise.
+    """
+    try:
+        normalized = str(Version(version))
+    except InvalidVersion:
+        raise SystemExit(f"not a PEP 440 version: {version!r}") from None
+    if normalized != version:
+        raise SystemExit(f"version {version!r} is not normalized, use {normalized!r}")
+    stamped, count = MANIFEST_VERSION.subn(lambda match: f'{match.group(1)}"{version}"', manifest)
+    if count != 1:
+        raise SystemExit(f"extension.yml carries {count} extension versions to stamp, not 1")
+    return stamped
 
 
 def strip_frontmatter(text: str) -> str:
@@ -130,7 +149,7 @@ def strip_frontmatter(text: str) -> str:
     return body.lstrip("\n")
 
 
-def build_command(spec: CommandSpec, version: str) -> str:
+def build_command(spec: CommandSpec) -> str:
     source = REPO_ROOT / "skills" / spec.skill / "SKILL.md"
     body = strip_frontmatter(source.read_text(encoding="utf-8"))
     for old, new in spec.rewrites:
@@ -142,7 +161,7 @@ def build_command(spec: CommandSpec, version: str) -> str:
             raise SystemExit(f"{spec.out} still references {leak!r}")
     provenance = (
         f"<!-- Generated from skills/{spec.skill}/SKILL.md by the pytest-agent-bdd"
-        f" extension build (v{version}). Do not edit: regenerate. -->"
+        " extension build. Do not edit: regenerate. -->"
     )
     return (
         "---\n"
@@ -155,9 +174,8 @@ def build_command(spec: CommandSpec, version: str) -> str:
 
 
 def build(dest: Path) -> None:
-    version = extension_version()
     for spec in COMMANDS:
-        text = build_command(spec, version)
+        text = build_command(spec)
         target = dest / spec.out
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
@@ -212,23 +230,24 @@ def ignored(relative: str, patterns: list[str]) -> bool:
     return False
 
 
-def package(dest: Path, source: Path | None = None) -> Path:
+def package(dest: Path, version: str, source: Path | None = None) -> Path:
     source = source or REPO_ROOT / "extension"
     patterns = ignore_patterns(source) + [".extensionignore"]
     files = sorted(
         path.relative_to(source).as_posix() for path in source.rglob("*") if path.is_file()
     )
-    entries = [(name, source / name) for name in files if not ignored(name, patterns)]
-    if "LICENSE" not in files:
-        entries.append(("LICENSE", REPO_ROOT / "LICENSE"))
+    contents = {name: (source / name).read_bytes() for name in files if not ignored(name, patterns)}
+    manifest = contents["extension.yml"].decode("utf-8")
+    contents["extension.yml"] = stamp_version(manifest, version).encode("utf-8")
+    contents.setdefault("LICENSE", (REPO_ROOT / "LICENSE").read_bytes())
     dest.mkdir(parents=True, exist_ok=True)
-    archive = dest / f"gherkin-{extension_version()}.zip"
+    archive = dest / f"gherkin-{version}.zip"
     with zipfile.ZipFile(archive, "w") as zipped:
-        for name, path in sorted(entries):
+        for name in sorted(contents):
             info = zipfile.ZipInfo(name, date_time=ZIP_DATE)
             info.external_attr = ZIP_MODE
             info.compress_type = zipfile.ZIP_STORED  # deflate output varies with zlib
-            zipped.writestr(info, path.read_bytes())
+            zipped.writestr(info, contents[name])
     return archive
 
 
@@ -240,14 +259,20 @@ def main() -> None:
         type=Path,
         help="zip the committed extension/ folder into DIR instead of rebuilding it",
     )
+    parser.add_argument(
+        "--version",
+        help="the package version to stamp into the archive, as `hatch version` prints it",
+    )
     arguments = parser.parse_args()
     if arguments.package is not None:
-        archive = package(arguments.package)
+        if not arguments.version:
+            parser.error("--package needs --version")
+        archive = package(arguments.package, arguments.version)
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
         print(f"{archive} (sha256 {digest})")
         return
     build(REPO_ROOT / "extension")
-    print(f"extension/commands/ and extension/references/ rebuilt (v{extension_version()})")
+    print("extension/commands/ and extension/references/ rebuilt")
 
 
 if __name__ == "__main__":

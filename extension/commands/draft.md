@@ -2,7 +2,7 @@
 description: "Draft one feature file per user story from a spec.md, tagged @FR-xxx"
 ---
 
-<!-- Generated from skills/gherkin-from-spec-kit/SKILL.md by the pytest-agent-bdd extension build (v1.1.0). Do not edit: regenerate. -->
+<!-- Generated from skills/gherkin-from-spec-kit/SKILL.md by the pytest-agent-bdd extension build. Do not edit: regenerate. -->
 
 ## User Input
 

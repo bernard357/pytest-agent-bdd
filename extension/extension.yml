@@ -3,7 +3,7 @@ schema_version: "1.0"
 extension:
   id: "gherkin"
   name: "Gherkin from Spec Kit"
-  version: "1.1.0"
+  version: "0.dev0"
   description: >-
     Draft Gherkin feature files from Spec Kit specs and scaffold pytest-bdd steps,
     so acceptance scenarios become executable tests with pytest-agent-bdd.

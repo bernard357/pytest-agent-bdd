@@ -19,7 +19,7 @@ Drive common tasks through `make`; do not call the underlying tools directly. Ru
 | `make test-puppets` | Run every puppet scripted, then replayed from its cassettes |
 | `make record-puppets` | Run every puppet on Amazon Bedrock with `--agent-record` (needs AWS credentials) |
 | `make build` | Build the wheel and sdist (version from the git tag) |
-| `make package-extension` | Zip the Spec Kit extension into `dist/gherkin-<version>.zip` |
+| `make package-extension` | Zip the Spec Kit extension into `dist/gherkin-<version>.zip`, stamped with the package version |
 | `make build-documentation` | Generate the API reference and build the VitePress site |
 | `make serve-documentation` | Generate the API reference and serve the site with hot reload |
 | `make clean` | Remove build artifacts and caches |
