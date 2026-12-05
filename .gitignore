@@ -34,6 +34,7 @@ documentation/reference.md
 .ipynb_checkpoints/
 
 # IDE
+.claude/settings.local.json
 .vscode/
 .idea/
 *.swp

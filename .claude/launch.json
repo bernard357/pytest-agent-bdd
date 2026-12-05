@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "documentation",
+      "runtimeExecutable": "make",
+      "runtimeArgs": ["serve-documentation"],
+      "port": 5173
+    }
+  ]
+}
