@@ -1,7 +1,7 @@
 """The Spec Kit extension ships as a ZIP that installs like the `--dev` route (#46).
 
 `scripts/build_extension.py --package <dir> --version <calver>` writes
-`gherkin-<YY.MM.DD>.zip` from `extension/`: the manifest at the root of the archive,
+`agent-bdd-<YY.MM.DD>.zip` from `extension/`: the manifest at the root of the archive,
 stamped with the package CalVer spelled `YY.MM.DD` as the Spec Kit catalog requires,
 `.extensionignore` applied, the repository `LICENSE` added, and fixed timestamps so the
 sha256 sent to the community catalog can be rebuilt. The last test installs the ZIP over
@@ -47,7 +47,7 @@ def names(path: Path) -> set[str]:
 
 
 def test_archive_is_named_after_the_package_version(archive: Path) -> None:
-    assert archive.name == f"gherkin-{SPEC_KIT}.zip"
+    assert archive.name == f"agent-bdd-{SPEC_KIT}.zip"
 
 
 def test_manifest_and_license_sit_at_the_root(archive: Path) -> None:
@@ -117,8 +117,8 @@ def test_release_plan_names_the_scoped_tag(package_version: str, publishable: bo
     version = build_extension.spec_kit_version(package_version)
     assert plan == {
         "version": version,
-        "tag": f"gherkin-v{version}",
-        "archive": f"gherkin-{version}.zip",
+        "tag": f"agent-bdd-v{version}",
+        "archive": f"agent-bdd-{version}.zip",
         "publishable": "true" if publishable else "false",
     }
 
@@ -185,7 +185,7 @@ def spec_kit_project(path: Path) -> Path:
 
 def rendered(project: Path) -> dict[str, bytes]:
     commands = project / ".opencode" / "commands"
-    return {path.name: path.read_bytes() for path in commands.glob("speckit.gherkin.*.md")}
+    return {path.name: path.read_bytes() for path in commands.glob("speckit.agent-bdd.*.md")}
 
 
 @pytest.mark.slow
@@ -198,7 +198,7 @@ def test_zip_install_renders_like_the_dev_install(archive: Path, tmp_path: Path)
     try:
         url = f"http://127.0.0.1:{server.server_address[1]}/{archive.name}"
         from_zip = spec_kit_project(tmp_path / "from-zip")
-        specify(from_zip, "extension", "add", "gherkin", "--from", url, answer="y\n")
+        specify(from_zip, "extension", "add", "agent-bdd", "--from", url, answer="y\n")
     finally:
         server.shutdown()
         server.server_close()
@@ -208,11 +208,11 @@ def test_zip_install_renders_like_the_dev_install(archive: Path, tmp_path: Path)
 
     zip_commands = rendered(from_zip)
     assert sorted(zip_commands) == [
-        "speckit.gherkin.draft.md",
-        "speckit.gherkin.scaffold.md",
-        "speckit.gherkin.verify.md",
+        "speckit.agent-bdd.draft.md",
+        "speckit.agent-bdd.scaffold.md",
+        "speckit.agent-bdd.verify.md",
     ]
     assert zip_commands == rendered(from_dev)
-    installed = from_zip / ".specify" / "extensions" / "gherkin"
+    installed = from_zip / ".specify" / "extensions" / "agent-bdd"
     assert f'  version: "{SPEC_KIT}"\n' in (installed / "extension.yml").read_text(encoding="utf-8")
     assert not (installed / ".specify-dev").exists()

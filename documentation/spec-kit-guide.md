@@ -33,13 +33,13 @@ The same loop ships as a Spec Kit extension. Install the archive of a release in
 Kit project:
 
 ```shell
-$ specify extension add gherkin --from https://github.com/bernard357/pytest-agent-bdd/releases/download/gherkin-v<YY.MM.DD>/gherkin-<YY.MM.DD>.zip
+$ specify extension add agent-bdd --from https://github.com/bernard357/pytest-agent-bdd/releases/download/agent-bdd-v<YY.MM.DD>/agent-bdd-<YY.MM.DD>.zip
 ```
 
-It registers the commands `speckit.gherkin.draft`, `speckit.gherkin.scaffold` and
-`speckit.gherkin.verify`, rendered into each integration's native form. The extension takes
+It registers the commands `speckit.agent-bdd.draft`, `speckit.agent-bdd.scaffold` and
+`speckit.agent-bdd.verify`, rendered into each integration's native form. The extension takes
 the CalVer of the package spelled `YY.MM.DD`, so the release `v261210` ships
-`gherkin-26.12.10.zip`. `specify extension search gherkin` finds it once it is listed in
+`agent-bdd-26.12.10.zip`. `specify extension search agent-bdd` finds it once it is listed in
 the Spec Kit community catalog, but that catalog is discovery-only by design: installing
 still takes `--from <url>`. Contributors install from a clone instead, with
 `specify extension add --dev ./extension` at the root of this repository. The
@@ -136,8 +136,8 @@ spec written by `/speckit.specify`, so `gherkin-from-spec-kit` needs no change.
 ## The boundary of the Spec Kit extension
 
 The Spec Kit extension in `extension/` packages **only** the three companions that read Spec Kit
-artefacts, as commands `speckit.gherkin.draft`, `speckit.gherkin.scaffold` and
-`speckit.gherkin.verify`. The selection rule: a skill belongs
+artefacts, as commands `speckit.agent-bdd.draft`, `speckit.agent-bdd.scaffold` and
+`speckit.agent-bdd.verify`. The selection rule: a skill belongs
 in the extension only if its input is a Spec Kit artefact or the immediate output of a skill
 that reads one. `spec-kit-from-backlog` stays on this side: its input is prose and GitHub
 issues, not a Spec Kit artefact, and its output is consumed by the existing `draft` command.
@@ -149,9 +149,9 @@ family is installed. The extension's command files are generated from the skills
 
 [spec-kit-bdd](https://github.com/RSginer/spec-kit-bdd) is another Spec Kit extension that turns specs into Gherkin, with the commands `speckit.bdd.scenarios`, `speckit.bdd.scaffold` and `speckit.bdd.verify`. Both start from the acceptance scenarios of `spec.md` and scaffold failing steps before implementation; they differ in what they target.
 
-- __Target.__ spec-kit-bdd serves any application — REST, GraphQL, CLI, library or UI — and scaffolds steps in Python, JavaScript, Ruby, Java or C#, with no runtime of its own. The `gherkin` extension serves AI agents tested with pytest, and binds steps to the built-in steps of pytest-agent-bdd: tool calls, ordering, budgets, judges.
-- __Drafting.__ spec-kit-bdd adds edge, error and data-driven scenarios of its own. The `gherkin` extension drafts one scenario per acceptance item and leaves `[NEEDS CLARIFICATION]` areas as `# TODO` comments.
-- __Coverage.__ spec-kit-bdd numbers requirements itself and matches them to scenarios by meaning. The `gherkin` extension reuses the spec's own `FR-xxx` ids as tags, so its check is exact and repeatable.
+- __Target.__ spec-kit-bdd serves any application — REST, GraphQL, CLI, library or UI — and scaffolds steps in Python, JavaScript, Ruby, Java or C#, with no runtime of its own. The `agent-bdd` extension serves AI agents tested with pytest, and binds steps to the built-in steps of pytest-agent-bdd: tool calls, ordering, budgets, judges.
+- __Drafting.__ spec-kit-bdd adds edge, error and data-driven scenarios of its own. The `agent-bdd` extension drafts one scenario per acceptance item and leaves `[NEEDS CLARIFICATION]` areas as `# TODO` comments.
+- __Coverage.__ spec-kit-bdd numbers requirements itself and matches them to scenarios by meaning. The `agent-bdd` extension reuses the spec's own `FR-xxx` ids as tags, so its check is exact and repeatable.
 
 Pick spec-kit-bdd for a general application, and this extension for an agent. The two can be installed side by side, but both write to `features/`: use one of them per spec.
 

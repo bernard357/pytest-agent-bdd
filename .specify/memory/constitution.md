@@ -41,7 +41,7 @@ is long, shared or replayed. All fixtures are function-scoped.
   `fixtures/puppet/` are the durable executable contracts. The spec layer feeds the
   Gherkin layer, never replaces it.
 - The loop runs on this repository's own extension (#36, installed `--dev`):
-  `/speckit.gherkin.draft` and `/speckit.gherkin.scaffold` are dogfood tools — if
+  `/speckit.agent-bdd.draft` and `/speckit.agent-bdd.scaffold` are dogfood tools — if
   they break here, they ship broken everywhere.
 - Gherkin is the epistemic breakthrough this project defends: the specification
   executes and breaks the build.

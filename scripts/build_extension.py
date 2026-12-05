@@ -12,7 +12,7 @@ Freshness is enforced by `tests/test_extension_fresh.py`.
 Release modes, used by `.github/workflows/deploy-release.yml` (#46):
 
 - `--package <dir> --version <calver>` zips the committed `extension/` folder into
-  `<dir>/gherkin-<YY.MM.DD>.zip`: the manifest at the root of the archive, stamped with
+  `<dir>/agent-bdd-<YY.MM.DD>.zip`: the manifest at the root of the archive, stamped with
   the package CalVer spelled `YY.MM.DD`, `.extensionignore` applied, the repository
   `LICENSE` added and fixed timestamps, so the sha256 sent to the catalog can be rebuilt.
 - `--release-plan <calver>` prints the extension version, its scoped tag, the archive
@@ -22,7 +22,7 @@ Release modes, used by `.github/workflows/deploy-release.yml` (#46):
 
 PyPI and the git tags use `vYYMMDD`; the catalog bot of github/spec-kit requires `X.Y.Z`
 and a tag that embeds it, so the extension of `v261210` is `26.12.10`, released under the
-scoped tag `gherkin-v26.12.10`. A second release of the day (`vYYMMDD.HHMMSS`) has no
+scoped tag `agent-bdd-v26.12.10`. A second release of the day (`vYYMMDD.HHMMSS`) has no
 `X.Y.Z` of its own and ships no extension. The committed manifest carries the placeholder
 `0.dev0`, below every release. Checked by `tests/test_extension_package.py` and
 `tests/test_extension_submission.py`.
@@ -75,7 +75,7 @@ COMMANDS: list[CommandSpec] = [
         rewrites=[
             (
                 "Suggest `gherkin-scaffold-steps` next.",
-                "Suggest the `speckit.gherkin.scaffold` command next.",
+                "Suggest the `speckit.agent-bdd.scaffold` command next.",
             ),
         ],
     ),
@@ -91,12 +91,12 @@ COMMANDS: list[CommandSpec] = [
             "```\n"
             "\n"
             "$ARGUMENTS lists the feature files to bind. When empty, take the files drafted\n"
-            "most recently by the `speckit.gherkin.draft` command."
+            "most recently by the `speckit.agent-bdd.draft` command."
         ),
         rewrites=[
             (
                 "`gherkin-from-spec-kit`).",
-                "`speckit.gherkin.draft` command).",
+                "`speckit.agent-bdd.draft` command).",
             ),
             (
                 'calls `config.addinivalue_line("markers", ...)` — see '
@@ -270,8 +270,8 @@ def release_plan(package_version: str) -> dict[str, str]:
     version = spec_kit_version(package_version)
     return {
         "version": version,
-        "tag": f"gherkin-v{version}",
-        "archive": f"gherkin-{version}.zip",
+        "tag": f"agent-bdd-v{version}",
+        "archive": f"agent-bdd-{version}.zip",
         "publishable": "true" if X_Y_Z.fullmatch(version) else "false",
     }
 
@@ -289,7 +289,7 @@ def package(dest: Path, version: str, source: Path | None = None) -> Path:
     contents["extension.yml"] = stamp_version(manifest, extension_version).encode("utf-8")
     contents.setdefault("LICENSE", (REPO_ROOT / "LICENSE").read_bytes())
     dest.mkdir(parents=True, exist_ok=True)
-    archive = dest / f"gherkin-{extension_version}.zip"
+    archive = dest / f"agent-bdd-{extension_version}.zip"
     with zipfile.ZipFile(archive, "w") as zipped:
         for name in sorted(contents):
             info = zipfile.ZipInfo(name, date_time=ZIP_DATE)
@@ -380,9 +380,9 @@ def submission(package_version: str, sha256: str, update: bool = False) -> Submi
             f"specify extension add {extension['id']} --from {download}",
             "",
             "# Draft feature files from a spec, bind their steps, check FR coverage",
-            "/speckit.gherkin.draft specs/001-feature/spec.md",
-            "/speckit.gherkin.scaffold",
-            "/speckit.gherkin.verify specs/001-feature/spec.md features/",
+            "/speckit.agent-bdd.draft specs/001-feature/spec.md",
+            "/speckit.agent-bdd.scaffold",
+            "/speckit.agent-bdd.verify specs/001-feature/spec.md features/",
         ]
     )
     testing = "\n".join(
@@ -396,7 +396,7 @@ def submission(package_version: str, sha256: str, update: bool = False) -> Submi
             "",
             "**Test scenarios:**",
             "1. `tests/test_extension_package.py` installs the archive with"
-            " `specify extension add gherkin --from <url>` and checks that it renders the same"
+            " `specify extension add agent-bdd --from <url>` and checks that it renders the same"
             " commands as a `--dev` install",
             "2. `tests/test_extension_fresh.py` checks that the command files match the skills"
             " they are generated from",

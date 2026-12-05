@@ -62,7 +62,7 @@ template and how the shape varies.
    Keep scenario order as in the spec. Do not touch any file under `specs/`.
 9. Report at the end: files drafted, scenarios per file, `FR-xxx` ids left uncovered, `# TODO`
    comments left, and any spec area you could not anchor (free-form layout, unfamiliar preset).
-   Suggest the `speckit.gherkin.scaffold` command next.
+   Suggest the `speckit.agent-bdd.scaffold` command next.
 
 ## Rules
 

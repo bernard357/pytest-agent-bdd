@@ -116,4 +116,4 @@ use the same anchors a `/speckit.specify` spec uses, so the extraction skill nee
   `tasks`, `implement`, never change code or existing documents, and never edit a spec that
   came from `/speckit.specify`.
 - The importer is a companion skill, not an extension command: its input is prose, so it
-  falls outside the extension selection rule used by `speckit.gherkin.draft`.
+  falls outside the extension selection rule used by `speckit.agent-bdd.draft`.

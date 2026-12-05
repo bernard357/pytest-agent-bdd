@@ -19,7 +19,7 @@ Drive common tasks through `make`; do not call the underlying tools directly. Ru
 | `make test-puppets` | Run every puppet scripted, then replayed from its cassettes |
 | `make record-puppets` | Run every puppet on Amazon Bedrock with `--agent-record` (needs AWS credentials) |
 | `make build` | Build the wheel and sdist (version from the git tag) |
-| `make package-extension` | Zip the Spec Kit extension into `dist/gherkin-<version>.zip`, stamped with the package version |
+| `make package-extension` | Zip the Spec Kit extension into `dist/agent-bdd-<version>.zip`, stamped with the package version |
 | `make build-documentation` | Generate the API reference and build the VitePress site |
 | `make serve-documentation` | Generate the API reference and serve the site with hot reload |
 | `make clean` | Remove build artifacts and caches |
@@ -59,7 +59,7 @@ pytest-agent-bdd/
 ├── skills/                 # agent skills shipped with the project (gherkin-workflows router and companions)
 ├── extension/              # Spec Kit extension package, generated from skills/ by scripts/build_extension.py
 ├── .specify/               # Spec Kit process layer: constitution, templates, scripts, extension registry (CLI-managed)
-├── .opencode/commands/     # /speckit.* commands rendered for OpenCode, core plus the gherkin extension (CLI-managed)
+├── .opencode/commands/     # /speckit.* commands rendered for OpenCode, core plus the agent-bdd extension (CLI-managed)
 ├── scripts/                # repository helpers: reference generator, docs and skills checkers, extension builder
 ├── Makefile                # the single toolbox
 ├── pyproject.toml          # metadata, deps, entry points (hatchling and hatch-vcs, tag-driven)
@@ -89,7 +89,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 
 - Never auto-commit or auto-stage — stage specific files only.
 - Always load the `write-git-commit` skill before committing — it drafts the message, shows it, and waits for approval.
-- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; record changes in `CHANGES.md` under `## Pending` first. The same tag runs `deploy-release.yml`, which releases the Spec Kit extension as `gherkin-v<YY.MM.DD>` with a drafted catalog submission; a manual run of that workflow with the tag files the submission in github/spec-kit with the `SPECKIT_SUBMISSION_TOKEN` secret.
+- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; record changes in `CHANGES.md` under `## Pending` first. The same tag runs `deploy-release.yml`, which releases the Spec Kit extension as `agent-bdd-v<YY.MM.DD>` with a drafted catalog submission; a manual run of that workflow with the tag files the submission in github/spec-kit with the `SPECKIT_SUBMISSION_TOKEN` secret.
 
 ## Running tests and checks
 

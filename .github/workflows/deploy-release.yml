@@ -2,8 +2,8 @@ name: Deploy release
 
 # Ships the Spec Kit extension of every release (#46). PyPI and the git tags use the
 # CalVer `vYYMMDD`; the Spec Kit catalog requires `X.Y.Z` and a tag that embeds it, so the
-# release of `v261210` creates the scoped release `gherkin-v26.12.10` with
-# `gherkin-26.12.10.zip`, its sha256 and a drafted catalog submission.
+# release of `v261210` creates the scoped release `agent-bdd-v26.12.10` with
+# `agent-bdd-26.12.10.zip`, its sha256 and a drafted catalog submission.
 #
 # Catalog entries change only through an issue filed in github/spec-kit, which their
 # maintainers label before their bot validates it. A tag push drafts that issue and links
@@ -78,7 +78,7 @@ jobs:
           (cd build/extension && sha256sum "$ARCHIVE" > "$ARCHIVE.sha256")
           update=""
           if curl -fsSL https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json \
-              | python -c "import json, sys; sys.exit('gherkin' not in json.load(sys.stdin)['extensions'])"; then
+              | python -c "import json, sys; sys.exit('agent-bdd' not in json.load(sys.stdin)['extensions'])"; then
             update="--update"
           fi
           python scripts/build_extension.py --submission "build/extension/$ARCHIVE" \
@@ -96,7 +96,7 @@ jobs:
             echo "The Spec Kit extension of $GITHUB_REF_NAME, spelled $VERSION for the Spec Kit catalog."
             echo
             echo '```shell'
-            echo "specify extension add gherkin --from $url"
+            echo "specify extension add agent-bdd --from $url"
             echo '```'
           } > build/notes.md
           gh release create "$SCOPED_TAG" build/extension/* --target "$GITHUB_SHA" \
@@ -152,7 +152,7 @@ jobs:
           gh release download "$scoped_tag" --pattern "$archive" --dir build/extension
           update=""
           if curl -fsSL https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json \
-              | python -c "import json, sys; sys.exit('gherkin' not in json.load(sys.stdin)['extensions'])"; then
+              | python -c "import json, sys; sys.exit('agent-bdd' not in json.load(sys.stdin)['extensions'])"; then
             update="--update"
           fi
           python scripts/build_extension.py --submission "build/extension/$archive" \

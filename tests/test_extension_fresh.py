@@ -48,7 +48,7 @@ def test_manifest_command_names_are_canonical() -> None:
     names = re.findall(r'name:\s*"(speckit\.[^"]+)"', manifest)
     assert names, "manifest declares no speckit command"
     for name in names:
-        assert re.fullmatch(r"speckit\.gherkin\.[a-z0-9-]+", name), f"bad command name: {name}"
+        assert re.fullmatch(r"speckit\.agent-bdd\.[a-z0-9-]+", name), f"bad command name: {name}"
 
 
 def test_generated_bodies_hide_repo_internals(tmp_path: Path) -> None:

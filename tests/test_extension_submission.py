@@ -31,7 +31,7 @@ CALVER = "261210"
 VERSION = "26.12.10"
 SHA256 = "0123456789abcdef" * 4
 REPOSITORY = "https://github.com/bernard357/pytest-agent-bdd"
-DOWNLOAD = f"{REPOSITORY}/releases/download/gherkin-v{VERSION}/gherkin-{VERSION}.zip"
+DOWNLOAD = f"{REPOSITORY}/releases/download/agent-bdd-v{VERSION}/agent-bdd-{VERSION}.zip"
 
 
 def form_fields() -> list[dict]:
@@ -91,7 +91,7 @@ def test_required_fields_are_filled(submission) -> None:
 
 def test_values_meet_the_checks_of_the_catalog_bot(submission) -> None:
     found = sections(submission.body)
-    assert found["Extension ID"] == "gherkin"
+    assert found["Extension ID"] == "agent-bdd"
     assert re.fullmatch(r"[a-z][a-z0-9-]*", found["Extension ID"])
     assert found["Version"] == VERSION
     assert re.fullmatch(r"\d+\.\d+\.\d+", found["Version"])
@@ -109,22 +109,23 @@ def test_values_meet_the_checks_of_the_catalog_bot(submission) -> None:
 
 def test_proposed_entry_matches_the_release(submission) -> None:
     entry = json.loads(unfence(sections(submission.body)["Proposed Catalog Entry"]))
-    assert list(entry) == ["gherkin"]
-    gherkin = entry["gherkin"]
-    assert gherkin["id"] == "gherkin"
+    assert list(entry) == ["agent-bdd"]
+    gherkin = entry["agent-bdd"]
+    assert gherkin["id"] == "agent-bdd"
+    assert gherkin["name"] == "Agent BDD"
     assert gherkin["version"] == VERSION
     assert gherkin["download_url"] == DOWNLOAD
     assert gherkin["sha256"] == SHA256
     assert gherkin["requires"] == {"speckit_version": ">=1.0.0"}
     assert gherkin["provides"] == {"commands": 3, "hooks": 1}
-    assert gherkin["tags"] == ["testing", "gherkin", "bdd", "acceptance-testing"]
+    assert gherkin["tags"] == ["ai-agents", "bdd", "gherkin", "acceptance-testing", "testing"]
     assert gherkin["verified"] is False
 
 
 def test_title_says_add_or_update(submission) -> None:
-    assert submission.title == "[Extension]: Add Gherkin from Spec Kit"
+    assert submission.title == "[Extension]: Add Agent BDD"
     update = build_extension.submission(CALVER, SHA256, update=True)
-    assert update.title == f"[Extension]: Update Gherkin from Spec Kit to v{VERSION}"
+    assert update.title == f"[Extension]: Update Agent BDD to v{VERSION}"
 
 
 def test_url_prefills_the_form_with_the_drafted_values(submission) -> None:

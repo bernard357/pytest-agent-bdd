@@ -1,4 +1,4 @@
-# Spec Kit extension: Gherkin from Spec Kit
+# Spec Kit extension: Agent BDD
 
 The extension package for the Gherkin extraction skills (#35). This folder is the
 installable unit; it is built from the skills in `skills/`, never edited by hand.
@@ -22,7 +22,7 @@ extension/
 The extension has no version of its own: it takes the CalVer of the package, from the git
 tag (#46). PyPI and the git tags use `vYYMMDD`, while the Spec Kit catalog requires `X.Y.Z`
 and a tag that embeds it, so the release of `v261210` ships the extension `26.12.10`
-under the scoped tag `gherkin-v26.12.10` (leading zeros go: `v260105` gives `26.1.5`). A
+under the scoped tag `agent-bdd-v26.12.10` (leading zeros go: `v260105` gives `26.1.5`). A
 second release of the day, `vYYMMDD.HHMMSS`, has no `X.Y.Z` of its own and ships no
 extension. The committed `extension.yml` carries the placeholder `0.dev0`, below every
 release, which is what a `--dev` install reports. Since `specify extension update` is
@@ -31,8 +31,8 @@ unchanged.
 
 ## Package
 
-`make package-extension` zips this folder into `dist/gherkin-<YY.MM.DD>.zip`, the archive
-a release ships for `specify extension add gherkin --from <url>` (#46). The manifest sits
+`make package-extension` zips this folder into `dist/agent-bdd-<YY.MM.DD>.zip`, the archive
+a release ships for `specify extension add agent-bdd --from <url>` (#46). The manifest sits
 at the root of the archive, stamped with the version of `make version` spelled `YY.MM.DD`,
 `.extensionignore` keeps this README and caches out, and the repository `LICENSE` is
 added, as the community catalog requires. Entries carry a fixed
@@ -43,8 +43,8 @@ date and no compression, so the same commit always gives the same sha256.
 ## Release and catalog
 
 `.github/workflows/deploy-release.yml` runs on every `vYYMMDD` tag, next to the PyPI
-release. It builds the archive, then creates the release `gherkin-v<YY.MM.DD>`, not marked
-latest, with the archive, its `.sha256` and `gherkin-<YY.MM.DD>-submission.md`. It skips a
+release. It builds the archive, then creates the release `agent-bdd-v<YY.MM.DD>`, not marked
+latest, with the archive, its `.sha256` and `agent-bdd-<YY.MM.DD>-submission.md`. It skips a
 second release of the day and a scoped tag that already exists, so a published checksum
 never changes.
 
@@ -66,12 +66,12 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
 `specify` CLI 1.4.6:
 
 - `schema_version: "1.0"` is the current manifest schema.
-- Extension id must match `^[a-z0-9-]+$`; `gherkin` is valid. Version format: PEP 440
+- Extension id must match `^[a-z0-9-]+$`; `agent-bdd` is valid, chosen over `gherkin` to stand apart from `bdd` (spec-kit-bdd) in the catalog. Version format: PEP 440
   for `specify`, but `X.Y.Z` with digits only for the catalog bot of github/spec-kit, with
-  a release tag that embeds it (`vX.Y.Z` or a scoped `gherkin-vX.Y.Z`); `26.12.10` sorts
+  a release tag that embeds it (`vX.Y.Z` or a scoped `agent-bdd-vX.Y.Z`); `26.12.10` sorts
   above the former `1.1.0`.
-- Command names must match `^speckit\.[a-z0-9-]+\.[a-z0-9-]+$` — `speckit.gherkin.draft`,
-  `speckit.gherkin.scaffold` and `speckit.gherkin.verify` comply. Command `file` paths are extension-root-relative.
+- Command names must match `^speckit\.[a-z0-9-]+\.[a-z0-9-]+$` — `speckit.agent-bdd.draft`,
+  `speckit.agent-bdd.scaffold` and `speckit.agent-bdd.verify` comply. Command `file` paths are extension-root-relative.
 - `requires.commands` lists the core commands whose artefacts this extension consumes:
   `speckit.specify` (produces `spec.md`) and `speckit.plan` (the hook anchor).
 - Per-command `resources` enables **copy mode**: listed files are copied into the generated
@@ -86,7 +86,7 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
   there makes `specify extension search` find the extension while installing still takes
   `--from <url>` (#46). A plain `http://` URL is accepted for localhost only, `file://`
   is refused.
-- Rendering is per integration: Copilot gets skills at `.github/skills/speckit-gherkin-*/`,
+- Rendering is per integration: Copilot gets skills at `.github/skills/speckit-agent-bdd-*/`,
   opencode gets commands at `.opencode/commands/`; one package covers every integration.
 
 ## How this compares with spec-kit-bdd
@@ -116,6 +116,6 @@ From this repository, with a Spec Kit project as the target:
 # development, from the repository root of pytest-agent-bdd
 $ specify extension add --dev ./extension
 
-# release: the archive of a release, from its release gherkin-v<YY.MM.DD>
-$ specify extension add gherkin --from https://github.com/bernard357/pytest-agent-bdd/releases/download/gherkin-v<YY.MM.DD>/gherkin-<YY.MM.DD>.zip
+# release: the archive of a release, from its release agent-bdd-v<YY.MM.DD>
+$ specify extension add agent-bdd --from https://github.com/bernard357/pytest-agent-bdd/releases/download/agent-bdd-v<YY.MM.DD>/agent-bdd-<YY.MM.DD>.zip
 ```
