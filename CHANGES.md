@@ -7,6 +7,9 @@
 - `pytest-cov` joins the `dev` extra and `make coverage` runs the suite with a coverage report of `src/pytest_agent_bdd`, so a fresh `make setup` provides the metrics the release process records under `### Metrics` in `CHANGES.md`.
 
 ### Changed
+
+- Every section of the left panel of the documentation site can be folded: each group of `documentation/.vitepress/sidebar.json` sets `"collapsed": false`, so it starts open and shows its toggle, and `scripts/docs_structure_check.py` reports a group without a `collapsed` key so that `make lint` keeps new sections foldable (#45).
+
 ### Fixed
 ### Removed
 

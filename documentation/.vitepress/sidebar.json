@@ -1,6 +1,7 @@
 [
   {
     "text": "Start here",
+    "collapsed": false,
     "items": [
       { "text": "Home", "link": "/" },
       { "text": "Getting started", "link": "/getting-started-guide" },
@@ -10,6 +11,7 @@
   },
   {
     "text": "Guides",
+    "collapsed": false,
     "items": [
       { "text": "Writing a behavioral contract", "link": "/contracting-guide" },
       { "text": "Writing an adapter", "link": "/adapters-guide" },
@@ -22,6 +24,7 @@
   },
   {
     "text": "Framework workbooks",
+    "collapsed": false,
     "items": [
       { "text": "LangGraph", "link": "/langgraph-workbook" },
       { "text": "Pydantic AI", "link": "/pydantic-ai-workbook" },
@@ -32,6 +35,7 @@
   },
   {
     "text": "Use cases",
+    "collapsed": false,
     "items": [
       { "text": "Overview", "link": "/use-cases-workbook" },
       { "text": "Tool-using agent", "link": "/test-tool-calls-guide" },
@@ -43,10 +47,12 @@
   },
   {
     "text": "Reference",
+    "collapsed": false,
     "items": [{ "text": "Python API", "link": "/reference" }]
   },
   {
     "text": "Design",
+    "collapsed": false,
     "items": [
       { "text": "Architecture and design decisions", "link": "/pytest-agent-bdd-design" }
     ]

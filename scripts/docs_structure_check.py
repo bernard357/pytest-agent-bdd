@@ -2,7 +2,8 @@
 
 A page is a ``*.md`` file of ``documentation/`` whose name does not start with
 an underscore. ``reference.md`` is generated and excluded. The checker fails
-when a page is missing from ``.vitepress/sidebar.json``, when its H1 differs
+when a sidebar group has no ``collapsed`` key (so it cannot be folded), when a
+page is missing from ``.vitepress/sidebar.json``, when its H1 differs
 from its sidebar label, when a step heading of a guide/procedure uses a dash,
 when the last section of a reading page is not ``Next steps``, when a stub
 "Moved to" section is left in place of a redirect, when a section is empty (a
@@ -127,9 +128,21 @@ def sidebar_entries(root: Path) -> dict[str, str]:
     return entries
 
 
+def unfoldable_groups(root: Path) -> list[str]:
+    """Return the labels of the sidebar groups that set no ``collapsed`` key.
+
+    VitePress shows the fold toggle of a group only when ``collapsed`` is set,
+    to ``false`` (open by default) or ``true`` (folded by default).
+    """
+    sidebar = json.loads((root / ".vitepress" / "sidebar.json").read_text(encoding="utf-8"))
+    return [group["text"] for group in sidebar if "collapsed" not in group]
+
+
 def check(root: Path = DEFAULT_ROOT) -> list[str]:
     """Return the violations found in the documentation source."""
     problems: list[str] = []
+    for text in unfoldable_groups(root):
+        problems.append(f"sidebar.json: group '{text}' is not foldable (no 'collapsed' key)")
     labels = sidebar_entries(root)
     for path in sorted(root.glob("[!_]*.md")):
         if path.name == "reference.md":

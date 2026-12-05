@@ -29,7 +29,13 @@ def docs(tmp_path: Path) -> Path:
     """A minimal documentation tree with a sidebar and a home page."""
     root = tmp_path / "documentation"
     (root / ".vitepress").mkdir(parents=True)
-    sidebar = [{"text": "Start", "items": [{"text": "A guide", "link": "/a-guide"}]}]
+    sidebar = [
+        {
+            "text": "Start",
+            "collapsed": False,
+            "items": [{"text": "A guide", "link": "/a-guide"}],
+        }
+    ]
     (root / ".vitepress" / "sidebar.json").write_text(json.dumps(sidebar), encoding="utf-8")
     home = "---\nlayout: home\ntitle: Home\n---\n\n## Get started\n\nSome body words.\n"
     (root / "index.md").write_text(home, encoding="utf-8")
@@ -116,6 +122,27 @@ def test_sidebar_label_override_allows_a_different_h1(checker, docs: Path) -> No
     front = "---\nsidebar_label: A guide\n---\n"
     body = "# A much longer title\n\nBody.\n\n## Next steps\n\nOn.\n"
     (docs / "a-guide.md").write_text(front + body, encoding="utf-8")
+    assert checker.check(docs) == []
+
+
+def _write_sidebar(docs: Path, sidebar: list) -> None:
+    (docs / ".vitepress" / "sidebar.json").write_text(json.dumps(sidebar), encoding="utf-8")
+
+
+def test_sidebar_group_without_collapsed_is_flagged(checker, docs: Path) -> None:
+    _write_sidebar(docs, [{"text": "Start", "items": [{"text": "A guide", "link": "/a-guide"}]}])
+    problems = checker.check(docs)
+    assert "sidebar.json: group 'Start' is not foldable (no 'collapsed' key)" in problems
+
+
+@pytest.mark.parametrize("collapsed", [True, False])
+def test_sidebar_group_with_collapsed_is_foldable(checker, docs: Path, collapsed: bool) -> None:
+    group = {
+        "text": "Start",
+        "collapsed": collapsed,
+        "items": [{"text": "A guide", "link": "/a-guide"}],
+    }
+    _write_sidebar(docs, [group])
     assert checker.check(docs) == []
 
 
