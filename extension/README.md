@@ -19,22 +19,46 @@ extension/
 `tests/test_extension_fresh.py` fails when the committed output is stale. After editing a
 `SKILL.md`, rerun the generator; there is no version to bump by hand.
 
-The extension has no version of its own: one CalVer version, from the git tag, names the
-PyPI package, the release archive and the community catalog entry (#46). The committed
-`extension.yml` carries the placeholder `0.dev0`, below every release, which is what a
-`--dev` install reports; the archive gets the version of `hatch version`. Since
-`specify extension update` is version-driven, every release reaches installed copies,
-even one that leaves the skills unchanged.
+The extension has no version of its own: it takes the CalVer of the package, from the git
+tag (#46). PyPI and the git tags use `vYYMMDD`, while the Spec Kit catalog requires `X.Y.Z`
+and a tag that embeds it, so the release of `v261210` ships the extension `26.12.10`
+under the scoped tag `gherkin-v26.12.10` (leading zeros go: `v260105` gives `26.1.5`). A
+second release of the day, `vYYMMDD.HHMMSS`, has no `X.Y.Z` of its own and ships no
+extension. The committed `extension.yml` carries the placeholder `0.dev0`, below every
+release, which is what a `--dev` install reports. Since `specify extension update` is
+version-driven, every release reaches installed copies, even one that leaves the skills
+unchanged.
 
 ## Package
 
-`make package-extension` zips this folder into `dist/gherkin-<calver>.zip`, the archive a
-release ships for `specify extension add gherkin --from <url>` (#46). The manifest sits at
-the root of the archive, stamped with the version of `make version`, `.extensionignore` keeps this README and caches out, and the
-repository `LICENSE` is added, as the community catalog requires. Entries carry a fixed
+`make package-extension` zips this folder into `dist/gherkin-<YY.MM.DD>.zip`, the archive
+a release ships for `specify extension add gherkin --from <url>` (#46). The manifest sits
+at the root of the archive, stamped with the version of `make version` spelled `YY.MM.DD`,
+`.extensionignore` keeps this README and caches out, and the repository `LICENSE` is
+added, as the community catalog requires. Entries carry a fixed
 date and no compression, so the same commit always gives the same sha256.
 `tests/test_extension_package.py` checks the layout and installs the ZIP with the real
 `specify` CLI over localhost HTTP, expecting the same commands as a `--dev` install.
+
+## Release and catalog
+
+`.github/workflows/deploy-release.yml` runs on every `vYYMMDD` tag, next to the PyPI
+release. It builds the archive, then creates the release `gherkin-v<YY.MM.DD>`, not marked
+latest, with the archive, its `.sha256` and `gherkin-<YY.MM.DD>-submission.md`. It skips a
+second release of the day and a scoped tag that already exists, so a published checksum
+never changes.
+
+The community catalog changes only through an issue filed in github/spec-kit with their
+`extension_submission.yml` form, which a maintainer labels before their bot validates the
+archive and opens the catalog pull request. The submission file is that issue, drafted in
+the layout of the form: every field, both checklists ticked, the proposed catalog entry
+and a `### SHA-256` section. The job summary links the form prefilled with the text
+fields. To file the drafted issue instead, run the workflow manually with the tag, for
+example `v261210`; it needs the repository secret `SPECKIT_SUBMISSION_TOKEN`, a token that
+can open issues in github/spec-kit, since `GITHUB_TOKEN` cannot write to another
+repository. Filing is the attestation of the checklists: run it once the release has been
+tried on a real project. `tests/test_extension_submission.py` checks the draft against
+the form recorded in `fixtures/spec-kit/reference/extension_submission.yml`.
 
 ## Manifest facts verified against the current toolkit
 
@@ -42,9 +66,10 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
 `specify` CLI 1.4.6:
 
 - `schema_version: "1.0"` is the current manifest schema.
-- Extension id must match `^[a-z0-9-]+$`; `gherkin` is valid. Version format: PEP 440,
-  SemVer recommended but not enforced; the CalVer of the package is used (`261210`,
-  `261210.143000`), and it sorts above the former `1.1.0`.
+- Extension id must match `^[a-z0-9-]+$`; `gherkin` is valid. Version format: PEP 440
+  for `specify`, but `X.Y.Z` with digits only for the catalog bot of github/spec-kit, with
+  a release tag that embeds it (`vX.Y.Z` or a scoped `gherkin-vX.Y.Z`); `26.12.10` sorts
+  above the former `1.1.0`.
 - Command names must match `^speckit\.[a-z0-9-]+\.[a-z0-9-]+$` — `speckit.gherkin.draft`,
   `speckit.gherkin.scaffold` and `speckit.gherkin.verify` comply. Command `file` paths are extension-root-relative.
 - `requires.commands` lists the core commands whose artefacts this extension consumes:
@@ -55,8 +80,8 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
 - Hook points include `after_plan`; hook objects take `command`, `optional`, `prompt`.
   The draft hook is optional (a human gate is the point).
 - `.extensionignore` uses gitignore-style patterns; the file itself is always excluded.
-- Distribution: `specify extension add --dev <dir>` for development, ZIP archives via
-  `--from <url>` for release installs. The default catalog lists only `spec-kit-core`
+- Distribution: ZIP archives via `--from <url>` for release installs,
+  `specify extension add --dev <dir>` for contributors. The default catalog lists only `spec-kit-core`
   extensions; the community catalog takes submissions but is discovery-only, so a listing
   there makes `specify extension search` find the extension while installing still takes
   `--from <url>` (#46). A plain `http://` URL is accepted for localhost only, `file://`
@@ -91,6 +116,6 @@ From this repository, with a Spec Kit project as the target:
 # development, from the repository root of pytest-agent-bdd
 $ specify extension add --dev ./extension
 
-# release, once a GitHub release carries the ZIP built by make package-extension
-$ specify extension add gherkin --from <release-zip-url>
+# release: the archive of a release, from its release gherkin-v<YY.MM.DD>
+$ specify extension add gherkin --from https://github.com/bernard357/pytest-agent-bdd/releases/download/gherkin-v<YY.MM.DD>/gherkin-<YY.MM.DD>.zip
 ```

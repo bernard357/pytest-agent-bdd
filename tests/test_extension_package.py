@@ -1,12 +1,12 @@
 """The Spec Kit extension ships as a ZIP that installs like the `--dev` route (#46).
 
 `scripts/build_extension.py --package <dir> --version <calver>` writes
-`gherkin-<calver>.zip` from `extension/`: the manifest at the root of the archive, stamped
-with the CalVer version of the package, `.extensionignore` applied, the repository
-`LICENSE` added, and fixed timestamps so the sha256 sent to the community catalog can be
-rebuilt. One version names the PyPI package, the archive and the catalog entry. The last
-test installs the ZIP over localhost HTTP with the real `specify` CLI and compares the
-rendered commands with a `--dev` install.
+`gherkin-<YY.MM.DD>.zip` from `extension/`: the manifest at the root of the archive,
+stamped with the package CalVer spelled `YY.MM.DD` as the Spec Kit catalog requires,
+`.extensionignore` applied, the repository `LICENSE` added, and fixed timestamps so the
+sha256 sent to the community catalog can be rebuilt. The last test installs the ZIP over
+localhost HTTP with the real `specify` CLI and compares the rendered commands with a
+`--dev` install.
 """
 
 import functools
@@ -33,6 +33,7 @@ _spec.loader.exec_module(build_extension)
 
 EXTENSION = REPO_ROOT / "extension"
 CALVER = "261210"
+SPEC_KIT = "26.12.10"
 
 
 @pytest.fixture
@@ -46,7 +47,7 @@ def names(path: Path) -> set[str]:
 
 
 def test_archive_is_named_after_the_package_version(archive: Path) -> None:
-    assert archive.name == f"gherkin-{CALVER}.zip"
+    assert archive.name == f"gherkin-{SPEC_KIT}.zip"
 
 
 def test_manifest_and_license_sit_at_the_root(archive: Path) -> None:
@@ -54,17 +55,20 @@ def test_manifest_and_license_sit_at_the_root(archive: Path) -> None:
     with zipfile.ZipFile(archive) as zipped:
         shipped = zipped.read("extension.yml").decode("utf-8")
         assert zipped.read("LICENSE") == (REPO_ROOT / "LICENSE").read_bytes()
-    assert shipped == build_extension.stamp_version(committed, CALVER)
-    assert f'  version: "{CALVER}"\n' in shipped
+    assert shipped == build_extension.stamp_version(committed, SPEC_KIT)
+    assert f'  version: "{SPEC_KIT}"\n' in shipped
 
 
 def test_committed_manifest_carries_the_development_placeholder() -> None:
     committed = (EXTENSION / "extension.yml").read_text(encoding="utf-8")
     assert '  version: "0.dev0"\n' in committed
-    assert Version("0.dev0") < Version("1.1.0") < Version(CALVER) < Version(f"{CALVER}.143000")
+    assert Version("0.dev0") < Version("1.1.0") < Version(SPEC_KIT) < Version(f"{SPEC_KIT}.143000")
+    assert Version(SPEC_KIT) < Version("26.12.11") < Version("27.1.1")
 
 
-@pytest.mark.parametrize("version", ["261210", "261210.143000", "261130.post1.dev33+g9a36169"])
+@pytest.mark.parametrize(
+    "version", ["26.12.10", "26.12.10.143000", "26.11.30.post1.dev33+g9a36169"]
+)
 def test_stamping_accepts_package_versions(version: str) -> None:
     committed = (EXTENSION / "extension.yml").read_text(encoding="utf-8")
     stamped = build_extension.stamp_version(committed, version)
@@ -78,6 +82,45 @@ def test_stamping_refuses_what_is_not_pep_440(version: str) -> None:
     committed = (EXTENSION / "extension.yml").read_text(encoding="utf-8")
     with pytest.raises(SystemExit):
         build_extension.stamp_version(committed, version)
+
+
+@pytest.mark.parametrize(
+    ("package_version", "expected"),
+    [
+        ("261210", "26.12.10"),
+        ("260105", "26.1.5"),  # no leading zeros, as X.Y.Z requires
+        ("300101", "30.1.1"),
+        ("261210.143000", "26.12.10.143000"),
+        ("261130.post1.dev33+g9a36169", "26.11.30.post1.dev33+g9a36169"),
+    ],
+)
+def test_package_calver_maps_to_the_spec_kit_spelling(package_version: str, expected: str) -> None:
+    assert build_extension.spec_kit_version(package_version) == expected
+
+
+@pytest.mark.parametrize("package_version", ["1.1.0", "v261210", "261310", "261200", "2612"])
+def test_mapping_refuses_what_is_not_a_package_calver(package_version: str) -> None:
+    with pytest.raises(SystemExit):
+        build_extension.spec_kit_version(package_version)
+
+
+@pytest.mark.parametrize(
+    ("package_version", "publishable"),
+    [
+        ("261210", True),
+        ("261210.143000", False),  # a second release of the day ships no extension
+        ("261130.post1.dev33+g9a36169", False),  # a build between tags
+    ],
+)
+def test_release_plan_names_the_scoped_tag(package_version: str, publishable: bool) -> None:
+    plan = build_extension.release_plan(package_version)
+    version = build_extension.spec_kit_version(package_version)
+    assert plan == {
+        "version": version,
+        "tag": f"gherkin-v{version}",
+        "archive": f"gherkin-{version}.zip",
+        "publishable": "true" if publishable else "false",
+    }
 
 
 def test_generated_headers_carry_no_version() -> None:
@@ -171,5 +214,5 @@ def test_zip_install_renders_like_the_dev_install(archive: Path, tmp_path: Path)
     ]
     assert zip_commands == rendered(from_dev)
     installed = from_zip / ".specify" / "extensions" / "gherkin"
-    assert f'  version: "{CALVER}"\n' in (installed / "extension.yml").read_text(encoding="utf-8")
+    assert f'  version: "{SPEC_KIT}"\n' in (installed / "extension.yml").read_text(encoding="utf-8")
     assert not (installed / ".specify-dev").exists()

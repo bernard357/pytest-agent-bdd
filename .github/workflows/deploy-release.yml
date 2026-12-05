@@ -1,0 +1,167 @@
+name: Deploy release
+
+# Ships the Spec Kit extension of every release (#46). PyPI and the git tags use the
+# CalVer `vYYMMDD`; the Spec Kit catalog requires `X.Y.Z` and a tag that embeds it, so the
+# release of `v261210` creates the scoped release `gherkin-v26.12.10` with
+# `gherkin-26.12.10.zip`, its sha256 and a drafted catalog submission.
+#
+# Catalog entries change only through an issue filed in github/spec-kit, which their
+# maintainers label before their bot validates it. A tag push drafts that issue and links
+# a prefilled form in the job summary; a manual run with a `tag` input files it with the
+# `SPECKIT_SUBMISSION_TOKEN` secret, since GITHUB_TOKEN cannot write to another repository.
+
+on:
+  push:
+    tags:
+      - "v[0-9][0-9][0-9][0-9][0-9][0-9]*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Package tag whose extension is submitted to the catalog, e.g. v261210"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    name: Release the Spec Kit extension
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install hatch hatch-vcs pyyaml
+      - name: Plan the release
+        id: plan
+        run: |
+          package="$(hatch version)"
+          if [ "v$package" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::hatch version gives $package for the tag $GITHUB_REF_NAME"
+            exit 1
+          fi
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          python scripts/build_extension.py --release-plan "$package" | tee -a "$GITHUB_OUTPUT"
+      - name: Check that the release is new
+        id: check
+        env:
+          PUBLISHABLE: ${{ steps.plan.outputs.publishable }}
+          SCOPED_TAG: ${{ steps.plan.outputs.tag }}
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          if [ "$PUBLISHABLE" != "true" ]; then
+            echo "::notice::$VERSION is not X.Y.Z: a second release of the day ships no extension"
+            echo "ship=false" >> "$GITHUB_OUTPUT"
+          elif git ls-remote --exit-code --tags origin "refs/tags/$SCOPED_TAG" > /dev/null; then
+            echo "::notice::$SCOPED_TAG exists already: its archive and checksum stay untouched"
+            echo "ship=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ship=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build the archive and draft the submission
+        id: build
+        if: steps.check.outputs.ship == 'true'
+        env:
+          PACKAGE: ${{ steps.plan.outputs.package }}
+          ARCHIVE: ${{ steps.plan.outputs.archive }}
+        run: |
+          python scripts/build_extension.py --package build/extension --version "$PACKAGE"
+          (cd build/extension && sha256sum "$ARCHIVE" > "$ARCHIVE.sha256")
+          update=""
+          if curl -fsSL https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json \
+              | python -c "import json, sys; sys.exit('gherkin' not in json.load(sys.stdin)['extensions'])"; then
+            update="--update"
+          fi
+          python scripts/build_extension.py --submission "build/extension/$ARCHIVE" \
+            --version "$PACKAGE" $update >> "$GITHUB_OUTPUT"
+      - name: Create the scoped release
+        if: steps.check.outputs.ship == 'true'
+        env:
+          SCOPED_TAG: ${{ steps.plan.outputs.tag }}
+          VERSION: ${{ steps.plan.outputs.version }}
+          ARCHIVE: ${{ steps.plan.outputs.archive }}
+          SUBMISSION_URL: ${{ steps.build.outputs.url }}
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$SCOPED_TAG/$ARCHIVE"
+          {
+            echo "The Spec Kit extension of $GITHUB_REF_NAME, spelled $VERSION for the Spec Kit catalog."
+            echo
+            echo '```shell'
+            echo "specify extension add gherkin --from $url"
+            echo '```'
+          } > build/notes.md
+          gh release create "$SCOPED_TAG" build/extension/* --target "$GITHUB_SHA" \
+            --title "Spec Kit extension $VERSION" --notes-file build/notes.md --latest=false
+          {
+            echo "## Spec Kit extension $VERSION"
+            echo
+            echo "Released as [$SCOPED_TAG]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$SCOPED_TAG)."
+            echo
+            echo "To update the community catalog, [open the prefilled submission form]($SUBMISSION_URL)"
+            echo "and paste the checklists from \`$(basename "$ARCHIVE" .zip)-submission.md\`, or run this"
+            echo "workflow manually with the tag \`$GITHUB_REF_NAME\` to file the drafted issue."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  submit:
+    name: File the catalog submission
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Check the input and the token
+        env:
+          SPECKIT_SUBMISSION_TOKEN: ${{ secrets.SPECKIT_SUBMISSION_TOKEN }}
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]{6}$ ]]; then
+            echo "::error::$TAG is not a release tag vYYMMDD"
+            exit 1
+          fi
+          if [ -z "$SPECKIT_SUBMISSION_TOKEN" ]; then
+            echo "::error::Set the secret SPECKIT_SUBMISSION_TOKEN, a token that can open issues in github/spec-kit"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install hatch hatch-vcs pyyaml
+      - name: Draft the submission from the released archive
+        id: draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          package="${TAG#v}"
+          python scripts/build_extension.py --release-plan "$package" > build-plan.txt
+          scoped_tag="$(sed -n 's/^tag=//p' build-plan.txt)"
+          archive="$(sed -n 's/^archive=//p' build-plan.txt)"
+          gh release download "$scoped_tag" --pattern "$archive" --dir build/extension
+          update=""
+          if curl -fsSL https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json \
+              | python -c "import json, sys; sys.exit('gherkin' not in json.load(sys.stdin)['extensions'])"; then
+            update="--update"
+          fi
+          python scripts/build_extension.py --submission "build/extension/$archive" \
+            --version "$package" $update >> "$GITHUB_OUTPUT"
+      - name: File the issue in github/spec-kit
+        env:
+          GH_TOKEN: ${{ secrets.SPECKIT_SUBMISSION_TOKEN }}
+          TITLE: ${{ steps.draft.outputs.title }}
+          BODY: ${{ steps.draft.outputs.body }}
+        run: |
+          issue="$(gh issue create --repo github/spec-kit --title "$TITLE" --body-file "$BODY")"
+          echo "Filed $issue" >> "$GITHUB_STEP_SUMMARY"

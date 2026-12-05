@@ -13,6 +13,7 @@ be replayed and iterated over time.
 | `crm/demo/` | A runnable micro-project: binds `expected/` to the customer-support example agent and runs it offline |
 | `coverage/` | A small spec and two feature files with one gap of each kind — uncovered, awaiting clarification, orphan tag — for `tests/test_spec_coverage.py` |
 | `reference/spec-template.md` | The verbatim upstream Spec Kit spec template, copied from `github/spec-kit` (main branch, Dec-2026) |
+| `reference/extension_submission.yml` | The verbatim upstream issue form that submits an extension to the community catalog, copied from `github/spec-kit` (main branch, Dec-2026); `tests/test_extension_submission.py` checks the drafted submission against it |
 
 ## Replaying the draft
 
@@ -40,6 +41,15 @@ the skill's anchors for drift:
 $ curl -s -o fixtures/spec-kit/reference/spec-template.md \
     https://raw.githubusercontent.com/github/spec-kit/main/templates/spec-template.md
 $ git diff fixtures/spec-kit/reference/
+```
+
+The submission form churns too; refresh it the same way, then run
+`tests/test_extension_submission.py` and follow its failures in
+`scripts/build_extension.py`:
+
+```shell
+$ curl -s -o fixtures/spec-kit/reference/extension_submission.yml \
+    https://raw.githubusercontent.com/github/spec-kit/main/.github/ISSUE_TEMPLATE/extension_submission.yml
 ```
 
 If the diff moves the anchors recorded in

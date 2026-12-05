@@ -29,11 +29,22 @@ $ cp -r <path-to>/pytest-agent-bdd/skills/gherkin-* \
       <path-to>/pytest-agent-bdd/skills/spec-kit-from-backlog .agents/skills/
 ```
 
-The same loop ships as a Spec Kit extension from `extension/`: from the root of a clone of
-this repository, `specify extension add --dev ./extension` (or `specify extension add gherkin
---from <release-zip>` once packaged) registers the commands `speckit.gherkin.draft`,
-`speckit.gherkin.scaffold` and `speckit.gherkin.verify`, rendered into each integration's native form. The folder README
-lists both install routes.
+The same loop ships as a Spec Kit extension. Install the archive of a release into a Spec
+Kit project:
+
+```shell
+$ specify extension add gherkin --from https://github.com/bernard357/pytest-agent-bdd/releases/download/gherkin-v<YY.MM.DD>/gherkin-<YY.MM.DD>.zip
+```
+
+It registers the commands `speckit.gherkin.draft`, `speckit.gherkin.scaffold` and
+`speckit.gherkin.verify`, rendered into each integration's native form. The extension takes
+the CalVer of the package spelled `YY.MM.DD`, so the release `v261210` ships
+`gherkin-26.12.10.zip`. `specify extension search gherkin` finds it once it is listed in
+the Spec Kit community catalog, but that catalog is discovery-only by design: installing
+still takes `--from <url>`. Contributors install from a clone instead, with
+`specify extension add --dev ./extension` at the root of this repository. The
+[extension README](https://github.com/bernard357/pytest-agent-bdd/blob/main/extension/README.md)
+lists both routes and the release process.
 
 ## The loop: import, draft, scaffold, run
 

@@ -8,7 +8,7 @@ Test data of the repository: recorded streams, Gherkin features and other files 
 | `features/` | Static features that pytester tests copy into a temporary project with `pytester.copy_example` |
 | `judges/` | Human-labelled datasets and validation features of judges, one folder per judge, bound by the tests of `judges/<name>/test/`; validating a judge never runs an agent |
 | `puppet/` | Behavioral contract of the puppet agents, bound by every `puppets/<framework>/test/` |
-| `spec-kit/` | Source→spec→feature fixtures: `backlog/` for `spec-kit-from-backlog`, `crm/` for `gherkin-from-spec-kit` (expected drafts and a runnable offline demo, in `testpaths`), and a verbatim copy of the upstream spec template |
+| `spec-kit/` | Source→spec→feature fixtures: `backlog/` for `spec-kit-from-backlog`, `crm/` for `gherkin-from-spec-kit` (expected drafts and a runnable offline demo, in `testpaths`), and verbatim copies of the upstream spec template and extension submission form |
 | `tapes/` | VHS script `demo.tape` that renders `documentation/public/demo.gif`; a recording script, not a documentation page |
 
 ## What goes here

@@ -89,7 +89,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 
 - Never auto-commit or auto-stage — stage specific files only.
 - Always load the `write-git-commit` skill before committing — it drafts the message, shows it, and waits for approval.
-- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; record changes in `CHANGES.md` under `## Pending` first.
+- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; record changes in `CHANGES.md` under `## Pending` first. The same tag runs `deploy-release.yml`, which releases the Spec Kit extension as `gherkin-v<YY.MM.DD>` with a drafted catalog submission; a manual run of that workflow with the tag files the submission in github/spec-kit with the `SPECKIT_SUBMISSION_TOKEN` secret.
 
 ## Running tests and checks
 
