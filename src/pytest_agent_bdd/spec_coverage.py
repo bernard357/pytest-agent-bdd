@@ -7,7 +7,7 @@ a `Rule:` or an `Examples:` block covers every scenario below it.
 Run it from a project: `python -m pytest_agent_bdd.spec_coverage <spec.md> <features>`.
 It prints a report and exits with 0 when every requirement is covered, every tag
 points at a requirement and every feature file parses, with 1 when there is a gap, and
-with 2 on a missing input. Reading feature files needs pytest-bdd 8 or later.
+with 2 on a missing input.
 """
 
 from __future__ import annotations
@@ -17,6 +17,9 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from pytest_bdd.exceptions import GherkinParseError
+from pytest_bdd.gherkin_parser import get_gherkin_document
 
 FR_ID = re.compile(r"\bFR-\d{3,}\b")
 DEFINITION = re.compile(r"^\s*[-*]\s+\*\*(FR-\d{3,}(?:\s*/\s*(?:FR-)?\d{3,})*)\*\*")
@@ -95,8 +98,6 @@ def read_tags(path: Path, label: str) -> dict[str, list[str]]:
 
     Raises `pytest_bdd.exceptions.GherkinParseError` when the file is not valid Gherkin.
     """
-    from pytest_bdd.gherkin_parser import get_gherkin_document
-
     document = get_gherkin_document(str(path))
     found: dict[str, list[str]] = {}
     if document.feature is None:
@@ -128,8 +129,6 @@ def check_coverage(spec: Path, features: Path) -> CoverageReport:
         root, files = features.parent, [features]
     else:
         root, files = features, sorted(features.rglob("*.feature"))
-    from pytest_bdd.exceptions import GherkinParseError
-
     tagged: dict[str, list[str]] = {}
     unreadable: dict[str, str] = {}
     for path in files:
@@ -191,11 +190,7 @@ def main(argv: list[str] | None = None) -> int:
         if not path.exists():
             print(f"not found: {path}", file=sys.stderr)
             return 2
-    try:
-        report = check_coverage(arguments.spec, arguments.features)
-    except ImportError:
-        print("reading feature files needs pytest-bdd 8 or later", file=sys.stderr)
-        return 2
+    report = check_coverage(arguments.spec, arguments.features)
     print(render_report(report))
     return 0 if report.ok else 1
 

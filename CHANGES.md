@@ -4,9 +4,12 @@
 
 ### Added
 ### Changed
+
+- The package requires `pytest-bdd>=8`, up from 7: `pytest_agent_bdd.spec_coverage` reads feature files with `pytest_bdd.gherkin_parser`, which pytest-bdd 8 introduced (#47).
+
 ### Fixed
 
-- `python -m pytest_agent_bdd.spec_coverage` no longer crashes on a feature file that is not valid Gherkin: the report lists it under `unreadable files` with the line and the reason, and the check exits with 1. Reading feature files needs pytest-bdd 8; under pytest-bdd 7 the check now exits with 2 and says so instead of failing on import (#47).
+- `python -m pytest_agent_bdd.spec_coverage` no longer crashes on a feature file that is not valid Gherkin: the report lists it under `unreadable files` with the line and the reason, and the check exits with 1 (#47).
 - `pytest_agent_bdd.spec_coverage` reads a bullet that defines several requirements at once, as `**FR-010/011**` or `**FR-004/FR-005**`, as a definition of each id, so their tags are no longer reported as orphans (#47).
 - The `gherkin-from-spec-kit` skill, and the `speckit.agent-bdd.draft` command generated from it, put scenario tags on their own line above `Scenario:`, with an example: drafts that placed them below did not parse as Gherkin. The 9 drafts in `features/` are repaired and committed now that the folder is no longer ignored (#47).
 
