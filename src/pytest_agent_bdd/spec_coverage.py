@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 FR_ID = re.compile(r"\bFR-\d{3,}\b")
-DEFINITION = re.compile(r"^\s*[-*]\s+\*\*(FR-\d{3,})\*\*")
+DEFINITION = re.compile(r"^\s*[-*]\s+\*\*(FR-\d{3,}(?:\s*/\s*(?:FR-)?\d{3,})*)\*\*")
 CLARIFICATION = "[NEEDS CLARIFICATION"
 
 
@@ -54,24 +54,33 @@ def _sort_key(identifier: str) -> int:
     return int(identifier.split("-", 1)[1])
 
 
+def _expand(part: str) -> str:
+    part = part.strip()
+    return part if part.startswith("FR-") else f"FR-{part}"
+
+
 def read_requirements(spec: Path) -> dict[str, str]:
     """Map each `FR-xxx` id a spec defines to the text of its definition.
 
     A definition is a bullet that starts with the bold id, as in the Spec Kit template
-    (`- **FR-001**: ...`), followed by its indented continuation lines. A free-form spec
-    without such bullets falls back to every id it mentions, with an empty text.
+    (`- **FR-001**: ...`), followed by its indented continuation lines. A bullet may define
+    several ids at once (`- **FR-010/011**: ...` or `- **FR-004/FR-005**: ...`): each of them
+    gets the whole text. A free-form spec without such bullets falls back to every id it
+    mentions, with an empty text.
     """
     definitions: dict[str, str] = {}
-    current: str | None = None
+    current: list[str] = []
     for line in spec.read_text(encoding="utf-8").splitlines():
         match = DEFINITION.match(line)
         if match:
-            current = match.group(1)
-            definitions[current] = line.strip()
-        elif current is not None and line.startswith((" ", "\t")) and line.strip():
-            definitions[current] += " " + line.strip()
+            current = [_expand(part) for part in match.group(1).split("/")]
+            for identifier in current:
+                definitions[identifier] = line.strip()
+        elif current and line.startswith((" ", "\t")) and line.strip():
+            for identifier in current:
+                definitions[identifier] += " " + line.strip()
         else:
-            current = None
+            current = []
     if definitions:
         return definitions
     return {identifier: "" for identifier in FR_ID.findall(spec.read_text(encoding="utf-8"))}

@@ -40,6 +40,8 @@ template and how the shape varies.
    - Name every scenario after its acceptance item, not after the requirement id.
    - Tag each scenario with the `@FR-xxx` ids it references — inline `[FR-xxx]` markers in the
      item first, otherwise the requirements the item's outcome states.
+   - Put the tags on their own line, directly above the `Scenario:` line they apply to. Gherkin
+     reads a tag line under `Scenario:` as a step, so the whole file stops parsing.
    - A requirement no scenario covers goes into the report at the end, not into a guessed
      scenario.
 5. Edge Cases bullets: draft one only where the spec states expected behaviour. Others become
@@ -58,6 +60,11 @@ template and how the shape varies.
    # Source: specs/001-example/spec.md
    @agent_bdd
    Feature: ...
+
+     @FR-001 @FR-002
+     Scenario: ...
+       When I ask "..."
+       Then ...
    ```
    Keep scenario order as in the spec. Do not touch any file under `specs/`.
 9. Report at the end: files drafted, scenarios per file, `FR-xxx` ids left uncovered, `# TODO`

@@ -111,3 +111,23 @@ def test_unparseable_feature_file_is_reported_not_raised(
     assert not report.ok
     assert main([str(spec), str(features)]) == 1
     assert "unreadable files: 1\n  bad.feature  " in capsys.readouterr().out
+
+
+def test_paired_definitions_define_each_id(tmp_path: Path) -> None:
+    spec = tmp_path / "spec.md"
+    spec.write_text(
+        "- **FR-010/011**: The agent MUST bound tool calls\n"
+        "- **FR-004/FR-005**: The judge MUST resist perturbations\n",
+        encoding="utf-8",
+    )
+    features = tmp_path / "features"
+    features.mkdir()
+    (features / "a.feature").write_text(
+        'Feature: A\n\n  @FR-010 @FR-005\n  Scenario: Bound\n    When I ask "x"\n',
+        encoding="utf-8",
+    )
+    report = check_coverage(spec, features)
+    assert report.requirements == ["FR-004", "FR-005", "FR-010", "FR-011"]
+    assert list(report.covered) == ["FR-005", "FR-010"]
+    assert report.uncovered == ["FR-004", "FR-011"]
+    assert report.orphans == {}
