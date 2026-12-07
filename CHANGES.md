@@ -4,6 +4,14 @@
 
 ### Added
 ### Changed
+### Fixed
+### Removed
+
+## v261207
+
+A follow-up for the Spec Kit catalog: the extension declares the tools its commands need, as the catalog review asked. The coverage check now survives feature files that are not valid Gherkin and bullets that define several requirements, on pytest-bdd 8.
+
+### Changed
 
 - The Spec Kit extension declares what its commands need under `requires.tools` in `extension/extension.yml`: `python` `>=3.10` and `pytest-agent-bdd` `>=261205`, both required. `scripts/build_extension.py --submission` renders the Required Tools field and the `requires.tools` of the proposed catalog entry from the manifest, as the review of github/spec-kit#5720 asked (#46).
 - The package requires `pytest-bdd>=8`, up from 7: `pytest_agent_bdd.spec_coverage` reads feature files with `pytest_bdd.gherkin_parser`, which pytest-bdd 8 introduced (#47).
@@ -14,7 +22,11 @@
 - `pytest_agent_bdd.spec_coverage` reads a bullet that defines several requirements at once, as `**FR-010/011**` or `**FR-004/FR-005**`, as a definition of each id, so their tags are no longer reported as orphans (#47).
 - The `gherkin-from-spec-kit` skill, and the `speckit.agent-bdd.draft` command generated from it, put scenario tags on their own line above `Scenario:`, with an example: drafts that placed them below did not parse as Gherkin. The 9 drafts in `features/` are repaired and committed now that the folder is no longer ignored (#47).
 
-### Removed
+### Metrics
+
+- test coverage: 71% (599 tests)
+- python: 12563 lines (125 files)
+- markdown: 9152 lines (82 files)
 
 ## v261205
 
