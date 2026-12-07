@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 import yaml
+from packaging.specifiers import SpecifierSet
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = REPO_ROOT / "scripts" / "build_extension.py"
@@ -31,6 +32,11 @@ CALVER = "261210"
 VERSION = "26.12.10"
 SHA256 = "0123456789abcdef" * 4
 REPOSITORY = "https://github.com/bernard357/pytest-agent-bdd"
+TOOLS = [
+    {"name": "python", "version": ">=3.10", "required": True},
+    {"name": "pytest-agent-bdd", "version": ">=261205", "required": True},
+]
+MANIFEST = REPO_ROOT / "extension" / "extension.yml"
 DOWNLOAD = f"{REPOSITORY}/releases/download/agent-bdd-v{VERSION}/agent-bdd-{VERSION}.zip"
 
 
@@ -107,6 +113,18 @@ def test_values_meet_the_checks_of_the_catalog_bot(submission) -> None:
     assert found["Changelog URL (optional)"] == f"{REPOSITORY}/blob/v{CALVER}/CHANGES.md"
 
 
+def test_manifest_declares_the_tools_the_commands_need() -> None:
+    manifest = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))
+    assert manifest["requires"]["tools"] == TOOLS
+    for tool in TOOLS:
+        SpecifierSet(tool["version"])  # specify refuses a version it cannot parse
+
+
+def test_required_tools_field_lists_the_manifest_tools(submission) -> None:
+    field = unfence(sections(submission.body)["Required Tools (optional)"])
+    assert field == "- python (>=3.10) - required\n- pytest-agent-bdd (>=261205) - required"
+
+
 def test_proposed_entry_matches_the_release(submission) -> None:
     entry = json.loads(unfence(sections(submission.body)["Proposed Catalog Entry"]))
     assert list(entry) == ["agent-bdd"]
@@ -116,7 +134,7 @@ def test_proposed_entry_matches_the_release(submission) -> None:
     assert gherkin["version"] == VERSION
     assert gherkin["download_url"] == DOWNLOAD
     assert gherkin["sha256"] == SHA256
-    assert gherkin["requires"] == {"speckit_version": ">=1.0.0"}
+    assert gherkin["requires"] == {"speckit_version": ">=1.0.0", "tools": TOOLS}
     assert gherkin["provides"] == {"commands": 3, "hooks": 1}
     assert gherkin["tags"] == ["ai-agents", "bdd", "gherkin", "acceptance-testing", "testing"]
     assert gherkin["verified"] is False

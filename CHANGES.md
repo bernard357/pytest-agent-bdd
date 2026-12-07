@@ -5,6 +5,7 @@
 ### Added
 ### Changed
 
+- The Spec Kit extension declares what its commands need under `requires.tools` in `extension/extension.yml`: `python` `>=3.10` and `pytest-agent-bdd` `>=261205`, both required. `scripts/build_extension.py --submission` renders the Required Tools field and the `requires.tools` of the proposed catalog entry from the manifest, as the review of github/spec-kit#5720 asked (#46).
 - The package requires `pytest-bdd>=8`, up from 7: `pytest_agent_bdd.spec_coverage` reads feature files with `pytest_bdd.gherkin_parser`, which pytest-bdd 8 introduced (#47).
 
 ### Fixed

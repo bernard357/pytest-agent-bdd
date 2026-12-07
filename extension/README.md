@@ -74,6 +74,12 @@ Checked Dec-02 against the `github/spec-kit` extension development guide and the
   `speckit.agent-bdd.scaffold` and `speckit.agent-bdd.verify` comply. Command `file` paths are extension-root-relative.
 - `requires.commands` lists the core commands whose artefacts this extension consumes:
   `speckit.specify` (produces `spec.md`) and `speckit.plan` (the hook anchor).
+- `requires.tools` lists what the commands run, each with `name`, a PEP 440 `version`
+  specifier and `required`: `python` `>=3.10` and `pytest-agent-bdd` `>=261205`, the first
+  release with `pytest_agent_bdd.spec_coverage`. The catalog reviewers asked for them
+  (github/spec-kit#5720); `--submission` copies them into the Required Tools field and the
+  catalog entry. `specify` checks tools on `PATH` for integrations only, and
+  `specify extension info` shows them from the catalog entry, not from a local install.
 - Per-command `resources` enables **copy mode**: listed files are copied into the generated
   skill preserving extension-relative paths, and **no paths are rewritten** — so the draft
   command body must reference `references/spec-kit-template.md` exactly as installed.

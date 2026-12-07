@@ -4,7 +4,7 @@
     "agent-bdd": {
       "version": "0.dev0",
       "source": "local",
-      "manifest_hash": "sha256:d23db42b116d65ab2ae6790d901f8b392b804be3e35b5ff8e429e3a19d33a053",
+      "manifest_hash": "sha256:3b8eae20152ec136975fe97800b3398460c64564f9fae2d7538abb91aa5c6456",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -15,7 +15,7 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-12-05T20:19:46.421737+00:00"
+      "installed_at": "2026-12-07T21:04:52.928063+00:00"
     }
   }
 }

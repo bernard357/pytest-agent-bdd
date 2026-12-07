@@ -21,6 +21,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
+import yaml
 from packaging.version import Version
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -216,3 +217,6 @@ def test_zip_install_renders_like_the_dev_install(archive: Path, tmp_path: Path)
     installed = from_zip / ".specify" / "extensions" / "agent-bdd"
     assert f'  version: "{SPEC_KIT}"\n' in (installed / "extension.yml").read_text(encoding="utf-8")
     assert not (installed / ".specify-dev").exists()
+    # `specify extension info` shows requirements from the catalog only, so read the manifest
+    shipped = yaml.safe_load((installed / "extension.yml").read_text(encoding="utf-8"))
+    assert [tool["name"] for tool in shipped["requires"]["tools"]] == ["python", "pytest-agent-bdd"]

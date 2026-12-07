@@ -37,7 +37,9 @@ $ specify extension add agent-bdd --from https://github.com/bernard357/pytest-ag
 ```
 
 It registers the commands `speckit.agent-bdd.draft`, `speckit.agent-bdd.scaffold` and
-`speckit.agent-bdd.verify`, rendered into each integration's native form. The extension takes
+`speckit.agent-bdd.verify`, rendered into each integration's native form. The commands need
+Python 3.10 or later and pytest-agent-bdd 261205 or later in the project, as the manifest
+declares under `requires.tools`. The extension takes
 the CalVer of the package spelled `YY.MM.DD`, so the release `v261210` ships
 `agent-bdd-26.12.10.zip`. `specify extension search agent-bdd` finds it once it is listed in
 the Spec Kit community catalog, but that catalog is discovery-only by design: installing

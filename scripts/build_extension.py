@@ -346,6 +346,7 @@ def submission(package_version: str, sha256: str, update: bool = False) -> Submi
     commands = manifest["provides"]["commands"]
     hooks = manifest.get("hooks") or {}
     speckit = manifest["requires"]["speckit_version"]
+    tools = manifest["requires"].get("tools", [])
     entry = {
         extension["id"]: {
             "name": extension["name"],
@@ -362,7 +363,7 @@ def submission(package_version: str, sha256: str, update: bool = False) -> Submi
             "license": extension["license"],
             "category": "process",
             "effect": "read-write",
-            "requires": {"speckit_version": speckit},
+            "requires": {"speckit_version": speckit, "tools": tools},
             "provides": {"commands": len(commands), "hooks": len(hooks)},
             "tags": manifest["tags"],
             "verified": False,
@@ -419,7 +420,11 @@ def submission(package_version: str, sha256: str, update: bool = False) -> Submi
         FormField(
             "required-tools",
             "Required Tools (optional)",
-            "- python (>=3.10) - required\n- pytest-agent-bdd - required",
+            "\n".join(
+                f"- {tool['name']} ({tool['version']})"
+                f" - {'required' if tool.get('required') else 'optional'}"
+                for tool in tools
+            ),
             render="markdown",
         ),
         FormField("commands-count", "Number of Commands", str(len(commands))),

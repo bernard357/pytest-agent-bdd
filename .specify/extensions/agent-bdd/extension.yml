@@ -14,6 +14,15 @@ extension:
 
 requires:
   speckit_version: ">=1.0.0"
+  # What the commands run: verify calls `python -m pytest_agent_bdd.spec_coverage`, which
+  # pytest-agent-bdd ships from 261205. Spec Kit lists them in `specify extension info`.
+  tools:
+    - name: "python"
+      version: ">=3.10"
+      required: true
+    - name: "pytest-agent-bdd"
+      version: ">=261205"
+      required: true
   commands:
     - "speckit.specify"
     - "speckit.plan"
