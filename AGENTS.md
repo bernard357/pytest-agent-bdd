@@ -79,7 +79,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 - **`X | None`, never `Optional[X]`**.
 - **TDD with `wip`** — put `pytestmark = pytest.mark.wip` in impacted test files, or `@wip` on impacted scenarios in `.feature` files, run `make test-wip`, and remove the marks once green. CI fails when a mark is left in `tests/`, `examples/` or `src/`. Markers are strict: declare a new one in `[tool.pytest.ini_options]`.
 - **src layout** — package lives in `src/pytest_agent_bdd/`; do not flatten it.
-- **Tag-driven releases** — CalVer `vYYMMDD` tags (a second release of the day is `vYYMMDD.HHMMSS`); the version comes from the git tag via hatch-vcs, with no checked-in version string. Record changes in `CHANGES.md` under `## Pending`; `make version` prints the computed version.
+- **Tag-driven releases** — CalVer `vYYMMDD` tags (a second release of the day is `vYYMMDD.HHMMSS`); the version comes from the git tag via hatch-vcs, with no checked-in version string. Never edit `CHANGES.md` during feature work: it is written at release time only, with the `release-github-version` skill, from the commit history; put upgrade steps and breaking changes in the commit body. `make version` prints the computed version.
 - **Test data lives in `fixtures/`** — data that is recorded, replayed, shared by several tests or longer than a few lines goes to `fixtures/<topic>/`; templated or short data stays inline, and example data stays in its example. See `fixtures/README.md`.
 - **Framework integrations are lazy extras** — core imports no agent framework; integrations load via `pytest_agent_bdd.integrations.load_adapter()`.
 - **Judges must be validated** — a judge that returns well-formed judgments is not necessarily reliable; validate against human-labelled JSONL before trusting verdicts.
@@ -87,9 +87,10 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 
 ## Git workflow
 
+- Ticket provider: GitHub. File and track work as GitHub issues in this repository (`gh issue`).
 - Never auto-commit or auto-stage — stage specific files only.
 - Always load the `write-git-commit` skill before committing — it drafts the message, shows it, and waits for approval.
-- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; record changes in `CHANGES.md` under `## Pending` first. The same tag runs `deploy-release.yml`, which releases the Spec Kit extension as `agent-bdd-v<YY.MM.DD>` with a drafted catalog submission; a manual run of that workflow with the tag files the submission in github/spec-kit with the `SPECKIT_SUBMISSION_TOKEN` secret.
+- Tag-driven releases: push a `vYYMMDD` tag to publish to PyPI; `CHANGES.md` is updated by the release, with the `release-github-version` skill. The same tag runs `deploy-release.yml`, which releases the Spec Kit extension as `agent-bdd-v<YY.MM.DD>` with a drafted catalog submission; a manual run of that workflow with the tag files the submission in github/spec-kit with the `SPECKIT_SUBMISSION_TOKEN` secret.
 
 ## Running tests and checks
 
