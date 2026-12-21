@@ -1,12 +1,12 @@
 ---
-description: Behavioral acceptance testing for AI agents with Gherkin and pytest. Assert on outputs, tool calls, execution traces and judges, and run the same scenarios offline in CI.
+description: Human-owned behavioral contracts for AI agents in Gherkin, run by pytest in CI. Assert on outputs, tool calls, traces and judges, whatever the agent framework.
 layout: home
 title: pytest-agent-bdd
 
 hero:
   name: pytest-agent-bdd
-  text: Test your AI agents like you test your software
-  tagline: Describe agent behavior in Gherkin, run it in pytest, assert on outputs, tool calls and traces, and validate the judges you rely on.
+  text: Specs constrain generation. Scenarios verify behavior.
+  tagline: 'Write a narrow, human-owned Gherkin contract, run it in pytest, and check what your agent actually does: tool calls, order, budgets, pass rates and judged answers, independently of its framework.'
   image:
     src: /illustrations/hero-square.png
     alt: A robot stacks tool blocks labeled search, email and calendar in front of a red-roofed blue house, while another robot checks off a Given / When / Then checklist.
@@ -20,13 +20,22 @@ hero:
       link: /gherkin-workbook
 
 features:
-  - title: Scenarios, not scripts
-    details: Write what an agent must do and must never do in Given/When/Then. The scenario is the specification, the test and the documentation at once.
-  - title: Any framework, one contract
-    details: An adapter turns each run into a normalized AgentExecution. The same scenarios hold for LangGraph, Pydantic AI, the OpenAI Agents SDK, Strands Agents and Pi.
-  - title: Run offline in CI
-    details: Record a real run once, then replay it on every pull request with no API key, no cost and the same result every time.
+  - title: A gate outside the loop
+    details: The contract is short enough to review for real, and the coding agent does not own it. Keep the feature folder behind a code owner.
+  - title: Checked before production
+    details: Ordinary pytest in your pipeline, blocking the merge on tool order, refusals, budgets and pass rates, with recorded runs replayed offline in CI.
+  - title: One contract, any harness
+    details: An adapter normalizes each run into an AgentExecution, so the same scenarios hold for LangGraph, Pydantic AI, the OpenAI Agents SDK, Strands Agents, Pi or a plain Python callable.
 ---
+
+## Why
+
+A spec constrains what an agent generates; it does not verify the behavior of the agent it
+produced. When the same spec yields the code and the tests, a gap in the spec passes through
+both. An efficient gate is therefore behavioral, runs in CI before release, stays narrow and
+human-owned, and is independent of the agent harness. Gherkin is the practical way to write
+that contract, and this plugin runs it for agents. Read the full argument in [why this project
+exists](pytest-agent-bdd-workbook).
 
 ## Get started
 

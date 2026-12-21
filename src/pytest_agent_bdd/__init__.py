@@ -1,4 +1,4 @@
-"""pytest-agent-bdd: behavioral acceptance testing for AI agents with Gherkin and pytest."""
+"""pytest-agent-bdd: human-owned behavioral contracts for AI agents, in Gherkin, run by pytest."""
 
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _distribution_version

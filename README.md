@@ -1,6 +1,6 @@
 # pytest-agent-bdd
 
-**Test your AI agents like you test your software.**
+**Specs constrain what your agent generates. Gherkin scenarios verify what it does.**
 
 [![Python](https://img.shields.io/pypi/pyversions/pytest-agent-bdd)](https://pypi.org/project/pytest-agent-bdd/)
 [![PyPI](https://img.shields.io/pypi/v/pytest-agent-bdd)](https://pypi.org/project/pytest-agent-bdd/)
@@ -9,8 +9,9 @@
 
 🌐 __[Browse the documentation site](https://bernard357.github.io/pytest-agent-bdd/)__ — a searchable guide to every use case, harness, and deployment.
 
-Write behavioral acceptance tests for AI agents using Gherkin and pytest. Test outputs, tool
-calls, execution traces and custom evaluation criteria — and validate the judges you rely on.
+Write behavioral contracts for AI agents as Gherkin scenarios and run them with pytest. Test
+outputs, tool calls, their order and arguments, budgets, pass rates over repeated runs and
+custom evaluation criteria — and validate the judges you rely on.
 
 An example agentic feature file:
 
@@ -31,24 +32,59 @@ And related non-regression test of the behavior:
 
 > Status: pre-alpha. The API is being designed in the open.
 
-## Towards industrial test of agent's behavior
+## Why this project exists
 
-Testing agentic AI systems is fundamentally different from testing conventional software.
+A specification constrains what an agent generates. It does not control the behavior of the
+agentic system that comes out. Agentic systems are probabilistic: the same request can
+produce another sequence of tool calls, other arguments, another answer, with no change to
+the code or the prompt. And when the coding agent writes the code and the tests from the
+same specification, a gap in the specification passes through both. If the spec is ambiguous
+about a refund that needs confirmation, the code and the tests agree on the same wrong
+reading, and CI stays green. Safety engineers call this a common-cause failure: two parts
+that should protect each other share one cause of failure. Nobody outside the loop holds the
+release gate.
 
-AI agents exhibit probabilistic and non-deterministic behavior, dynamically interact with
-external tools and services, maintain state, and make decisions across multiple execution
-steps. Validating their final responses alone is insufficient to establish that they behave
-correctly, reliably and safely.
+The [Specs constrain generation](https://boringsteps.org/specs-constrain-generation) post
+develops the argument in three stages.
 
-Existing tools address LLM evaluation, observability and benchmarking, but engineering teams
-lack a simple, standard way to express and automate **behavioral acceptance tests** for AI
-agents within their existing testing workflows. Agent testing ends up in ad hoc scripts,
-isolated datasets and hand-written assertions that are hard to maintain, reproduce and run in
-CI/CD.
+**1. The lack of behavioral control by human beings.** Spec-driven development reduces the
+space of what an agent is likely to produce, and that is its job. But a constraint on the
+input is not a check on the output. Generated tests are useful, yet they inherit the blind
+spots of the specification that generated them, and asking a person to review the zillions
+of generated tests is not an answer either.
 
-pytest-agent-bdd makes agentic systems testable with established engineering practice:
-Gherkin as the behavioral contract, pytest fixtures as dependency injection, and a small
-adapter as the only boundary with your agent framework.
+**2. Three requirements for efficient behavioral control.**
+
+- __Behavioral control in pre-production, enforced by CI.__ The gate runs in the pipeline
+  and blocks the merge when the behavior is not what was agreed. It is not runtime policy:
+  gateways, guardrails and permission boundaries enforce rules on every action in
+  production, while the gate only samples behavior before release and gives evidence, not
+  a guarantee. You need both. Where behavior is not deterministic, the gate runs a
+  scenario several times and asserts a pass rate.
+- __A narrow contract, owned and curated by humans.__ The critical journeys, the refusals,
+  the safety rules and the budgets: short enough to be read and reviewed for real. A
+  contract of 500 generated scenarios is another pile of tests nobody reads. The coding
+  agent must not be able to change it: protect it in your git back-end with a code owner,
+  and tell your agents in `AGENTS.md` that it is not theirs to edit.
+- __Independence of the agent harness.__ The contract lives outside the agent and does not
+  interfere with it. Change framework, or move from Spec Kit to another method, and the
+  contract still runs. It observes the agent from outside: tool calls, their order and
+  arguments, answers and costs. It does not depend on how the code was produced.
+
+**3. Gherkin as the practical solution.** Gherkin describes behavior as examples in plain
+text: `Given` a context, `When` a trigger, `Then` what must be true. It is readable without
+the code of the agent or the spec it was built from, executable by pytest-bdd, and narrow
+enough to inspect in a pull request. Gherkin waited twenty years for a kind of software
+whose behavior is uncertain enough to deserve an external, human-readable contract.
+Agents are that software.
+
+pytest-agent-bdd is the Python implementation of that gate:
+
+| Requirement | What this package provides |
+|---|---|
+| Enforced by CI | Ordinary pytest tests: markers for the cheap and expensive scenarios, offline replay of recorded runs, pass-rate steps for non-deterministic agents |
+| Narrow, human-owned | Feature files short enough to review, tags, domain steps, and Spec Kit drafts that stay drafts until a person curates them |
+| Independent of the harness | A framework-free core, one adapter boundary, and integrations for LangGraph, the OpenAI Agents SDK, Strands Agents, Pydantic AI, Pi or any Python callable |
 
 > How can we establish that an AI agent behaves correctly, not just that it produces a
 > plausible answer?

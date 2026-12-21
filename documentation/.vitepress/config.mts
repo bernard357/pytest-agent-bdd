@@ -10,7 +10,7 @@ export default withMermaid(
   defineConfig({
     title: 'pytest-agent-bdd',
     description:
-      'Behavioral acceptance testing for AI agents with Gherkin and pytest.',
+      'Human-owned behavioral contracts for AI agents in Gherkin, run by pytest in CI.',
     // Served from the project Pages URL bernard357.github.io/pytest-agent-bdd/.
     base: '/pytest-agent-bdd/',
     lang: 'en-US',

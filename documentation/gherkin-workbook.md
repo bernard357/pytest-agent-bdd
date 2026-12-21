@@ -72,6 +72,10 @@ For depth, read the official pages: [Gherkin reference](https://cucumber.io/docs
 
 ## Part 2: pytest-bdd and pytest-agent-bdd {#part-2}
 
+### Why Gherkin for agents {#why-now}
+
+For deterministic code, a Gherkin scenario often duplicated a unit test that was faster to write, so Gherkin stayed a niche expertise. Agentic systems change both sides of that equation. The behavior of an agent cannot be pinned by a unit test: it is a trajectory of tool calls, with arguments and an order, across a variety of generations, and Gherkin describes exactly that, as examples observed from outside the agent. On the cost side, agents now draft feature files and scaffold step definitions, while a person keeps the part that matters: deciding which scenarios form the contract, and reviewing what the steps actually check. That is why this project starts from Gherkin rather than from another assertion library: the contract must be narrow, human-readable and independent of the harness. The [workbook](pytest-agent-bdd-workbook.md) gives the full motivation.
+
 ### How a scenario runs {#lifecycle}
 
 pytest-bdd turns each scenario into a pytest test. Each step calls a Python function, and the functions share data through fixtures. pytest-agent-bdd provides the step functions and the fixtures for agents:

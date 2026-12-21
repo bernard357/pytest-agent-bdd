@@ -4,6 +4,8 @@ __What you need to know.__ A scenario is one example of behavior, written in Ghe
 
 A behavioral contract is a set of Gherkin scenarios that states what an agent must do and must never do. This guide teaches the steps specific to agents, one capability per chapter, from a first scenario that checks an answer up to judges and repeated runs. It works for any agent and any framework.
 
+The contract is narrow on purpose. It covers the critical journeys, the refusals, the safety rules and the budgets, and it stays short enough that a person can read and review it for real: a contract of 500 generated scenarios is another pile of tests nobody reads. It also belongs to people, not to the coding agent. Protect the folder in your git back-end (a code owner on `features/`), and state in `AGENTS.md` that the agent may draft and bind scenarios but not change the contract. This guide assumes that discipline and teaches what makes a scenario reviewable.
+
 Every snippet comes from the [puppet contract](puppet-workbook.md) in `fixtures/puppet/`, a purchasing assistant that runs in CI for every implementation, so the guide cannot drift from the code. A step has a meaning, an assertion of `pytest_agent_bdd.assertions` that it calls, and a failure message. The step catalog is in [Getting started](getting-started-guide.md#built-in-fixtures-and-steps).
 
 The puppet receives "Order 3 ergonomic chairs for the Paris office", loads its skill, searches a catalog, checks the budget, asks for approval above 500 EUR, and places an order. Each scenario picks a world, a JSON file that sets the catalog, the budgets, the approval and the faults.
