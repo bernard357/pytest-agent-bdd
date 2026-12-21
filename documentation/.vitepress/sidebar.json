@@ -19,6 +19,7 @@
       { "text": "Validating a judge", "link": "/judge-validation-guide" },
       { "text": "Recording and replaying runs", "link": "/record-replay-guide" },
       { "text": "From a Spec Kit spec", "link": "/spec-kit-guide" },
+      { "text": "Steering methodologies", "link": "/steering-methodologies-guide" },
       { "text": "The puppet agent", "link": "/puppet-workbook" }
     ]
   },
