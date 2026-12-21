@@ -160,6 +160,7 @@ family is installed. The extension's command files are generated from the skills
 Pick spec-kit-bdd for a general application, and this extension for an agent. The two can be installed side by side, but both write to `features/`: use one of them per spec.
 
 ## Next steps
+- Compare how other steering methodologies handle the same question with [Steering methodologies](steering-methodologies-guide.md): Spec Kit, AWS AI-DLC and BMAD on one grid.
 - The draft is a first version to review, not a generated test suite to trust blindly: the skill quotes the spec, never completes it.
 - `plan.md` and `tasks.md` are read for context only; behaviour comes from `spec.md` alone, the one artefact Spec Kit makes mandatory.
 - Success criteria (`SC-xxx`) describe product outcomes, not agent behaviour, and are not drafted.
