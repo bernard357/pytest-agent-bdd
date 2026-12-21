@@ -4,6 +4,7 @@ Test data of the repository: recorded streams, Gherkin features and other files 
 
 | Folder | Content |
 | --- | --- |
+| `aidlc/` | AI-DLC Inception sample run on the puppet purchasing assistant: requirements, stories, a hand-drafted feature and the assessment findings; upstream commit and MIT-0 licence in its `README.md` |
 | `pi/` | Four recorded Pi event streams (`plain`, `tool_call`, `tool_error`, `model_error`), replayed by `tests/pi_fake.py` |
 | `features/` | Static features that pytester tests copy into a temporary project with `pytester.copy_example` |
 | `judges/` | Human-labelled datasets and validation features of judges, one folder per judge, bound by the tests of `judges/<name>/test/`; validating a judge never runs an agent |
