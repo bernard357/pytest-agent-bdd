@@ -147,4 +147,5 @@ For depth, read the [pytest-bdd documentation](https://pytest-bdd.readthedocs.io
 
 ## Next steps {#next}
 - [Getting started](getting-started-guide.md) runs a first test in under 10 minutes.
+- [Your first scenario](first-scenario-guide.md) takes a team from a critical journey to a reviewed scenario in CI.
 - [Writing a behavioral contract](contracting-guide.md) teaches the steps one capability at a time.

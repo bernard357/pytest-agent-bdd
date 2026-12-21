@@ -2,7 +2,7 @@
 
 This guide takes you from an empty virtual environment to a passing acceptance test in under 10 minutes. It needs no API key: the agent is a plain Python function.
 
-New to Gherkin? Read the [Gherkin workbook](gherkin-workbook.md) first, or come back to it when a word is unfamiliar.
+New to Gherkin? Read the [Gherkin workbook](gherkin-workbook.md) first, or come back to it when a word is unfamiliar. Writing the first scenario of your team? [Your first scenario](first-scenario-guide.md) is the longer path.
 
 ## Install
 
@@ -103,6 +103,8 @@ $ pytest examples/customer-support
 
 ## Next steps
 The guide [Writing a behavioral contract](contracting-guide.md) explains each step, with an example, in the order a contract grows.
+
+A team that has never written Gherkin may prefer [Your first scenario](first-scenario-guide.md): one journey, one reviewed scenario, running in CI.
 
 
 A complete scenario uses most of the groups below. The agent is a purchasing assistant:

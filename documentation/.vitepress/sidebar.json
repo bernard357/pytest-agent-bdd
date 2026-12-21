@@ -4,6 +4,7 @@
     "collapsed": false,
     "items": [
       { "text": "Home", "link": "/" },
+      { "text": "Your first scenario", "link": "/first-scenario-guide" },
       { "text": "Getting started", "link": "/getting-started-guide" },
       { "text": "Gherkin workbook", "link": "/gherkin-workbook" },
       { "text": "pytest-agent-bdd workbook", "link": "/pytest-agent-bdd-workbook" }
