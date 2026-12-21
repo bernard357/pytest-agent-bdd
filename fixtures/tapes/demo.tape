@@ -1,5 +1,5 @@
 # Renders documentation/public/demo.gif. Run from the repository root: vhs fixtures/tapes/demo.tape
-# Needs: brew install vhs, and a virtual environment in .venv with the package installed.
+# Needs: brew install vhs, and uv (the demo runs every command through `uv run`).
 Output documentation/public/demo.gif
 
 Set Shell "zsh"
@@ -10,13 +10,13 @@ Set Padding 30
 Set TypingSpeed 40ms
 
 Hide
-Type "setopt interactive_comments && export PATH=$PWD/.venv/bin:$PATH && PROMPT='> ' && cd examples/customer-support && clear"
+Type "setopt interactive_comments && PROMPT='> ' && cd examples/customer-support && clear"
 Enter
 Show
 
 Type "# 1. The scenario passes"
 Enter
-Type "pytest -k authorized -q --no-header -p no:cacheprovider -p no:warnings"
+Type "uv run pytest -k authorized -q --no-header -p no:cacheprovider -p no:warnings"
 Enter
 Sleep 3s
 
@@ -34,7 +34,7 @@ Sleep 1s
 
 Type "# 3. The same scenario fails, with diagnostics"
 Enter
-Type "pytest -k authorized -q --no-header --tb=short -p no:cacheprovider -p no:warnings"
+Type "uv run pytest -k authorized -q --no-header --tb=short -p no:cacheprovider -p no:warnings"
 Enter
 Sleep 10s
 

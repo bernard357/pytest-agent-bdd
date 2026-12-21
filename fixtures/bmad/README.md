@@ -66,7 +66,7 @@ Both feature files were copied temporarily into `fixtures/puppet/` and run again
 puppet, with the trace tags declared as strict markers on the command line:
 
 ```shell
-$ .venv/bin/pytest puppets/langgraph/test/test_langgraph_contract.py \
+$ uv run pytest puppets/langgraph/test/test_langgraph_contract.py \
     -o "markers=<wip, slow, judge, repeated, and the trace tags>"
 33 passed, 1 xfailed
 ```

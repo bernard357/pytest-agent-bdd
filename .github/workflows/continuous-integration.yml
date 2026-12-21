@@ -15,14 +15,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install -e ".[dev]"
-      - run: ruff check . && ruff format --check .
+      - run: uv sync --locked --python ${{ matrix.python-version }}
+      - run: uv run ruff check . && uv run ruff format --check .
       - name: Check the skills front matter
-        run: python scripts/skills_frontmatter_check.py
-      - run: pytest
+        run: uv run python scripts/skills_frontmatter_check.py
+      - run: uv run pytest
       - name: No wip mark left behind
         run: |
           if git grep -n -E "pytest\.mark\.wip|^\s*@wip\b" -- tests examples src judges puppets; then
@@ -34,76 +34,79 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,langgraph]"
-      - run: pytest tests/test_langgraph.py examples/langgraph
-      - run: pytest puppets/langgraph/test
-      - run: pytest puppets/langgraph/test --agent-replay
+      - run: uv sync --locked --extra langgraph
+      - run: uv run pytest tests/test_langgraph.py examples/langgraph
+      - run: uv run pytest puppets/langgraph/test
+      - run: uv run pytest puppets/langgraph/test --agent-replay
   openai-agents:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,openai-agents]"
-      - run: pytest tests/test_openai_agents.py tests/test_contract_openai_agents.py
+      - run: uv sync --locked --extra openai-agents
+      - run: uv run pytest tests/test_openai_agents.py tests/test_contract_openai_agents.py
   strands:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,strands]"
-      - run: pytest tests/test_strands.py tests/test_contract_strands.py
+      - run: uv sync --locked --extra strands
+      - run: uv run pytest tests/test_strands.py tests/test_contract_strands.py
   pydantic-ai:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,pydantic-ai]"
-      - run: pytest tests/test_pydantic_ai.py tests/test_contract_pydantic_ai.py
-      - run: pytest puppets/pydantic-ai/test
-      - run: pytest puppets/pydantic-ai/test --agent-replay
+      - run: uv sync --locked --extra pydantic-ai
+      - run: uv run pytest tests/test_pydantic_ai.py tests/test_contract_pydantic_ai.py
+      - run: uv run pytest puppets/pydantic-ai/test
+      - run: uv run pytest puppets/pydantic-ai/test --agent-replay
   judges:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev]" -r judges/refusal-reason/requirements.txt
-      - run: pytest judges/refusal-reason/test
+      - run: uv sync --locked
+      # The judge's own requirements are not a project dependency: install them
+      # into the synced environment after the sync, not through the lockfile.
+      - run: uv pip install -r judges/refusal-reason/requirements.txt
+      - run: uv run pytest judges/refusal-reason/test
       - name: Replay the recorded validation, with no AWS credentials
-        run: pytest judges/refusal-reason/test --agent-replay
+        run: uv run pytest judges/refusal-reason/test --agent-replay
   pi:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - run: npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.7.0
-      - run: pip install -e ".[dev]"
-      - run: pytest tests/test_pi.py tests/test_contract_pi.py tests/test_pi_real.py examples/pi
-      - run: pytest puppets/pi/test
+      - run: uv sync --locked
+      - run: uv run pytest tests/test_pi.py tests/test_contract_pi.py tests/test_pi_real.py examples/pi
+      - run: uv run pytest puppets/pi/test
       - name: Replay the recorded Pi puppet, with no AWS credentials
-        run: pytest puppets/pi/test --agent-replay
+        run: uv run pytest puppets/pi/test --agent-replay

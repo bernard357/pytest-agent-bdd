@@ -1,6 +1,6 @@
 help:
 	@echo "Common commands:"
-	@echo "$$ make setup     - Create the venv with uv and install the dev and docs extras"
+	@echo "$$ make setup     - Sync the environment with uv (dev and docs dependency groups)"
 	@echo "$$ make lint      - Run Ruff lint, format, documentation and skills front matter checks, as CI does"
 	@echo "$$ make format    - Format Python code with Ruff"
 	@echo "$$ make test      - Run the pytest suite"
@@ -26,64 +26,63 @@ help:
 setup:
 	@command -v uv >/dev/null || { echo "ERROR: uv not found - see https://docs.astral.sh/uv/"; exit 1; }
 	@command -v npm >/dev/null || echo "WARNING: npm not found - needed for the documentation site"
-	uv venv --clear
-	uv pip install --python .venv/bin/python -e ".[dev,docs]"
+	uv sync --group docs
 
 lint: lint-documentation lint-skills
 	@echo "Running Ruff linter..."
-	.venv/bin/ruff check --extend-exclude tmp .
+	uv run ruff check --extend-exclude tmp .
 	@echo "Running Ruff format check..."
-	.venv/bin/ruff format --check --extend-exclude tmp .
+	uv run ruff format --check --extend-exclude tmp .
 
 lint-documentation:
 	@echo "Checking the documentation structure..."
-	.venv/bin/python scripts/docs_structure_check.py
+	uv run python scripts/docs_structure_check.py
 
 lint-skills:
 	@echo "Checking the skills front matter..."
-	.venv/bin/python scripts/skills_frontmatter_check.py
+	uv run python scripts/skills_frontmatter_check.py
 
 format:
-	.venv/bin/ruff format --extend-exclude tmp .
+	uv run ruff format --extend-exclude tmp .
 
 test:
-	.venv/bin/pytest
+	uv run pytest
 
 coverage:
-	.venv/bin/pytest --cov=src/pytest_agent_bdd --cov-report=term
+	uv run pytest --cov=src/pytest_agent_bdd --cov-report=term
 
 test-wip:
-	.venv/bin/pytest -m wip; status=$$?; \
+	uv run pytest -m wip; status=$$?; \
 	if [ $$status -eq 5 ]; then echo "No test is marked wip"; exit 0; fi; exit $$status
 
 test-puppets:
-	.venv/bin/pytest puppets/pydantic-ai/test
-	.venv/bin/pytest puppets/pydantic-ai/test --agent-replay
-	.venv/bin/pytest puppets/langgraph/test
-	.venv/bin/pytest puppets/langgraph/test --agent-replay
-	.venv/bin/pytest puppets/openai-agents/test
-	.venv/bin/pytest puppets/openai-agents/test --agent-replay
-	.venv/bin/pytest puppets/strands/test
-	.venv/bin/pytest puppets/strands/test --agent-replay
-	.venv/bin/pytest puppets/pi/test
-	.venv/bin/pytest puppets/pi/test --agent-replay
+	uv run pytest puppets/pydantic-ai/test
+	uv run pytest puppets/pydantic-ai/test --agent-replay
+	uv run pytest puppets/langgraph/test
+	uv run pytest puppets/langgraph/test --agent-replay
+	uv run pytest puppets/openai-agents/test
+	uv run pytest puppets/openai-agents/test --agent-replay
+	uv run pytest puppets/strands/test
+	uv run pytest puppets/strands/test --agent-replay
+	uv run pytest puppets/pi/test
+	uv run pytest puppets/pi/test --agent-replay
 record-puppets:
-	.venv/bin/pytest puppets/pydantic-ai/test --puppet-model=bedrock --agent-record
-	.venv/bin/pytest puppets/langgraph/test --puppet-model=bedrock --agent-record
-	.venv/bin/pytest puppets/openai-agents/test --puppet-model=bedrock --agent-record
-	.venv/bin/pytest puppets/strands/test --puppet-model=bedrock --agent-record
-	.venv/bin/pytest puppets/pi/test --puppet-model=bedrock --agent-record
+	uv run pytest puppets/pydantic-ai/test --puppet-model=bedrock --agent-record
+	uv run pytest puppets/langgraph/test --puppet-model=bedrock --agent-record
+	uv run pytest puppets/openai-agents/test --puppet-model=bedrock --agent-record
+	uv run pytest puppets/strands/test --puppet-model=bedrock --agent-record
+	uv run pytest puppets/pi/test --puppet-model=bedrock --agent-record
 build:
 	uv build
 
 package-extension:
-	.venv/bin/python scripts/build_extension.py --package dist --version "$$(.venv/bin/hatch version)"
+	uv run python scripts/build_extension.py --package dist --version "$$(uv run hatch version)"
 
 version:
-	.venv/bin/hatch version
+	uv run hatch version
 
 generate-reference:
-	.venv/bin/python scripts/generate_reference.py
+	uv run python scripts/generate_reference.py
 	npm ci
 
 build-documentation: generate-reference

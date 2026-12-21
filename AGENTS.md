@@ -10,7 +10,7 @@ Drive common tasks through `make`; do not call the underlying tools directly. Ru
 
 | Target | Action |
 | --- | --- |
-| `make setup` | Create `.venv` with `uv` and install the package with the `dev` and `docs` extras |
+| `make setup` | Sync the environment with `uv` (`uv sync`), installing the `dev` and `docs` dependency groups |
 | `make lint` | Ruff check and Ruff format check, the documentation structure and the skills front matter, as CI does |
 | `make format` | Format Python code with Ruff |
 | `make test` | Run the pytest suite |
@@ -95,7 +95,7 @@ The site in `documentation/` is built with VitePress. The API reference `documen
 ## Running tests and checks
 
 ```shell
-$ make setup      # create .venv and install the dev and docs extras
+$ make setup      # uv sync: the dev group, plus the docs group
 $ make test       # core tests + customer-support example
 $ make coverage   # the same suite, with a coverage report of src/
 $ make test-wip   # only the tests marked wip
