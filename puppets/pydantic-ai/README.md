@@ -25,7 +25,7 @@ The scripted and replay modes need the `pydantic-ai` extra and nothing else: no 
 Install the requirements of the live mode, which are not a package extra:
 
 ```shell
-$ uv pip install --python .venv/bin/python -r puppets/pydantic-ai/requirements.txt
+$ uv pip install -r puppets/pydantic-ai/requirements.txt
 ```
 
 Credentials come from the standard AWS credential chain (`AWS_PROFILE`, environment variables or `aws login`), and the region from `AWS_DEFAULT_REGION` or the region of the profile. The model is set by `PUPPET_BEDROCK_MODEL`. The default, in `puppets/conftest.py`, is `qwen.qwen3-32b-v1:0`, available on demand in `eu-north-1`, and it must be enabled in your account. The cassettes were recorded with it. A live run costs money and does not answer the same way twice.

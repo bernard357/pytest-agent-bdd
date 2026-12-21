@@ -6,7 +6,7 @@ The purchasing puppet implemented with LangGraph: a hand-written `StateGraph` wi
 
 ```shell
 $ make setup
-$ .venv/bin/pytest puppets/langgraph/test
+$ uv run pytest puppets/langgraph/test
 ```
 
 The scripted mode needs the `langgraph` extra and nothing else: no API key, no AWS credentials. Without the extra the tests are skipped.
@@ -22,7 +22,7 @@ The puppet has the same three modes as the Pydantic AI puppet.
 The live mode needs the requirements of the puppet, which are not a package extra, and the same credentials, region and `PUPPET_BEDROCK_MODEL` as the Pydantic AI puppet (default `qwen.qwen3-32b-v1:0`, on demand in `eu-north-1`, so run it with `AWS_DEFAULT_REGION=eu-north-1`).
 
 ```shell
-$ uv pip install --python .venv/bin/python -r puppets/langgraph/requirements.txt
+$ uv pip install -r puppets/langgraph/requirements.txt
 ```
 
 The cassettes are in `test/cassettes/`. They carry the model id in their metadata and are replayed with no credentials.

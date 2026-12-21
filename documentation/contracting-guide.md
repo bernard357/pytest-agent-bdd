@@ -337,7 +337,7 @@ Some scenarios cost time or money. A Gherkin tag on a scenario or a feature beco
 A quick run of the puppet contract skips them:
 
 ```shell
-$ .venv/bin/pytest puppets/pydantic-ai/test -m "not judge and not repeated"
+$ uv run pytest puppets/pydantic-ai/test -m "not judge and not repeated"
 ```
 
 With the scripted puppet, every scenario is cheap and the full run takes under a second, so the tags matter once an LLM-backed variant lands. Then the quick run goes on every commit, and the full run on a schedule.

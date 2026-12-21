@@ -115,7 +115,7 @@ The first implementation uses Pydantic AI, with a scripted brain: a `FunctionMod
 Run it with:
 
 ```shell
-$ .venv/bin/pytest puppets/pydantic-ai/test
+$ uv run pytest puppets/pydantic-ai/test
 ```
 
 ### Three modes
@@ -185,7 +185,7 @@ Two gaps of `LangGraphAdapter` show in the contract. The adapter reports no toke
 Run it with:
 
 ```shell
-$ .venv/bin/pytest puppets/langgraph/test
+$ uv run pytest puppets/langgraph/test
 ```
 
 ### Comparison of the puppets
@@ -298,7 +298,7 @@ On Bedrock the model is a `BedrockModel` with `streaming=False`. In streaming mo
 Run it with:
 
 ```shell
-$ .venv/bin/pytest puppets/strands/test
+$ uv run pytest puppets/strands/test
 ```
 
 All the scenarios pass in the three modes, token budget included, because `StrandsAdapter` reports the usage of a run. One scenario is not stable live: the over-budget row of the business rule, in which the model placed an order in 2 runs of 8. The recording holds a passing run. Details are in `puppets/strands/README.md`.
@@ -318,7 +318,7 @@ Three choices keep the puppet offline and visible to the contract:
 Run it with:
 
 ```shell
-$ .venv/bin/pytest puppets/openai-agents/test
+$ uv run pytest puppets/openai-agents/test
 ```
 
 All the scenarios pass in the three modes, token budget included. The scripted model reports one request and no token, so the token scenario passes there with no real measure; the live run on `qwen.qwen3-32b-v1:0` passed it with the usage reported by `OpenAIAgentsAdapter`.
@@ -336,7 +336,7 @@ Pi has no sandbox, so each run starts in a temporary folder with a dedicated age
 Run it with Pi 1.7.0 installed:
 
 ```shell
-$ .venv/bin/pytest puppets/pi/test
+$ uv run pytest puppets/pi/test
 ```
 
 All the scenarios pass in the three modes, token budget included, with about 6,200 tokens per live run. The scripted and live modes are skipped without the `pi` program, but a replay never starts Pi, so CI replays the recordings with no AWS credentials. On Bedrock, qwen3-32b skipped `check_budget` in 2 of 16 runs: one of them failed the approval-denied row and was recorded again after 10 passing runs. Details are in `puppets/pi/README.md`.

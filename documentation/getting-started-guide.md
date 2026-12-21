@@ -97,8 +97,8 @@ The repository contains a deterministic customer-support agent with six scenario
 ```shell
 $ git clone https://github.com/bernard357/pytest-agent-bdd
 $ cd pytest-agent-bdd
-$ pip install -e .
-$ pytest examples/customer-support
+$ make setup
+$ uv run pytest examples/customer-support
 ```
 
 ## Next steps
