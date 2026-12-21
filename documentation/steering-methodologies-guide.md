@@ -4,26 +4,30 @@ This page compares how three steering methodologies give a team first-hand contr
 
 The question is not which tool writes nicer documents. It is: **where does expected behaviour live, who writes the tests that gate the build, and is there a human gate on them before the code exists?** A methodology that answers "an agent writes the tests from the code an agent wrote" leaves the team with no independent check, however good its planning is.
 
-Each assessment runs the same six-question grid on a pinned commit and keeps its evidence in `fixtures/`: `fixtures/bmad/` for BMAD, alongside the Spec Kit material in `fixtures/spec-kit/`.
+Each assessment runs the same six-question grid on a pinned commit and keeps its evidence in `fixtures/`: `fixtures/spec-kit/` for Spec Kit, `fixtures/aidlc/` for AI-DLC (commit `1b0c78a`) and `fixtures/bmad/` for BMAD (commit `466d3822`).
 
 ## The grid
 
 | # | Question | Spec Kit | AI-DLC | BMAD |
 | --- | --- | --- | --- | --- |
-| 1 | Where does expected behaviour live, in which format, with which ids? | `spec.md`: Given/When/Then acceptance scenarios, `FR-xxx` requirements | Pending #48 | The ticket tree: EARS requirements in initiative, epic and story files, with `CAP-N`, `E0X-REQ-xx` / `REQ-NN`, `INV-N` and `OKR-N` ids; `tickets.toml` orders the work; older stories keep Given/When/Then |
-| 2 | Who writes the tests that gate the build? | The agent, during `/speckit.implement`, from the spec and the code | Pending #48 | Agents: `bmad-build` writes unit tests with the code, `bmad-qa-generate-e2e-tests` and TEA's `bmad-tea-automate` generate API and end-to-end tests from existing code; TEA's red mode can write failing acceptance tests first (ATDD), when customized in |
-| 3 | Is there a human gate on the tests before implementation? | On documents (checklists, analyze), not on tests | Pending #48 | On the story and the build plan: a person approves the refined story (`refined: true`) and the plan, then marks the story done after the build; tests are not gated before implementation |
-| 4 | Can the method express the behaviour of an agent (tools called, order, budgets), or only of an application? | Application only; Agent BDD adds agent assertions (tool calls, order, budgets, judges) | Pending #48 | Only as free prose: an EARS requirement can state a tool order or a budget, but the built-in test generation targets an application's API or UI and has no agent-specific assertions |
-| 5 | Are tests traced back to requirement ids and run as a CI gate? | Not by Spec Kit; Agent BDD adds `@FR-xxx` tags and a coverage check that can run in CI | Pending #48 | Traced: ids are copied onto scenarios derived from a ticket, and `tickets.py trace` checks coverage (TEA adds a trace audit). No CI gate in the method: builds commit locally and never push without permission |
-| 6 | Where could a drafting step hook in, and through which extension mechanism? | The `after_plan` hook of a community extension | Pending #48 | A module or skill: BMAD is modular (`bmod` format, installed with the Skills CLI), `bmad-customize` customizes skills, Toolsmith builds modules, and TEA is the existing test module. A drafting step could be a skill invoked after the stories are refined and before `bmad-build` |
-
-The AI-DLC column is filled by #48. Until it lands, its cells stay pending rather than guessed from its first-read leads.
+| 1 | Where does expected behaviour live, in which format, with which ids? | `spec.md`: Given/When/Then acceptance scenarios, `FR-xxx` requirements | `requirements.md` (`FR`/`NFR` ids), then `stories.md` (`US`/`AC` ids), in Markdown; the traceability sensor keeps the ids stable across stages | The ticket tree: EARS requirements in initiative, epic and story files, with `CAP-N`, `E0X-REQ-xx` / `REQ-NN`, `INV-N` and `OKR-N` ids; `tickets.toml` orders the work; older stories keep Given/When/Then |
+| 2 | Who writes the tests that gate the build? | The agent, during `/speckit.implement`, from the spec and the code | Agents: Code Generation writes the test files and unit-test instructions, Build and Test extends and runs them; a person approves the plan and the results | Agents: `bmad-build` writes unit tests with the code, `bmad-qa-generate-e2e-tests` and TEA's `bmad-tea-automate` generate API and end-to-end tests from existing code; TEA's red mode can write failing acceptance tests first (ATDD), when customized in |
+| 3 | Is there a human gate on the tests before implementation? | On documents (checklists, analyze), not on tests | On the plan: Plan Approval covers the test files and unit-test instructions; not on each test, and the Testing Contract can be edited after approval without human approval | On the story and the build plan: a person approves the refined story (`refined: true`) and the plan, then marks the story done after the build; tests are not gated before implementation |
+| 4 | Can the method express the behaviour of an agent (tools called, order, budgets), or only of an application? | Application only; Agent BDD adds agent assertions (tool calls, order, budgets, judges) | No: the artifacts and test types are those of an application; tool calls, order, budgets and model non-determinism have no vocabulary | Only as free prose: an EARS requirement can state a tool order or a budget, but the built-in test generation targets an application's API or UI and has no agent-specific assertions |
+| 5 | Are tests traced back to requirement ids and run as a CI gate? | Not by Spec Kit; Agent BDD adds `@FR-xxx` tags and a coverage check that can run in CI | Yes, stronger than Spec Kit: element-level traceability from `FR`/`NFR` to `US`/`AC` to units and code, a deterministic sensor, a cross-unit coverage gate and a CI Pipeline stage | Traced: ids are copied onto scenarios derived from a ticket, and `tickets.py trace` checks coverage (TEA adds a trace audit). No CI gate in the method: builds commit locally and never push without permission |
+| 6 | Where could a drafting step hook in, and through which extension mechanism? | The `after_plan` hook of a community extension | A plugin contribution (overlay) on User Stories or Build and Test, optionally with a sensor, or a new stage; plugins add stages, agents, scopes, sensors and additive stage fragments | A module or skill: BMAD is modular (`bmod` format, installed with the Skills CLI), `bmad-customize` customizes skills, Toolsmith builds modules, and TEA is the existing test module. A drafting step could be a skill invoked after the stories are refined and before `bmad-build` |
 
 ## Spec Kit: intent first, tests by the agent
 
 Spec Kit turns intent into `spec.md`, `plan.md` and `tasks.md`, then an agent implements the tasks. Its gates - checklists, `/speckit.analyze` - check the documents, not the behaviour: nothing executes the acceptance scenarios before the code is written. The tests come from the same agent that writes the code, from the same spec, which is the common-cause failure this project exists for.
 
 The Agent BDD extension adds the missing layer without changing Spec Kit's loop: `gherkin-from-spec-kit` drafts feature files from `spec.md` with `@FR-xxx` tags, `gherkin-scaffold-steps` binds them, and `pytest_agent_bdd.spec_coverage` checks that every requirement is tagged and every tag points at a requirement. The [Spec Kit guide](spec-kit-guide.md) covers the workflow and compares it with `spec-kit-bdd`.
+
+## AI-DLC: traceability first, tests by the agents
+
+AI-DLC (AWS's AI-Driven Development Lifecycle, `awslabs/aidlc-workflows`) runs Inception - requirements, stories, design - then Construction - code, tests, CI - with a human plan approval between them. It is the strongest of the three on traceability: `FR`/`NFR` ids are permanent keys, every stage writes a traceability table, and a deterministic sensor fails on a gap or an orphan; at Build and Test a cross-unit gate prints every requirement or acceptance criterion that no test covers.
+
+Its weakness is the same one, one level down: the agents write the tests. Code Generation writes the test files and the unit-test instructions, Build and Test generates the rest by strategy and runs them, and the human gate sits on the plan, not on the tests - the Testing Contract can be edited after approval, and those edits are explicitly not human-approved. The method also models an application, not an agent: tool order, budgets and non-determinism have no vocabulary. The emulated Inception sample in `fixtures/aidlc/` holds 8 stories and 14 acceptance criteria; all 14 mapped to a scenario, but 3 needed a `# TODO` because the criterion leaves a value undecided. Verdict from [#48](https://github.com/bernard357/pytest-agent-bdd/issues/48): AI-DLC gives first-hand control of requirements and traceability, not of behavioural tests.
 
 ## BMAD: the ticket is the spec, and the person owns acceptance
 
@@ -45,14 +49,13 @@ The comparison of the two sets is the evidence:
 
 A curated contract is narrow and deep, a generated suite is broad and shallow, and the ticket's EARS requirements are what let either one be traced. The drafting skills that already exist for Spec Kit show the shape of a BMAD route: story to `Feature:`, `REQ`/`INV`/`OKR` ids to tags, drafted file reviewed by a person.
 
-## What BMAD gives, and what it leaves
+## What the three give, and what they leave
 
-BMAD gives the team first-hand control of the *requirements* and of *acceptance*: the refined story is human-approved, the build cannot close it, and the ids survive from initiative to scenario. It does not give first-hand control of the *tests*: they are generated by agents from the code after implementation, and the human gate sits on documents and plans. For an agent under test - where a tool called in the wrong order or a skipped refusal is invisible in the final answer - that is exactly the gap a curated Gherkin contract fills.
+The pattern holds across all three. Each methodology gives the team real control of the *requirements*: a spec, a ticket tree or a traceability chain that a person reviews. None gives first-hand control of the *tests*: in each, the agents write them from the same source the agents write the code from, and the human gate sits on a document or a plan. BMAD goes one step further on acceptance - a build cannot close its own story - and AI-DLC goes one step further on traceability, but neither puts a human-owned executable contract between the requirement and the code.
 
-Recommendation: keep the manual route documented here (story to `Feature:`, ids to tags, a person drafts and owns the scenarios), and build a BMAD module or skill only when a user asks for it. The capability hold of the project still applies.
+That is the gap a curated Gherkin contract fills, and for an agent under test it is the decisive one: a tool called in the wrong order or a skipped refusal is invisible in the final answer, so a generated test that only checks the answer cannot catch it. The three assessments agree on the recommendation: keep the manual route documented here (story or spec to `Feature:`, ids to tags, a person drafts and owns the scenarios), and build a module or plugin only when a user asks. The capability hold of the project still applies.
 
 ## Next steps
 
-- #48 fills the AI-DLC column and #49 carries the BMAD evidence; the two issues share this page.
 - Read [From a Spec Kit spec](spec-kit-guide.md) for the baseline workflow, or [the puppet workbook](puppet-workbook.md) for the agent these examples run.
-- Replay the BMAD material from `fixtures/bmad/README.md`, and the Spec Kit material from `fixtures/spec-kit/`.
+- Replay the material from `fixtures/spec-kit/`, `fixtures/aidlc/` and `fixtures/bmad/`; each README records its commit and licence.
