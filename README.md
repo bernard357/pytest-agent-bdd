@@ -13,6 +13,11 @@ Write behavioral contracts for AI agents as Gherkin scenarios and run them with 
 outputs, tool calls, their order and arguments, budgets, pass rates over repeated runs and
 custom evaluation criteria — and validate the judges you rely on.
 
+Specs and skills steer your agent; a curated Gherkin contract, run by pytest in CI, checks what
+it actually does — no prior Gherkin practice needed. [Your first
+scenario](https://bernard357.github.io/pytest-agent-bdd/first-scenario-guide) takes a team from
+a critical journey to a reviewed scenario in CI.
+
 An example agentic feature file:
 
 ```gherkin
@@ -461,6 +466,7 @@ shared `AdapterContract` suite, described in
 The [documentation site](https://bernard357.github.io/pytest-agent-bdd/) is the entry point: a
 hero page with a progressive path through the workbooks, guides, use cases and API reference.
 
+- [Your first scenario](https://bernard357.github.io/pytest-agent-bdd/first-scenario-guide): from a critical journey to a reviewed scenario in CI, for teams new to Gherkin
 - [Getting started](https://bernard357.github.io/pytest-agent-bdd/getting-started-guide): a first passing test in under 10 minutes
 - [Gherkin workbook](https://bernard357.github.io/pytest-agent-bdd/gherkin-workbook): how pytest-bdd and this plugin bind scenarios to code
 - [Writing a behavioral contract](https://bernard357.github.io/pytest-agent-bdd/contracting-guide): the agent steps, one capability at a time

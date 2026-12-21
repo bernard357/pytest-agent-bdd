@@ -78,6 +78,7 @@ When an assertion fails, the error shows the expectation, the agent output, the 
 
 ## Pick your path
 
+- __Start from a journey.__ Specs and skills steer your agent; a curated Gherkin contract, run by pytest in CI, checks what it actually does, and no prior Gherkin practice is needed. [Your first scenario](first-scenario-guide) takes a team from a critical journey to a reviewed scenario in CI.
 - __Try it.__ Run [Getting started](getting-started-guide) for a first passing test in under 10 minutes, no API key. New to Gherkin? Read the [Gherkin workbook](gherkin-workbook).
 - __Understand it.__ Teach the agent steps one capability at a time with [Writing a behavioral contract](contracting-guide), then study a complete contract in [The puppet agent](puppet-workbook).
 - __Wire your framework.__ Introduce your agent through a workbook for [LangGraph](langgraph-workbook), [Pydantic AI](pydantic-ai-workbook), [OpenAI Agents SDK](openai-agents-workbook), [Strands Agents](strands-workbook) or [Pi](pi-workbook).
