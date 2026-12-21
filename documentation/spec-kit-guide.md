@@ -3,6 +3,8 @@ sidebar_label: From a Spec Kit spec
 ---
 # From intent to executable scenarios
 
+This guide exists because of a common-cause failure: a spec constrains generation, and when the code and the tests come from the same spec, a gap in it passes through both. A drafted feature file is an input to a person's contract, never the contract itself: the agent drafts and scaffolds, a person decides which scenarios form it and owns the result. The [workbook](pytest-agent-bdd-workbook.md) develops the argument.
+
 A brownfield project already carries its intent in documentation pages and GitHub issues. The skills in `skills/` bridge that prose to an executable suite: `spec-kit-from-backlog` drafts a Spec Kit spec from the backlog, `gherkin-from-spec-kit` turns an accepted spec into feature files, and pytest-agent-bdd runs the behaviour of an agent against those scenarios. Spec Kit writes intent into `specs/NNN-<short-name>/spec.md`: prioritized user stories, numbered acceptance scenarios, `FR-xxx` requirements — its gates check documents, not behaviour.
 
 __What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. Spec Kit is GitHub's toolkit for specification-driven development: its commands produce Markdown artefacts (`spec.md`, `plan.md`, `tasks.md`) but no executable tests — its gates check documents. See the [Gherkin workbook](gherkin-workbook.md) for the format and [Getting started](getting-started-guide.md) for a first test.

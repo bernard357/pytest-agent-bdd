@@ -20,6 +20,22 @@ flowchart TD
     E --> TP
 ```
 
+## Where the architecture comes from
+
+The design serves one thesis, argued in the [workbook](pytest-agent-bdd-workbook.md) from the
+[Specs constrain generation](https://boringsteps.org/specs-constrain-generation) post: a
+behavioral contract is a control outside the system it controls. The three requirements of an
+efficient gate shape the decisions below.
+
+- __Enforced by CI__ leads to D1 (a pytest plugin, not another runner), D6 (agent failures
+  reported, not raised), D7 (explainable failures), D10 (no state leaking between scenarios)
+  and D18 (record and replay, so the gate runs offline on every pull request).
+- __Narrow and human-owned__ leads to D2 (Gherkin on pytest-bdd, readable by non-engineers),
+  D3 (thin steps), D12 and D13 (judges validated against human labels) and D14 to D16.
+- __Independent of the harness__ leads to D4 (one adapter boundary), D5 (a framework-neutral
+  execution model), D8 and D9 (explicit, lazily loaded integrations), D17 (one contract suite
+  for every adapter) and D19 (no global tracing hook).
+
 ## Module map
 
 | Module | Responsibility |

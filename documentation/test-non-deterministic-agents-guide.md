@@ -3,7 +3,7 @@ sidebar_label: Non-deterministic agents
 ---
 # Handle agents that do not answer the same way twice
 
-I want to check a behavior that a real model shows most of the time, not every time. One passing run proves little, and one failing run does not prove a regression.
+I want to check a behavior that a real model shows most of the time, not every time. One passing run proves little, and one failing run does not prove a regression. This is the statistical half of the behavioral gate: a contract can never prove that an agent always behaves, so it states what must always happen and how often the rest must happen.
 
 __What you need to know.__ A scenario is a short test written in Gherkin, made of steps that start with Given, When or Then. A repeated-run step runs the agent several times and checks the share of runs that pass. See the [Gherkin workbook](gherkin-workbook.md) for the format and [Getting started](getting-started-guide.md) for a first test.
 

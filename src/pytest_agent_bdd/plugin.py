@@ -82,7 +82,7 @@ def pytest_configure(config: pytest.Config) -> None:
             "--agent-replay cannot be combined with --agent-record, because nothing runs "
             "live. Use --agent-replay-runs with --agent-record to record verdicts only."
         )
-    config.addinivalue_line("markers", "agent_bdd: agent behavioral acceptance test")
+    config.addinivalue_line("markers", "agent_bdd: agent behavioral contract")
     config.addinivalue_line(
         "markers", "judge_validation: validation of a judge against human labels"
     )

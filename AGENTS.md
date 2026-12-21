@@ -1,6 +1,6 @@
 # AGENTS.md — pytest-agent-bdd
 
-**pytest-agent-bdd** is a pre-alpha Python library for behavioral acceptance testing of AI agents using Gherkin and pytest. It lets engineers write Gherkin scenarios that assert on agent outputs, tool calls, execution order, and custom judge evaluations — within standard pytest workflows.
+**pytest-agent-bdd** is a pre-alpha Python library for behavioral acceptance testing of AI agents using Gherkin and pytest. It gives engineers a narrow, human-owned contract that verifies what an agent actually does - outputs, tool calls, execution order, budgets and custom judge evaluations - inside standard pytest workflows, independently of the agent framework.
 
 Status: pre-alpha — the API is being designed in the open.
 
@@ -105,6 +105,7 @@ $ make format     # apply Ruff formatting
 
 ## Key design rules
 
+- The gate sits outside the loop: a behavioral contract is CI-enforced in pre-production, narrow and owned by humans (the coding agent must not edit it), and independent of the agent harness. Specs constrain generation; tests generated from the same spec are not a gate. The [Specs constrain generation](https://boringsteps.org/specs-constrain-generation) post is the backbone of the motivation.
 - Agent failures surface through `status`/`error` on `AgentExecution` — never raise from an adapter.
 - Every judgment is validated against the judge contract (types, score and confidence in [0, 1], non-empty reason); a malformed judgment fails loudly.
 - All fixtures are function-scoped — executions, tool calls and state never leak between scenarios.
