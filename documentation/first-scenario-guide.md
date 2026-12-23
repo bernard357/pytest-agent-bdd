@@ -39,14 +39,14 @@ If the team writes specs with Spec Kit, install the `agent-bdd` extension (see [
 /speckit.agent-bdd.draft specs/NNN-<short-name>/spec.md
 ```
 
-It drafts one feature file per user story into `features/`, with a `# Source:` header, `@FR-xxx` tags on each scenario, the wording of the spec's acceptance items, and `# TODO` comments wherever the spec is ambiguous instead of invented steps. Then:
+It first sorts the acceptance items: those about the agent become scenarios, and the others are listed as unit tests to write. Once you agree with the list, it drafts one feature file per journey into `features/`, with a `# Source:` header, `@FR-xxx` tags on each scenario, the wording of the spec's acceptance items, and `# TODO` comments wherever the spec is ambiguous instead of invented steps. Then:
 
 ```text
 /speckit.agent-bdd.scaffold
 /speckit.agent-bdd.verify
 ```
 
-`scaffold` reports each step that no definition binds, built-in or project, scaffolds a failing stub for it and registers the tags as markers. `verify` reports the requirements that no scenario tags, and the tags that point at no requirement.
+`scaffold` reports each step that no definition binds, built-in or project, scaffolds a failing stub for it and registers the tags as markers. `verify` reports the requirements that no scenario and no unit test cites, and the citations that point at no requirement.
 
 The draft is an input to your review, never the contract: the agent drafts, a person decides.
 

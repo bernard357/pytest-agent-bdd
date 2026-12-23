@@ -4,6 +4,11 @@ Coverage is a set difference, not a judgement: the requirements a `spec.md` defi
 the one hand, the `@FR-xxx` tags of feature files on the other. A tag on a `Feature:`,
 a `Rule:` or an `Examples:` block covers every scenario below it.
 
+A requirement that needs no agent is checked by a unit test instead of a scenario. With
+`--tests <folder>`, a test covers the requirements it names with
+`@pytest.mark.requirement("<spec folder>", "FR-xxx")`. The mark names the folder of the
+spec, because every spec numbers its requirements from 1.
+
 Run it from a project: `python -m pytest_agent_bdd.spec_coverage <spec.md> <features>`.
 It prints a report and exits with 0 when every requirement is covered, every tag
 points at a requirement and every feature file parses, with 1 when there is a gap, and
@@ -13,6 +18,7 @@ with 2 on a missing input.
 from __future__ import annotations
 
 import argparse
+import ast
 import re
 import sys
 from dataclasses import dataclass, field
@@ -28,13 +34,13 @@ CLARIFICATION = "[NEEDS CLARIFICATION"
 
 @dataclass(frozen=True)
 class CoverageReport:
-    """What a spec requires and what its feature files cover.
+    """What a spec requires and what its feature files and unit tests cover.
 
-    `covered` and `orphans` map an id to the scenarios that carry its tag, each named
-    `<file>: <scenario>`. `uncovered` lists the requirements no scenario tags;
-    `awaiting_clarification` lists those no scenario tags because their definition
+    `covered` and `orphans` map an id to the scenarios and the unit tests that cite it, each
+    named `<file>: <scenario or test>`. `uncovered` lists the requirements nothing cites;
+    `awaiting_clarification` lists those nothing cites because their definition
     still carries `[NEEDS CLARIFICATION]`, so no scenario may be drafted for them yet.
-    `unreadable` maps each feature file that does not parse as Gherkin to the reason:
+    `unreadable` maps each feature file or test file that does not parse to the reason:
     its tags are unknown, so the coverage it would bring is not counted.
     """
 
@@ -46,6 +52,7 @@ class CoverageReport:
     awaiting_clarification: list[str] = field(default_factory=list)
     orphans: dict[str, list[str]] = field(default_factory=dict)
     unreadable: dict[str, str] = field(default_factory=dict)
+    test_files: list[Path] | None = None
 
     @property
     def ok(self) -> bool:
@@ -119,10 +126,39 @@ def read_tags(path: Path, label: str) -> dict[str, list[str]]:
     return found
 
 
-def check_coverage(spec: Path, features: Path) -> CoverageReport:
-    """Compare the requirements of `spec` with the tags of the feature files in `features`.
+def read_marks(path: Path, label: str, spec_name: str) -> dict[str, list[str]]:
+    """Map each `FR-xxx` id that the tests of a file cite for a spec to these tests.
 
-    `features` is a folder, searched recursively, or a single `.feature` file.
+    A test cites them with `@pytest.mark.requirement("<spec folder>", "FR-xxx")`, alone or
+    on its class. The file is parsed, never imported. Raises `SyntaxError` when it is not
+    valid Python.
+    """
+    found: dict[str, list[str]] = {}
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            continue
+        for mark in node.decorator_list:
+            if not (
+                isinstance(mark, ast.Call)
+                and isinstance(mark.func, ast.Attribute)
+                and mark.func.attr == "requirement"
+            ):
+                continue
+            values = [item.value for item in mark.args if isinstance(item, ast.Constant)]
+            if not values or values[0] != spec_name:
+                continue
+            for value in values[1:]:
+                if isinstance(value, str) and FR_ID.fullmatch(value):
+                    found.setdefault(value, []).append(f"{label}: {node.name}")
+    return found
+
+
+def check_coverage(spec: Path, features: Path, tests: Path | None = None) -> CoverageReport:
+    """Compare the requirements of `spec` with what feature files and unit tests cite.
+
+    `features` is a folder, searched recursively, or a single `.feature` file. `tests` is a
+    folder of `test_*.py` files, searched recursively, or one file; without it, only the
+    tags of the feature files count.
     """
     definitions = read_requirements(spec)
     if features.is_file():
@@ -141,6 +177,20 @@ def check_coverage(spec: Path, features: Path) -> CoverageReport:
         for tag, scenarios in found.items():
             tagged.setdefault(tag, []).extend(scenarios)
 
+    test_files: list[Path] | None = None
+    if tests is not None:
+        base = tests.parent if tests.is_file() else tests
+        test_files = [tests] if tests.is_file() else sorted(tests.rglob("test_*.py"))
+        for path in test_files:
+            label = path.relative_to(base).as_posix()
+            try:
+                marked = read_marks(path, label, spec.resolve().parent.name)
+            except SyntaxError as error:
+                unreadable[label] = f"line {error.lineno}: {error.msg}"
+                continue
+            for identifier, names in marked.items():
+                tagged.setdefault(identifier, []).extend(names)
+
     requirements = sorted(definitions, key=_sort_key)
     untagged = [identifier for identifier in requirements if identifier not in tagged]
     return CoverageReport(
@@ -152,6 +202,7 @@ def check_coverage(spec: Path, features: Path) -> CoverageReport:
         awaiting_clarification=[i for i in untagged if CLARIFICATION in definitions[i]],
         orphans={i: tagged[i] for i in sorted(set(tagged) - set(definitions), key=_sort_key)},
         unreadable=unreadable,
+        test_files=test_files,
     )
 
 
@@ -159,7 +210,8 @@ def render_report(report: CoverageReport) -> str:
     """Render a report as plain text, one block per verdict."""
     lines = [
         f"{report.spec} — {len(report.requirements)} requirements, "
-        f"{len(report.feature_files)} feature files",
+        f"{len(report.feature_files)} feature files"
+        + (f", {len(report.test_files)} test files" if report.test_files is not None else ""),
         f"covered: {len(report.covered)}",
     ]
     for identifier, scenarios in report.covered.items():
@@ -181,16 +233,23 @@ def main(argv: list[str] | None = None) -> int:
     """Print the coverage report of a spec and return the exit code."""
     parser = argparse.ArgumentParser(
         prog="python -m pytest_agent_bdd.spec_coverage",
-        description="Check that the FR-xxx requirements of a spec are tagged in feature files.",
+        description="Check that scenarios or unit tests cite the FR-xxx requirements of a spec.",
     )
     parser.add_argument("spec", type=Path, help="the spec.md file")
     parser.add_argument("features", type=Path, help="a folder of feature files, or one file")
+    parser.add_argument(
+        "--tests",
+        type=Path,
+        help="a folder of unit tests, or one file, whose requirement marks count too",
+    )
     arguments = parser.parse_args(argv)
-    for path in (arguments.spec, arguments.features):
+    # A spec that needs no agent may be checked by unit tests alone, without feature files.
+    needed = arguments.features if arguments.tests is None else arguments.tests
+    for path in (arguments.spec, needed):
         if not path.exists():
             print(f"not found: {path}", file=sys.stderr)
             return 2
-    report = check_coverage(arguments.spec, arguments.features)
+    report = check_coverage(arguments.spec, arguments.features, arguments.tests)
     print(render_report(report))
     return 0 if report.ok else 1
 

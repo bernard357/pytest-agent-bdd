@@ -15,9 +15,9 @@ __What you need to know.__ A scenario is a short test written in Gherkin, made o
 | --- | --- | --- |
 | `gherkin-workflows` | router | Entry point for feature-file and source→spec work the agent does; routes to the companions below |
 | `spec-kit-from-backlog` | companion | Sweeps documentation pages and GitHub issues, drafts one `specs/NNN-<short-name>/spec.md` per inferred feature and an `import-report.md` |
-| `gherkin-from-spec-kit` | companion | Reads `spec.md` and drafts one `.feature` file per user story into `features/`, tagged with `@FR-xxx` |
+| `gherkin-from-spec-kit` | companion | Reads `spec.md`, sorts its acceptance items, drafts those about the agent into `features/`, one file per journey, tagged with `@FR-xxx`, and lists the others as unit tests to write |
 | `gherkin-scaffold-steps` | companion | Matches drafted steps against step definitions, reports the missing ones and scaffolds pytest-bdd stubs |
-| `gherkin-verify-coverage` | companion | Reports the `FR-xxx` requirements of `spec.md` that no scenario tags, and the `@FR-xxx` tags that point at no requirement |
+| `gherkin-verify-coverage` | companion | Reports the `FR-xxx` requirements of `spec.md` that no scenario and no unit test cites, and the citations that point at no requirement |
 
 The skills are [Agent Skills](https://agentskills.io/specification): `SKILL.md` files an agent reads when invoked. The companions are written to be invoked by a person (`/spec-kit-from-backlog`, `/gherkin-from-spec-kit`), because a human gate is the point of the extraction — the same doctrine Spec Kit applies to its own checklists. The importer drafts specs for review: it never runs `plan` or `tasks`, never touches code, and quotes sources instead of inventing requirements.
 
@@ -68,10 +68,10 @@ flowchart LR
 
 1. If the intent already exists as prose, invoke `/spec-kit-from-backlog` first. Point it at an explicit list of documents and issues, accept or clarify the drafted specs, and keep the `import-report.md` as the audit of what was ingested and skipped. Otherwise write a spec from scratch with `/speckit.specify`.
 2. Run `/speckit.clarify` until the spec is settled, and commit the `specs/NNN-<short-name>/` folder.
-3. Invoke `gherkin-from-spec-kit`: it drafts one feature file per user story, with a `# Source:` header and `@FR-xxx` tags. Ambiguous areas — those carrying `[NEEDS CLARIFICATION]` — come back as `# TODO` comments, never as invented steps.
+3. Invoke `gherkin-from-spec-kit`. A scenario needs an agent in the loop, so it first shows which acceptance items are about the agent and which ones a unit test can check, and waits for your choice. Then it drafts one feature file per journey, or extends the one that exists, with a `# Source:` header and `@FR-xxx` tags. Ambiguous areas — those carrying `[NEEDS CLARIFICATION]` — come back as `# TODO` comments, never as invented steps.
 4. Invoke `gherkin-scaffold-steps`: it reports steps with no definition and scaffolds failing stubs, so nothing passes silently.
 5. Fill the stubs with the built-in steps' assertions (`assert_tool_called`, ordering, budgets), bind the world, and run `pytest`.
-6. Invoke `gherkin-verify-coverage` whenever feature files or the spec change: it lists the requirements no scenario tags any more, and the tags left behind by a renumbered requirement.
+6. Invoke `gherkin-verify-coverage` whenever feature files or the spec change: it lists the requirements that nothing cites any more, and the citations left behind by a renumbered requirement.
 
 The loop reopens on every clarify pass: redraft after the spec changes, and diff — the drafted files are yours to curate.
 
@@ -135,6 +135,9 @@ spec written by `/speckit.specify`, so `gherkin-from-spec-kit` needs no change.
   orphan tags: 1
     @FR-009  order-status.feature: Report an unknown order
   ```
+- A requirement that needs no agent is checked by a unit test. The test names it with
+  `@pytest.mark.requirement("003-order-status", "FR-003")`, with the folder of the spec, and
+  `--tests tests/` counts it as covered. The plugin registers the mark.
 - The `# Source: specs/NNN-<short-name>/spec.md` header survives the ephemeral spec folder: Spec Kit deletes or regenerates specs; the feature file stays as the durable, executable memory of the intent.
 
 ## The boundary of the Spec Kit extension

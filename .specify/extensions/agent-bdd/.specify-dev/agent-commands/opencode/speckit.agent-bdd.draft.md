@@ -1,5 +1,5 @@
 ---
-description: Draft one feature file per user story from a spec.md, tagged @FR-xxx
+description: Draft scenarios about the agent from a spec.md, one file per journey
 ---
 
 
@@ -19,7 +19,7 @@ The mapping reference of this skill lives at `.specify/extensions/agent-bdd/refe
 
 # Gherkin from Spec Kit
 
-Turn `spec.md` into draft feature files. The spec is the source of behaviour; you are a
+Turn the part of `spec.md` that needs an agent into a few draft scenarios. The spec is the source of behaviour; you are a
 drafter, not an author: everything you write must trace to a line of the spec, and what the
 spec leaves unclear stays unclear.
 
@@ -32,14 +32,34 @@ template and how the shape varies.
    for the active feature directory. If several `specs/` folders exist, ask which one.
 2. Read the whole `spec.md`. Take `plan.md` and `tasks.md` from the same folder as context
    for names and scope only — never as a source of behaviour.
-3. For each `### User Story N - <Title> (Priority: PN)`, plan one feature file in
-   `features/` named after the story (kebab-case):
-   - `Feature:` title: the story's own title, phrased as what the contract guarantees.
-   - One `Scenario:` per numbered **Given**/**When**/**Then** acceptance item, split so that
+3. Triage before drafting. A scenario needs an agent in the loop: when a step can call a
+   function, a command or a tool directly, the check is a unit test. Sort every acceptance
+   item and every `FR-xxx` into two lists:
+   - **agent behaviour** — which tools the agent calls, in which order, with which
+     arguments, what it refuses, what it says, what it spends;
+   - **deterministic** — parsing, validation, storage, schemas, error texts, the result of a
+     command or a tool for a given input.
+
+   Draft the first list only. The second goes into the report as unit tests to write. When
+   the first list is empty, write no file and say so.
+4. Extend before creating. Read all of `features/`, then plan the first list by journey: what
+   a user gets from the agent, from the request to the answer.
+   - Add a scenario to the file of the journey it belongs to. Create a file, named after the
+     journey (kebab-case), only when no file describes that journey. Stories that share a
+     journey share a file.
+   - Skip an item that an existing scenario already checks, and name that scenario.
+   - Keep the contract small enough to be read in a review: at most 7 files in `features/`,
+     and 5 scenarios per file. Beyond that, ask which scenario to replace. When the folder is
+     already over, add no file.
+5. Show the triage and the plan (files to extend or create, scenarios, unit tests to write),
+   and wait for the person's choice before writing.
+6. Draft what was chosen:
+   - `Feature:` title: the journey, phrased as what the contract guarantees.
+   - One `Scenario:` per chosen **Given**/**When**/**Then** acceptance item, split so that
      each initial-state clause is a `Given`, each action a `When`, and each outcome clause a
      `Then` (continue with `And`).
    - Carry quoted message texts, field values and tool names over verbatim.
-4. Tag for traceability:
+7. Tag for traceability:
    - Name every scenario after its acceptance item, not after the requirement id.
    - Tag each scenario with the `@FR-xxx` ids it references — inline `[FR-xxx]` markers in the
      item first, otherwise the requirements the item's outcome states.
@@ -47,32 +67,36 @@ template and how the shape varies.
      reads a tag line under `Scenario:` as a step, so the whole file stops parsing.
    - A requirement no scenario covers goes into the report at the end, not into a guessed
      scenario.
-5. Edge Cases bullets: draft one only where the spec states expected behaviour. Others become
+   - `FR-xxx` ids are numbered per spec. Never add a tag to a file whose `# Source:` header
+     names another spec: name the requirement in a comment above the scenario instead, and
+     say in the report that the coverage check will not count it.
+8. Edge Cases bullets: draft one only where the spec states expected behaviour. Others become
    `# TODO` comment lines under the `Feature:` block of the file they belong to.
-6. Never guess: anywhere a `[NEEDS CLARIFICATION: <question>]` marker governs a scenario or
+9. Never guess: anywhere a `[NEEDS CLARIFICATION: <question>]` marker governs a scenario or
    edge case, draft nothing for it. Leave a comment on the closest file:
    `# TODO [NEEDS CLARIFICATION: <question>] — not drafted. Clarify, then redraft.`
-7. Reuse existing step wording before coining new phrasing: grep the project for
-   `@given(`, `@when(`, `@then(` (pytest-bdd) and for the built-in steps of pytest-agent-bdd
-   (`When I ask "<text>"`, `Then the agent should invoke the "<tool>" tool`,
-   `Then the response should mention "<text>"`, `Given the agent input field "<key>" is
-   "<value>"`, ordering and budget steps). Where the project is a pytest-agent-bdd world,
-   phrase outcomes so they map onto those steps.
-8. Write each file with the header, then the feature block:
-   ```gherkin
-   # Source: specs/001-example/spec.md
-   @agent_bdd
-   Feature: ...
+10. Reuse existing step wording before coining new phrasing: grep the project for
+    `@given(`, `@when(`, `@then(` (pytest-bdd) and for the built-in steps of pytest-agent-bdd
+    (`When I ask "<text>"`, `Then the agent should invoke the "<tool>" tool`,
+    `Then the response should mention "<text>"`, `Given the agent input field "<key>" is
+    "<value>"`, ordering and budget steps). Where the project is a pytest-agent-bdd world,
+    phrase outcomes so they map onto those steps.
+11. Write each file with the header, then the feature block:
+    ```gherkin
+    # Source: specs/001-example/spec.md
+    @agent_bdd
+    Feature: ...
 
-     @FR-001 @FR-002
-     Scenario: ...
-       When I ask "..."
-       Then ...
-   ```
-   Keep scenario order as in the spec. Do not touch any file under `specs/`.
-9. Report at the end: files drafted, scenarios per file, `FR-xxx` ids left uncovered, `# TODO`
-   comments left, and any spec area you could not anchor (free-form layout, unfamiliar preset).
-   Suggest the `speckit.agent-bdd.scaffold` command next.
+      @FR-001 @FR-002
+      Scenario: ...
+        When I ask "..."
+        Then ...
+    ```
+    Do not touch any file under `specs/`.
+12. Report at the end: files created or extended, scenarios per file, unit tests to write with
+    their `FR-xxx` ids, ids left without any check, `# TODO` comments left, and any spec area
+    you could not anchor (free-form layout, unfamiliar preset).
+    Suggest the `speckit.agent-bdd.scaffold` command next.
 
 ## Rules
 
@@ -81,6 +105,8 @@ template and how the shape varies.
   could not anchor instead of imposing structure.
 - A spec area marked for deletion or replaced by `/speckit.clarify` must be redrafted, not
   patched from memory.
-- One story, one file: never merge stories, never split one story across files.
+- One journey, one file: never one file per user story, never a second file for a journey.
+- A deterministic requirement is not a gap. Its unit test names it with
+  `@pytest.mark.requirement("<spec folder>", "FR-xxx")`.
 - No new behaviour: no budgets, retries or pass-rate steps the spec did not ask for.
   The contract grows in review, not in the draft.
