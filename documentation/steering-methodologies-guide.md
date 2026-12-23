@@ -21,7 +21,7 @@ Each assessment runs the same six-question grid on a pinned commit and keeps its
 
 Spec Kit turns intent into `spec.md`, `plan.md` and `tasks.md`, then an agent implements the tasks. Its gates - checklists, `/speckit.analyze` - check the documents, not the behaviour: nothing executes the acceptance scenarios before the code is written. The tests come from the same agent that writes the code, from the same spec, which is the common-cause failure this project exists for.
 
-The Agent BDD extension adds the missing layer without changing Spec Kit's loop: `gherkin-from-spec-kit` drafts feature files from `spec.md` with `@FR-xxx` tags, `gherkin-scaffold-steps` binds them, and `pytest_agent_bdd.spec_coverage` checks that every requirement is tagged and every tag points at a requirement. The [Spec Kit guide](spec-kit-guide.md) covers the workflow and compares it with `spec-kit-bdd`.
+The Agent BDD extension adds the missing layer without changing Spec Kit's loop: `gherkin-from-spec-kit` drafts scenarios about the agent from `spec.md` with `@FR-xxx` tags, `gherkin-scaffold-steps` binds them, and `pytest_agent_bdd.spec_coverage` checks that a scenario or a unit test cites every requirement, and that every citation points at a requirement. The [Spec Kit guide](spec-kit-guide.md) covers the workflow and compares it with `spec-kit-bdd`.
 
 ## AI-DLC: traceability first, tests by the agents
 

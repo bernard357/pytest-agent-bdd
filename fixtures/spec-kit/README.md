@@ -9,7 +9,7 @@ be replayed and iterated over time.
 | --- | --- |
 | `backlog/` | Two GitHub issue bodies and one documentation page, with the spec and `import-report.md` the importer must draft from them; replayed by `tests/test_spec_kit_from_backlog.py` |
 | `crm/spec.md` | A spec written in authentic Spec Kit shape: 3 prioritized user stories, 8 `FR-xxx` requirements, numbered Given/When/Then acceptance scenarios, edge cases, one `[NEEDS CLARIFICATION]` marker |
-| `crm/expected/` | The drafted feature files — one per user story — with the `# Source:` header, `@FR-xxx` tags and the untouched `# TODO` |
+| `crm/expected/` | The drafted feature files — one per journey, which here are the user stories — with the `# Source:` header, `@FR-xxx` tags and the untouched `# TODO` |
 | `crm/demo/` | A runnable micro-project: binds `expected/` to the customer-support example agent and runs it offline |
 | `coverage/` | A small spec and two feature files with one gap of each kind — uncovered, awaiting clarification, orphan tag — for `tests/test_spec_coverage.py` |
 | `reference/spec-template.md` | The verbatim upstream Spec Kit spec template, copied from `github/spec-kit` (main branch, Dec-2026) |

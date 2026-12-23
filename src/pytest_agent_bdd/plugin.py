@@ -84,6 +84,9 @@ def pytest_configure(config: pytest.Config) -> None:
         )
     config.addinivalue_line("markers", "agent_bdd: agent behavioral contract")
     config.addinivalue_line(
+        "markers", "requirement(spec, *ids): the FR-xxx ids of specs/<spec>/ that a test checks"
+    )
+    config.addinivalue_line(
         "markers", "judge_validation: validation of a judge against human labels"
     )
 

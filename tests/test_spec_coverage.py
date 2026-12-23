@@ -131,3 +131,84 @@ def test_paired_definitions_define_each_id(tmp_path: Path) -> None:
     assert list(report.covered) == ["FR-005", "FR-010"]
     assert report.uncovered == ["FR-004", "FR-011"]
     assert report.orphans == {}
+
+
+UNIT_TESTS = """\
+import pytest
+
+NOTE = 'pytest.mark.requirement("coverage", "FR-001")'
+
+
+@pytest.mark.requirement("coverage", "FR-003")
+def test_the_status_is_stored(): ...
+
+
+@pytest.mark.requirement("another-spec", "FR-004")
+def test_elsewhere(): ...
+
+
+class TestStatus:
+    @pytest.mark.requirement("coverage", "FR-008", "not-an-id")
+    def test_renumbered(self): ...
+"""
+
+
+@pytest.fixture
+def unit_tests(tmp_path: Path) -> Path:
+    folder = tmp_path / "tests"
+    folder.mkdir()
+    (folder / "test_status.py").write_text(UNIT_TESTS, encoding="utf-8")
+    return folder
+
+
+def test_a_marked_unit_test_covers_a_requirement(unit_tests: Path) -> None:
+    report = check_coverage(GAPS / "spec.md", GAPS / "features", unit_tests)
+    assert report.covered["FR-003"] == ["test_status.py: test_the_status_is_stored"]
+    assert report.uncovered == []
+
+
+def test_a_mark_for_another_spec_or_in_a_string_counts_for_nothing(unit_tests: Path) -> None:
+    report = check_coverage(GAPS / "spec.md", GAPS / "features", unit_tests)
+    assert report.awaiting_clarification == ["FR-004"]
+    assert report.covered["FR-001"] == ["order-status.feature: Look up a shipped order"]
+
+
+def test_a_mark_without_a_requirement_is_an_orphan(unit_tests: Path) -> None:
+    report = check_coverage(GAPS / "spec.md", GAPS / "features", unit_tests)
+    assert report.orphans["FR-008"] == ["test_status.py: test_renumbered"]
+    assert not report.ok
+
+
+def test_a_test_file_that_does_not_parse_is_reported(unit_tests: Path) -> None:
+    (unit_tests / "test_broken.py").write_text("def test_(:\n", encoding="utf-8")
+    report = check_coverage(GAPS / "spec.md", GAPS / "features", unit_tests)
+    assert report.unreadable["test_broken.py"].startswith("line 1: ")
+
+
+def test_main_reads_unit_tests_only_when_asked(
+    unit_tests: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    arguments = [str(GAPS / "spec.md"), str(GAPS / "features")]
+    main(arguments)
+    assert "uncovered: 1" in capsys.readouterr().out
+    main([*arguments, "--tests", str(unit_tests)])
+    output = capsys.readouterr().out
+    assert "4 requirements, 2 feature files, 1 test files" in output
+    assert "uncovered: 0" in output
+    assert main([*arguments, "--tests", str(tmp_path / "nowhere")]) == 2
+
+
+def test_a_spec_checked_by_unit_tests_alone_needs_no_features(tmp_path: Path) -> None:
+    folder = tmp_path / "001-store"
+    folder.mkdir()
+    (folder / "spec.md").write_text("- **FR-001**: The store MUST sort\n", encoding="utf-8")
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_store.py").write_text(
+        'import pytest\n\n@pytest.mark.requirement("001-store", "FR-001")\n'
+        "def test_sorted(): ...\n",
+        encoding="utf-8",
+    )
+    arguments = [str(folder / "spec.md"), str(tmp_path / "features")]
+    assert main([*arguments, "--tests", str(tests)]) == 0
+    assert main(arguments) == 2

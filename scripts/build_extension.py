@@ -59,7 +59,7 @@ class CommandSpec:
 COMMANDS: list[CommandSpec] = [
     CommandSpec(
         skill="gherkin-from-spec-kit",
-        description="Draft one feature file per user story from a spec.md, tagged @FR-xxx",
+        description="Draft scenarios about the agent from a spec.md, one file per journey",
         out="commands/draft.md",
         preamble=(
             "## User Input\n"
@@ -109,7 +109,7 @@ COMMANDS: list[CommandSpec] = [
     ),
     CommandSpec(
         skill="gherkin-verify-coverage",
-        description="Report FR-xxx requirements no scenario tags, and tags with no requirement",
+        description="Report FR-xxx requirements no test or scenario cites, and orphan citations",
         out="commands/verify.md",
         preamble=(
             "## User Input\n"
@@ -119,8 +119,8 @@ COMMANDS: list[CommandSpec] = [
             "```\n"
             "\n"
             "$ARGUMENTS is the `spec.md` file or the feature directory, then optionally the\n"
-            "feature files or folder to check. When empty, resolve the active feature directory\n"
-            "from `.specify/feature.json` and check `features/`."
+            "feature files and the unit tests to check. When empty, resolve the active feature\n"
+            "directory from `.specify/feature.json` and check `features/` and `tests/`."
         ),
     ),
 ]

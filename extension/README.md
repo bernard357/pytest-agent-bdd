@@ -105,10 +105,12 @@ Pick this one to test an AI agent with pytest:
 
 - Steps bind to the built-in steps of pytest-agent-bdd: tool calls, ordering, budgets,
   pass rates, judge verdicts.
-- The draft never invents behaviour: one scenario per acceptance item, and an area marked
+- The draft stays small: only acceptance items about the agent, one file per journey. The
+  others are listed as unit tests to write.
+- The draft never invents behaviour: an area marked
   `[NEEDS CLARIFICATION]` stays a `# TODO`. spec-kit-bdd adds edge, error and data-driven
   scenarios of its own.
-- Coverage is exact: scenarios carry the spec's own `@FR-xxx` ids, and `verify` runs a set
+- Coverage is exact: scenarios and unit tests cite the spec's own `FR-xxx` ids, and `verify` runs a set
   difference instead of matching requirements to scenarios by meaning.
 
 Both can be installed side by side, since their commands do not collide, but both write to
