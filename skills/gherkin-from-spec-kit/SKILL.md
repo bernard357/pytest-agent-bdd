@@ -4,17 +4,17 @@ description: >
   Draft Gherkin scenarios about the behaviour of an agent from a GitHub Spec Kit
   specification (spec.md with prioritized user stories, numbered Given/When/Then acceptance
   scenarios, FR-xxx requirements and [NEEDS CLARIFICATION] markers), one feature file per
-  journey, and list the other requirements as unit tests to write. Use when asked to turn a Spec Kit spec into executable
-  scenarios, redraft after /speckit.clarify, or extract acceptance tests from specs/NNN-*/.
-  Triggers: gherkin from spec, draft feature from spec.md, speckit, spec to feature file,
-  extract acceptance scenarios.
+  journey, and list the other requirements as unit tests to write. Use when asked to turn a Spec
+  Kit spec into executable scenarios, redraft after /speckit.clarify, or extract acceptance tests
+  from specs/NNN-*/. Triggers: gherkin from spec, draft feature from spec.md, speckit, spec to
+  feature file, extract acceptance scenarios.
 ---
 
 # Gherkin from Spec Kit
 
-Turn the part of `spec.md` that needs an agent into a few draft scenarios. The spec is the source of behaviour; you are a
-drafter, not an author: everything you write must trace to a line of the spec, and what the
-spec leaves unclear stays unclear.
+Turn the part of `spec.md` that needs an agent into a few draft scenarios. The spec is the source
+of behaviour; you are a drafter, not an author: everything you write must trace to a line of the
+spec, and what the spec leaves unclear stays unclear.
 
 Read `references/spec-kit-template.md` first: it records the anchors of the real Spec Kit
 template and how the shape varies.
@@ -33,19 +33,29 @@ template and how the shape varies.
    - **deterministic** — parsing, validation, storage, schemas, error texts, the result of a
      command or a tool for a given input.
 
-   Draft the first list only. The second goes into the report as unit tests to write. When
-   the first list is empty, write no file and say so.
+   Judge what is checked, not the wording. "Agents MUST be able to filter" and "When the agent
+   groups twice" describe a tool: a test can call it, so they are deterministic. An item is
+   about the agent when only a run of the agent can show it: a choice, an order, a refusal, a
+   question to the person.
+
+   Draft the first list only. For the second, look in the unit tests for one that already
+   checks each item, by its `requirement` mark or by what it asserts. Report the test found, or
+   a unit test to write. When the first list is empty, write no file and say so.
 4. Extend before creating. Read all of `features/`, then plan the first list by journey: what
    a user gets from the agent, from the request to the answer.
    - Add a scenario to the file of the journey it belongs to. Create a file, named after the
      journey (kebab-case), only when no file describes that journey. Stories that share a
      journey share a file.
-   - Skip an item that an existing scenario already checks, and name that scenario.
+   - Skip an item that an existing scenario already checks, and name that scenario. Read its
+     step definitions first: a scenario whose steps run no agent checks nothing about the
+     agent, whatever its title says. Plan to replace it, and name the unit test that must keep
+     what it checks today.
    - Keep the contract small enough to be read in a review: at most 7 files in `features/`,
      and 5 scenarios per file. Beyond that, ask which scenario to replace. When the folder is
-     already over, add no file.
-5. Show the triage and the plan (files to extend or create, scenarios, unit tests to write),
-   and wait for the person's choice before writing.
+     already over, add no file, count the files whose scenarios run no agent, and suggest to
+     prune them first, with `review-all-features` where it is installed.
+5. Show the triage and the plan (files to extend or create, scenarios to add or replace, unit
+   tests found and to write), and wait for the person's choice before writing.
 6. Draft what was chosen:
    - `Feature:` title: the journey, phrased as what the contract guarantees.
    - One `Scenario:` per chosen **Given**/**When**/**Then** acceptance item, split so that
@@ -86,9 +96,9 @@ template and how the shape varies.
         Then ...
     ```
     Do not touch any file under `specs/`.
-12. Report at the end: files created or extended, scenarios per file, unit tests to write with
-    their `FR-xxx` ids, ids left without any check, `# TODO` comments left, and any spec area
-    you could not anchor (free-form layout, unfamiliar preset).
+12. Report at the end: files created or extended, scenarios per file, unit tests found and to
+    write with their `FR-xxx` ids, ids left without any check, `# TODO` comments left, and any
+    spec area you could not anchor (free-form layout, unfamiliar preset).
     Suggest `gherkin-scaffold-steps` next.
 
 ## Rules
