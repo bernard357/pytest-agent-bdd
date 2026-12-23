@@ -34,7 +34,7 @@ template and how the shape varies.
    for names and scope only — never as a source of behaviour.
 3. Triage before drafting. A scenario needs an agent in the loop: when a step can call a
    function, a command or a tool directly, the check is a unit test. Sort every acceptance
-   item and every `FR-xxx` into two lists:
+   item, every `FR-xxx` and every edge case into two lists:
    - **agent behaviour** — which tools the agent calls, in which order, with which
      arguments, what it refuses, what it says, what it spends;
    - **deterministic** — parsing, validation, storage, schemas, error texts, the result of a
@@ -43,11 +43,13 @@ template and how the shape varies.
    Judge what is checked, not the wording. "Agents MUST be able to filter" and "When the agent
    groups twice" describe a tool: a test can call it, so they are deterministic. An item is
    about the agent when only a run of the agent can show it: a choice, an order, a refusal, a
-   question to the person.
+   question to the person. Split an item that holds both: "offer a prompt that asks for
+   approval" is a unit test for the prompt, and a scenario for the agent that waits.
 
    Draft the first list only. For the second, look in the unit tests for one that already
-   checks each item, by its `requirement` mark or by what it asserts. Report the test found, or
-   a unit test to write. When the first list is empty, write no file and say so.
+   checks each item, by its `requirement` mark or by what it asserts. Report the test found, a
+   unit test to write, or, when a test checks only a part, that test and the part it misses.
+   When the first list is empty, write no file and say so.
 4. Extend before creating. Read all of `features/`, then plan the first list by journey: what
    a user gets from the agent, from the request to the answer.
    - Add a scenario to the file of the journey it belongs to. Create a file, named after the
@@ -80,8 +82,10 @@ template and how the shape varies.
    - `FR-xxx` ids are numbered per spec. Never add a tag to a file whose `# Source:` header
      names another spec: name the requirement in a comment above the scenario instead, and
      say in the report that the coverage check will not count it.
-8. Edge Cases bullets: draft one only where the spec states expected behaviour. Others become
-   `# TODO` comment lines under the `Feature:` block of the file they belong to.
+8. Edge Cases bullets: draft one only when the triage put it in the first list and the spec
+   states the expected behaviour. One about the agent without a stated behaviour becomes a
+   `# TODO` comment line under the `Feature:` block of the file it belongs to. The others go
+   into the report with the unit tests.
 9. Never guess: anywhere a `[NEEDS CLARIFICATION: <question>]` marker governs a scenario or
    edge case, draft nothing for it. Leave a comment on the closest file:
    `# TODO [NEEDS CLARIFICATION: <question>] — not drafted. Clarify, then redraft.`
