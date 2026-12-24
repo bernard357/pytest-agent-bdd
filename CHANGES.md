@@ -7,6 +7,34 @@
 ### Fixed
 ### Removed
 
+## v261224
+
+Gherkin stays small: the skills and the Spec Kit extension draft scenarios only for the behaviour of an agent, and accept a unit test as evidence for every other requirement. New guides take a team to its first scenario and compare three spec-driven methodologies.
+
+### Added
+
+- `python -m pytest_agent_bdd.spec_coverage` takes `--tests <folder>` and counts the unit tests marked `@pytest.mark.requirement("<spec folder>", "FR-xxx")`; the plugin registers the mark. Without the option, the check works as before (bernard357/duckdb-vectors#172).
+- `documentation/first-scenario-guide.md` goes from a critical journey to a reviewed contract that runs in CI (#50).
+- `documentation/steering-methodologies-guide.md` compares how Spec Kit, BMAD and AWS AI-DLC control behavioural tests, with a sample run of BMAD and AI-DLC in `fixtures/` (#48, #49).
+
+### Changed
+
+- `gherkin-from-spec-kit`, and the `speckit.agent-bdd.draft` command generated from it, sort acceptance items, requirements and edge cases before drafting. They draft only those about the agent, one file per journey instead of one per user story, report the others as unit tests, and wait for a person to choose. Limits: 7 files, 5 scenarios per file (bernard357/duckdb-vectors#172).
+- `gherkin-scaffold-steps` sets aside a scenario that runs no agent, and `gherkin-verify-coverage` never proposes a scenario where a unit test would do (bernard357/duckdb-vectors#172).
+- Upgrade: a project that installed the Spec Kit extension installs the new version over it to get these commands (bernard357/duckdb-vectors#172).
+- README, documentation and package description present the package as a behavioural gate owned by people (#51).
+- Development and CI run on `uv sync` and `uv run`, with `uv.lock` committed (#52).
+
+### Removed
+
+- The `dev` and `docs` extras are no longer published: they are dependency groups of the repository, installed by `make setup` (#52).
+
+### Metrics
+
+- test coverage: 71% (605 tests)
+- python: 12706 lines (125 files)
+- markdown: 10366 lines (90 files)
+
 ## v261207
 
 A follow-up for the Spec Kit catalog: the extension declares the tools its commands need, as the catalog review asked. The coverage check now survives feature files that are not valid Gherkin and bullets that define several requirements, on pytest-bdd 8.
